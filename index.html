@@ -34,7 +34,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .b{white-space:nowrap}.b:active{transform:translateY(2px);box-shadow:0 1px 0 #a86c00}
 .b.g{background:rgba(255,255,255,.07);color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln)}.b.g:active{background:rgba(255,255,255,.14)}
 .b.r{background:#c33;color:#fff;box-shadow:0 3px 0 #811}.b.sm{padding:7px 11px;font-size:12.5px;border-radius:7px}.b[disabled]{opacity:.4;pointer-events:none}
-.pn{background:var(--pn);border:1.5px solid var(--ln);border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pn{background:var(--pn);border:1.5px solid var(--ln);border-radius:14px}
 .sc{overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}html.rot .sc{touch-action:pan-x pan-y}
 .sc::-webkit-scrollbar{width:5px;height:5px}.sc::-webkit-scrollbar-thumb{background:#3a4656;border-radius:3px}
 .mu{color:var(--mu)}.am{color:var(--am)}.rw{display:flex;gap:8px;align-items:center}.gr{flex:1 1 0;min-width:0}
@@ -67,7 +67,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 /* ---- mod seçimi: üç resimli kart ---- */
 #modes{flex:1;min-height:0;display:flex;gap:10px}
 .mcd{flex:1;min-width:0;position:relative;border-radius:14px;overflow:hidden;padding:0;text-align:left;background:#10161d;box-shadow:inset 0 0 0 1.5px var(--ln);transition:transform .08s}
-.mcd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mcd:active{transform:scale(.98)}
+.mcd canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mcd:active{transform:scale(.98)}
 .mcd .pt{position:absolute;left:9px;top:9px;background:rgba(8,12,17,.78);border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800;letter-spacing:.08em}
 .mcd .tx{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;background:linear-gradient(rgba(5,8,12,0),rgba(5,8,12,.94) 62%)}
 .mcd b{display:block;font-size:clamp(17px,calc(var(--vw)*2.7),26px);font-weight:900;letter-spacing:.05em;font-style:italic;line-height:1.05}.mcd span{display:block;font-size:11.5px;color:#cfd8e3;margin-top:3px;line-height:1.3}
@@ -78,7 +78,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .det{flex:1;min-width:0;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
 #aList{width:min(236px,calc(var(--vw)*30));padding:6px}
 .wc{display:block;width:100%;position:relative;border-radius:10px;margin-bottom:6px;padding:0;overflow:hidden;text-align:left;background:linear-gradient(118deg,var(--rc,#555) -70%,rgba(20,27,36,.96) 48%);box-shadow:inset 0 0 0 1.5px var(--ln)}
-.wc.sel{box-shadow:inset 0 0 0 2px var(--am)}.wc img{display:block;width:100%;height:58px;object-fit:contain;padding:4px 6px 0}
+.wc.sel{box-shadow:inset 0 0 0 2px var(--am)}.wc canvas{display:block;width:100%;height:58px;object-fit:contain;padding:4px 6px 0}
 .wc .nm{display:flex;align-items:center;gap:6px;padding:1px 8px 6px;font-size:12.5px}.wc .nm b{flex:1;font-weight:800;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc .nm span{font-size:10.5px;font-weight:800;white-space:nowrap}
 #aR,#tR{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}#tR{flex:0 0 min(290px,calc(var(--vw)*37))}
 #aPrev,#tPrev{flex:1 1 0;min-height:56px;position:relative}
@@ -86,8 +86,8 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .stt{display:flex;flex-direction:column;gap:5px}.stt.c2{display:grid;grid-template-columns:1fr 1fr;gap:5px 0}.stt.c2 .stat:nth-child(odd){padding-right:12px;border-right:1px solid var(--ln)}.stt.c2 .stat:nth-child(even){padding-left:12px}.stt.c2 .stat{grid-template-columns:60px 1fr 54px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px}
 .pk{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px var(--ln);display:flex;flex-direction:column}
-.pk .im{position:relative;height:100px;background:radial-gradient(80% 110% at 50% 60%,var(--rc,#555),rgba(13,18,25,0) 75%),#0e141b}.pk .im img{position:absolute;inset:4px 8px;width:calc(100% - 16px);height:calc(100% - 8px);object-fit:contain}
-.pk .im .mn{position:absolute;right:6px;bottom:4px;display:flex;gap:4px}.pk .im .mn img{position:static;width:54px;height:22px;background:rgba(8,12,17,.7);border-radius:5px}
+.pk .im{position:relative;height:100px;background:radial-gradient(80% 110% at 50% 60%,var(--rc,#555),rgba(13,18,25,0) 75%),#0e141b}.pk .im canvas{position:absolute;inset:4px 8px;width:calc(100% - 16px);height:calc(100% - 8px);object-fit:contain}
+.pk .im .mn{position:absolute;right:6px;bottom:4px;display:flex;gap:4px}.pk .im .mn canvas{position:static;width:54px;height:22px;background:rgba(8,12,17,.7);border-radius:5px}
 .pk .tx{padding:7px 10px 9px;display:flex;flex-direction:column;gap:3px;flex:1}.pk b{font-size:14.5px;font-style:italic;font-weight:900;letter-spacing:.03em}.pk small{font-size:11.5px;color:var(--mu);line-height:1.3}.pk .b{margin-top:auto}
 
 .stat{display:grid;grid-template-columns:74px 1fr 60px;gap:6px;align-items:center;font-size:11.5px}.stat i{height:7px;border-radius:4px;background:#222b36;display:block;overflow:hidden;position:relative}.stat i u{position:absolute;left:0;top:0;bottom:0;background:var(--am);border-radius:4px}.stat i u.d{background:#5c6b7c}.stat em{font-style:normal;text-align:right;color:var(--mu)}
@@ -122,7 +122,7 @@ input[type=range]{width:100%;accent-color:var(--am)}
 #tInfo{font-size:clamp(13px,calc(var(--vw)*2.1),18px);letter-spacing:.05em;white-space:nowrap}#tSub{font-size:clamp(10.5px,calc(var(--vw)*1.5),12.5px);color:#d6dee8;white-space:nowrap}#bossB{display:none;width:min(320px,calc(var(--vw)*40));margin:4px auto 0}#bossB .bar i{background:linear-gradient(#ff7a5e,#c8261a)}#bossN{font-size:12px;letter-spacing:.14em}
 #banner{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);font-size:clamp(17px,calc(var(--vw)*3),28px);font-weight:900;letter-spacing:.08em;text-shadow:0 2px 10px #000,0 0 22px rgba(255,176,32,.6);opacity:0;transition:opacity .25s;white-space:nowrap;text-align:center}
 #warn{position:absolute;left:50%;top:calc(max(8px,var(--sat)) + 58px);transform:translateX(-50%);background:rgba(190,40,30,.9);border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:800;display:none;white-space:nowrap}
-#feed{position:absolute;right:max(10px,var(--sar));top:calc(max(8px,var(--sat)) + 84px);text-align:right;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;line-height:1.5}
+#feed{position:absolute;right:calc(max(10px,var(--sar)) + 50px);top:calc(max(8px,var(--sat)) + 84px);text-align:right;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000;line-height:1.5}
 #plst{position:absolute;right:max(10px,var(--sar));top:calc(max(8px,var(--sat)) + 48px);display:flex;gap:4px}.pp{min-width:calc(var(--vw)*5.2);max-width:calc(var(--vw)*9);overflow:hidden;white-space:nowrap;padding:2px 4px;border-radius:6px;background:rgba(0,0,0,.5);font-size:10.5px;font-weight:800;text-align:center;border-bottom:3px solid #888;line-height:1.25}.pp.dd{opacity:.4}
 .hb{position:absolute;border-radius:50%;background:rgba(10,14,19,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);font-weight:900;display:flex;align-items:center;justify-content:center;flex-direction:column;text-shadow:0 1px 2px #000;line-height:1.05}
 .hb.dn{background:rgba(255,176,32,.5);box-shadow:inset 0 0 0 3px var(--am)}.hb small{font-size:10px;font-weight:800}.hb.off{opacity:.3}
@@ -136,13 +136,17 @@ input[type=range]{width:100%;accent-color:var(--am)}
 html.lh #bFire{right:auto;left:calc(max(14px,var(--sal)) + 8px)}html.lh #bRel{right:auto;left:calc(max(14px,var(--sal)) + 112px)}html.lh #bSwap{right:auto;left:calc(max(14px,var(--sal)) + 92px)}
 html.lh #bAim{left:auto;right:calc(max(14px,var(--sar)) + 8px)}html.lh #bG1{left:auto;right:calc(max(14px,var(--sar)) + 104px)}html.lh #bG2{left:auto;right:calc(max(14px,var(--sar)) + 96px)}html.lh #bG3{left:auto;right:calc(max(14px,var(--sar)) + 34px)}
 #bPause{position:absolute;right:max(10px,var(--sar));top:max(8px,var(--sat));width:42px;height:42px;border-radius:10px;background:rgba(10,14,19,.55);font-size:18px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+#magB{position:absolute;right:calc(max(10px,var(--sar)) + 1px);top:calc(max(8px,var(--sat)) + 78px);bottom:calc(max(12px,var(--sab)) + 130px);width:42px;min-height:64px;padding:5px 5px 3px;border-radius:10px;background:rgba(10,14,19,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42);display:flex;flex-direction:column;align-items:center;gap:2px}
+#magS{flex:1;min-height:0;width:100%;display:flex;flex-direction:column-reverse;gap:1.5px}#magS i{flex:1;min-height:1px;border-radius:1.5px;background:rgba(255,255,255,.16)}#magS i.on{background:#ffd76a}#magB.low #magS i.on{background:#ff6b5e}#magB.rel #magS i.on{background:#8fd3ff}
+#magN{font-size:13px;font-weight:900;line-height:1;text-shadow:0 1px 2px #000}#magB small{font-size:8px;font-weight:800;letter-spacing:.03em;color:#dfe6ee}#magB.dn{box-shadow:inset 0 0 0 2.5px var(--am);background:rgba(255,176,32,.3)}#magB:active{background:rgba(255,176,32,.4)}
+html.lh #magB{right:auto;left:calc(max(10px,var(--sal)) + 1px);top:calc(max(8px,var(--sat)) + 62px)}
 #ammo{position:absolute;right:calc(max(14px,var(--sar)) + 176px);bottom:max(12px,var(--sab));text-align:right;text-shadow:0 1px 4px #000}html.lh #ammo{right:auto;left:calc(max(14px,var(--sal)) + 176px);text-align:left}
 #amN{font-size:30px;font-weight:900;line-height:1}#amN small{font-size:15px;color:#cfd8e3}#amW{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#dfe6ee}
 #flash,#fog{position:absolute;inset:0;pointer-events:none;opacity:0}#flash{background:#fff}#fog{background:radial-gradient(circle at 30% 40%,rgba(225,232,238,.97),rgba(190,200,210,.9) 60%,rgba(170,180,190,.82));filter:blur(2px)}
 #dead{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:rgba(60,5,5,.55);text-shadow:0 2px 8px #000;text-align:center}#dead h2{font-size:clamp(26px,calc(var(--vw)*5),44px)}#dead p{margin:0;font-size:15px;font-weight:700}
 #scanB{position:absolute;left:50%;bottom:max(14px,var(--sab));transform:translateX(-50%);text-align:center;display:none;flex-direction:column;gap:8px;align-items:center;z-index:60}#scanT{background:rgba(10,14,19,.85);padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px}
 html.mh420 .b{padding:9px 12px;font-size:13.5px}html.mh420 .hd h2{font-size:17px}html.mh420 .card{padding:10px 13px;gap:7px}html.mh420 .card p,html.mh420 .card ul{font-size:12.5px}
-html.mh420 .wc img{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh420 .stt{gap:3px}html.mh420 #aInfo,html.mh420 #tStat{padding:6px 9px;gap:4px}html.mh420 #nav .b{padding:6px 3px}html.mh420 .stat{grid-template-columns:58px 1fr 54px;font-size:11px}html.mh420 #mSide .b.sm{padding:6px 6px;font-size:11.5px}html.mh420 #mcard{height:32px;width:102px}html.mh420 .pk .im{height:74px}html.mh420 #lobL,html.mh420 #lobR{padding:8px;gap:5px}html.mh420 #lobL .b.sm{padding:6px 9px;font-size:11.5px}html.mh420 #bFire{width:80px;height:80px}html.mh420 #bAim{width:74px;height:74px}html.mh420 #bG3{bottom:calc(max(12px,var(--sab)) + 104px)}
+html.mh420 .wc canvas{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh420 .stt{gap:3px}html.mh420 #aInfo,html.mh420 #tStat{padding:6px 9px;gap:4px}html.mh420 #nav .b{padding:6px 3px}html.mh420 .stat{grid-template-columns:58px 1fr 54px;font-size:11px}html.mh420 #mSide .b.sm{padding:6px 6px;font-size:11.5px}html.mh420 #mcard{height:32px;width:102px}html.mh420 .pk .im{height:74px}html.mh420 #lobL,html.mh420 #lobR{padding:8px;gap:5px}html.mh420 #lobL .b.sm{padding:6px 9px;font-size:11.5px}html.mh420 #bFire{width:80px;height:80px}html.mh420 #bAim{width:74px;height:74px}html.mh420 #bG3{bottom:calc(max(12px,var(--sab)) + 104px)}
 </style>
 </head>
 <body>
@@ -163,7 +167,7 @@ html.mh420 .wc img{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh
 </div>
 <!-- MOD SEÇİMİ -->
 <div class="scr pg" id="mod"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Mod seç</h2></div>
-  <div id="modes"><button class="mcd mode" data-m="solo"><img alt="" data-art="solo"><div class="pt">1 OYUNCU</div><div class="tx"><b class="cnd">TEK BAŞINA</b><span>Dron dalgaları · her 5 dalgada patron</span></div></button><button class="mcd mode" data-m="ffa"><img alt="" data-art="ffa"><div class="pt">2–4 OYUNCU</div><div class="tx"><b class="cnd">HERKES TEK</b><span>Son kalan kazanır</span></div></button><button class="mcd mode" data-m="takim"><img alt="" data-art="takim"><div class="pt">2–6 OYUNCU</div><div class="tx"><b class="cnd">TAKIM</b><span>Turuncu ve Mavi · 3 turun 2'si</span></div></button></div></div>
+  <div id="modes"><button class="mcd mode" data-m="solo"><canvas data-art="solo" width="340" height="440"></canvas><div class="pt">1 OYUNCU</div><div class="tx"><b class="cnd">TEK BAŞINA</b><span>Dron dalgaları · her 5 dalgada patron</span></div></button><button class="mcd mode" data-m="ffa"><canvas data-art="ffa" width="340" height="440"></canvas><div class="pt">2–4 OYUNCU</div><div class="tx"><b class="cnd">HERKES TEK</b><span>Son kalan kazanır</span></div></button><button class="mcd mode" data-m="takim"><canvas data-art="takim" width="340" height="440"></canvas><div class="pt">2–6 OYUNCU</div><div class="tx"><b class="cnd">TAKIM</b><span>Turuncu ve Mavi · 3 turun 2'si</span></div></button></div></div>
 <!-- CEPHANELİK -->
 <div class="scr pg" id="arm"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Cephanelik</h2><span class="coin" id="aCoin"></span></div>
   <div class="bd"><div class="lst pn sc" id="aList"></div><div id="aR"><div id="aPrev"></div><div class="pn" id="aInfo"></div></div></div></div>
@@ -181,7 +185,7 @@ html.mh420 .wc img{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh
 <!-- PROFİL -->
 <div class="scr pg" id="prof"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Profil</h2></div><div class="bd"><div class="det pn sc" id="pBody"></div></div></div>
 <!-- LOBİ -->
-<div class="scr" id="lobby"><div class="pn" id="lobL"><div class="rw"><div><div class="mu" style="font-size:11px;font-weight:800;letter-spacing:.1em" id="lobM">ODA KODU</div><div id="code" class="cnd">----</div></div><canvas id="qr" width="132" height="132"></canvas></div><div class="sc gr" id="lobP"></div><div class="rw" style="flex-wrap:wrap"><button class="b g sm" id="lScan">Rengimi tanıt</button><button class="b g sm" id="lTeam">Takım</button><button class="b g sm" id="lShare">Paylaş</button><button class="b r sm" id="lLeave" style="margin-left:auto">Ayrıl</button></div></div>
+<div class="scr" id="lobby"><div class="pn" id="lobL"><div class="rw"><div><div class="mu" style="font-size:11px;font-weight:800;letter-spacing:.1em" id="lobM">ODA KODU</div><div id="code" class="cnd">----</div><div id="lobNet" style="font-size:11px;font-weight:700;line-height:1.25;margin-top:2px"></div></div><canvas id="qr" width="132" height="132"></canvas></div><div class="sc gr" id="lobP"></div><div class="rw" style="flex-wrap:wrap"><button class="b g sm" id="lScan">Rengimi tanıt</button><button class="b g sm" id="lTeam">Takım</button><button class="b g sm" id="lShare">Paylaş</button><button class="b r sm" id="lLeave" style="margin-left:auto">Ayrıl</button></div></div>
   <div class="pn" id="lobR"><h3 style="font-size:14px">Kurallar</h3><div class="sc gr" id="lobRules"></div><button class="b" id="lGo">Başlat</button></div></div>
 <!-- OYUN İÇİ -->
 <div id="hud">
@@ -193,6 +197,7 @@ html.mh420 .wc img{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh
   <div id="ammo"><div id="amN">0</div><div id="amW"></div></div>
   <button class="hb" id="bAim">NİŞAN</button><button class="hb" id="bG1"></button><button class="hb" id="bG2"></button><button class="hb" id="bG3"></button>
   <button class="hb" id="bFire">ATEŞ</button><button class="hb" id="bRel">⟳</button><button class="hb" id="bSwap">⇄</button>
+  <button id="magB" aria-label="Şarjör değiştir"><div id="magS"></div><b id="magN">0</b><small>DOLDUR</small></button>
   <button id="bPause">❚❚</button>
   <div id="dead"><h2 class="cnd" id="deadT">VURULDUN</h2><p id="deadS"></p></div>
 </div>
@@ -216,16 +221,16 @@ html.mh420 .wc img{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh
   const TOUCH = (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches) || ('ontouchstart' in window);
   const LAY = window.LAY = { rot: false, w: innerWidth, h: innerHeight, s: 1 };
   LAY.apply = function () { const iw = innerWidth, ih = innerHeight; const ae = document.activeElement;
-    if (LAY.rot && LAY.done && ae && ae.tagName === 'INPUT' && ae.type !== 'range') return;      /* dik telefonda yazı yazarken (klavye açık) yerleşim değişmesin */
+    if (LAY.done && TOUCH && ae && ae.tagName === 'INPUT' && ae.type !== 'range') return;      /* yazı yazarken (klavye açık) yerleşim değişmesin */
     LAY.done = true; LAY.rot = TOUCH && ih > iw * 1.05; const RW = LAY.rot ? ih : iw, RH = LAY.rot ? iw : ih;
     /* tablet ve bilgisayarda arayüz telefon ölçüsünde çizilip büyütülür: yazılar ve düğmeler küçük kalmasın */
-    LAY.s = RH > 560 ? Math.max(1, Math.min(RH / 470, RW / 900, 2.4)) : 1; LAY.w = RW / LAY.s; LAY.h = RH / LAY.s;
+    LAY.s = RH > 560 ? Math.max(1, Math.min(RH / 470, RW / 900, 2.4)) : Math.min(1, RH / 372, RW / 640);   /* büyük ekranda büyüt; alçak ya da dar ekranda (yatay tutulan telefon + adres çubuğu) sığacak kadar küçült */ LAY.w = RW / LAY.s; LAY.h = RH / LAY.s;
     const app = document.getElementById('app'), de = document.documentElement;
     if (app) { app.style.width = LAY.w + 'px'; app.style.height = LAY.h + 'px'; app.style.transform = (LAY.rot ? 'rotate(90deg) translateY(' + (-LAY.h * LAY.s) + 'px) ' : '') + (LAY.s !== 1 ? 'scale(' + LAY.s + ')' : '') || 'none'; }
     de.style.setProperty('--vw', LAY.w / 100 + 'px'); de.style.setProperty('--vh', LAY.h / 100 + 'px');
     de.classList.toggle('rot', LAY.rot); de.classList.toggle('mh520', LAY.h <= 520); de.classList.toggle('mc900', LAY.w <= 900 || LAY.h <= 520); de.classList.toggle('mh420', LAY.h <= 420); };
   LAY.toLocal = (x, y) => LAY.rot ? [y / LAY.s, (innerWidth - x) / LAY.s] : [x / LAY.s, y / LAY.s];          /* ekran noktası → oyunun (yatay) noktası */
-  LAY.apply(); addEventListener('resize', LAY.apply); addEventListener('orientationchange', () => setTimeout(LAY.apply, 200));
+  LAY.apply(); addEventListener('resize', LAY.apply); addEventListener('orientationchange', () => { for (const t of [200, 600, 1200]) setTimeout(LAY.apply, t); }); if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(LAY.apply, 60));
   addEventListener('focusout', () => setTimeout(() => { try { dispatchEvent(new Event('resize')); } catch (e) { LAY.apply(); } }, 350));
 
   const el = document.getElementById('intro'), cv = document.getElementById('introC'); if (!el || !cv) { window.INTRO_ON = 0; return; }
@@ -2711,7 +2716,7 @@ var qrcode = function() {
    Telefon kamerasıyla oynanan özgün bir lazer-etiket oyunu.
    ===================================================================== */
 "use strict";
-const VER = "v.4";
+const VER = "v.5";
 const QS = location.search || "";
 const TEST = /[?&]test=1/.test(QS);
 const DEBUG = /[?&]hata=1/.test(QS);
@@ -3215,7 +3220,7 @@ function gfxInit() {
   /* yansıma ortamı: küçük bir tuvalden (zemin koyu, ufuk açık, tavan ışıkları) */
   const ec = document.createElement("canvas"); ec.width = 256; ec.height = 128; const x = ec.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 128);
   g.addColorStop(0, "#cfd8e6"); g.addColorStop(0.42, "#8f9bab"); g.addColorStop(0.5, "#5d6570"); g.addColorStop(0.58, "#2a2d33"); g.addColorStop(1, "#141518"); x.fillStyle = g; x.fillRect(0, 0, 256, 128);
-  x.fillStyle = "#ffffff"; x.fillRect(20, 14, 46, 16); x.fillRect(150, 8, 60, 12); x.fillStyle = "#ffe9c4"; x.fillRect(96, 30, 22, 26); x.fillStyle = "#dfe8f5"; x.fillRect(214, 34, 26, 20);
+  x.fillStyle = "rgba(255,255,255,.9)"; x.fillRect(0, 4, 256, 9); x.fillStyle = "#ffffff"; x.fillRect(20, 16, 56, 20); x.fillRect(118, 20, 30, 30); x.fillStyle = "#ffd9a8"; x.fillRect(196, 44, 40, 16); x.fillStyle = "#ffffff"; x.fillRect(150, 8, 60, 12); x.fillStyle = "#ffe9c4"; x.fillRect(96, 30, 22, 26); x.fillStyle = "#dfe8f5"; x.fillRect(214, 34, 26, 20);
   const et = new THREE.CanvasTexture(ec); et.mapping = THREE.EquirectangularReflectionMapping; et.colorSpace = THREE.SRGBColorSpace;
   try { const pm = new THREE.PMREMGenerator(r); GFX.env = pm.fromEquirectangular(et).texture; pm.dispose(); } catch (e) { GFX.env = null; }
   GFX.vm.environment = GFX.env; GFX.world.environment = GFX.env;
@@ -3224,7 +3229,7 @@ function gfxInit() {
   GFX.flashL = new THREE.PointLight(0xffc070, 0, 3, 2); GFX.vm.add(GFX.flashL);
   GFX.ok = true; gfxResize(); return true;
 }
-function gfxResize() { if (!GFX.ok) return; GFX.w = LAY.w; GFX.h = LAY.h; GFX.pr = Math.min(Math.min(window.devicePixelRatio || 1, SV.set.hi ? 2 : 1.5) * (LAY.s || 1), 3); GFX.r.setPixelRatio(GFX.pr); GFX.r.setSize(GFX.w, GFX.h, false); GFX.cam.aspect = GFX.vcam.aspect = GFX.w / GFX.h; GFX.vcam.updateProjectionMatrix(); }
+function gfxResize() { if (!GFX.ok) return; GFX.w = LAY.w; GFX.h = LAY.h; GFX.pr = Math.max(0.5, Math.min(Math.min(window.devicePixelRatio || 1, SV.set.hi ? 2 : 1.5) * (LAY.s || 1), 3) * (GFX.q || 1));   /* q: kare hızı düşünce kendiliğinden inen çözünürlük çarpanı */ GFX.r.setPixelRatio(GFX.pr); GFX.r.setSize(GFX.w, GFX.h, false); GFX.cam.aspect = GFX.vcam.aspect = GFX.w / GFX.h; GFX.vcam.updateProjectionMatrix(); }
 /* dünya kamerasını telefonun yönüne ve görüntünün açısına eşitle (vuruş hesabı da bunu kullanır; her karede oyundan önce çağrılır) */
 function gfxCam() { const c = GFX.cam; c.fov = clamp(camVFov(), 2, 120); c.updateProjectionMatrix(); c.quaternion.copy(ORI.q); c.updateMatrixWorld(true); }
 function gfxRender() { if (!GFX.ok) return; const r = GFX.r; gfxCam(); r.clear(); r.render(GFX.world, GFX.cam); r.clearDepth(); r.render(GFX.vm, GFX.vcam); }
@@ -3263,10 +3268,10 @@ function Builder() {
   /* kutu: ileri f0..f1, yukarı u0..u1, kalınlık w (x ortalı, ox kaydırma) */
   B.box = (f0, f1, u0, u1, w, mat, ox = 0, part) => { const g = new THREE.BoxGeometry(w, Math.abs(u1 - u0), Math.abs(f1 - f0)); g.translate(ox, (u0 + u1) / 2, -(f0 + f1) / 2); return B.add(g, mat, part); };
   /* namlu doğrultusunda silindir */
-  B.cyl = (f0, f1, r, u, mat, ox = 0, seg = 14, part, r2) => { const g = new THREE.CylinderGeometry(r2 == null ? r : r2, r, Math.abs(f1 - f0), seg, 1); g.rotateX(Math.PI / 2); g.translate(ox, u, -(f0 + f1) / 2); return B.add(g, mat, part); };
+  B.cyl = (f0, f1, r, u, mat, ox = 0, seg = 18, part, r2) => { const g = new THREE.CylinderGeometry(r2 == null ? r : r2, r, Math.abs(f1 - f0), seg, 1); g.rotateX(Math.PI / 2); g.translate(ox, u, -(f0 + f1) / 2); return B.add(g, mat, part); };
   /* yan kesit (ileri, yukarı) noktalarından kabartma; w kalınlık, bv pah */
   B.prof = (pts, w, mat, bv = 0.0025, ox = 0, part, hole) => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); s.closePath(); for (const hl of hole ? (typeof hole[0][0] === "number" ? [hole] : hole) : []) { const h = new THREE.Path(); hl.forEach((p, i) => i ? h.lineTo(p[0], p[1]) : h.moveTo(p[0], p[1])); h.closePath(); s.holes.push(h); }
-    const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, w - bv * 2), bevelEnabled: bv > 0, bevelSize: bv, bevelThickness: bv, bevelSegments: 1, curveSegments: 4 }); g.translate(0, 0, -(w - bv * 2) / 2); g.rotateY(Math.PI / 2); g.translate(ox, 0, 0); return B.add(g, mat, part); };
+    const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, w - bv * 2), bevelEnabled: bv > 0, bevelSize: bv, bevelThickness: bv, bevelSegments: bv >= 0.004 ? 3 : 1, curveSegments: 4 }); g.translate(0, 0, -(w - bv * 2) / 2); g.rotateY(Math.PI / 2); g.translate(ox, 0, 0); return B.add(g, mat, part); };
   /* dikey silindir (şarjör tamburu, dürbün tareti vb.) eksen: x */
   B.cylX = (f, u, r, w, mat, ox = 0, seg = 16, part) => { const g = new THREE.CylinderGeometry(r, r, w, seg, 1); g.rotateZ(Math.PI / 2); g.translate(ox, u, -f); return B.add(g, mat, part); };
   B.cylY = (f, u0, u1, r, mat, ox = 0, seg = 10, part) => { const g = new THREE.CylinderGeometry(r, r, Math.abs(u1 - u0), seg, 1); g.translate(ox, (u0 + u1) / 2, -f); return B.add(g, mat, part); };
@@ -3325,16 +3330,22 @@ const FACTORY = {
   simsek: [0x4d5a3a, 0x26282b, 0xd9c27a, 0x1e2019], yildirim: [0x202327, 0x2c2f34, 0xf2d21b, 0x17181a], tayfun: [0xb09a70, 0x2a2b2d, 0xa8442c, 0x8c7a57],
   tufan: [0x424a34, 0x2a2c2e, 0xcfa24a, 0x1f211d], cig: [0x4a5236, 0x2c2e30, 0xf2c61b, 0x1c1d1b]
 };
+/* ince yüzey dokusu (kabartma): polimerde pütür, metalde fırça izi. Küçük tuvalden üretilir, bütün silahlar ortak kullanır */
+function grainTex(kind) {
+  const key = "_g" + kind; if (MATC[key]) return MATC[key]; const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), im = x.createImageData(128, 128); let sd = 11 + kind.length; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  for (let y = 0; y < 128; y++) { const row = (R() - 0.5) * 46; for (let xx = 0; xx < 128; xx++) { const v = kind === "poly" ? 96 + R() * 120 : 128 + row + (R() - 0.5) * 22, i = (y * 128 + xx) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; const rp = kind === "poly" ? 6 : 2.5; t.repeat.set(rp, rp); return MATC[key] = t;
+}
 /* bir kaplamanın malzeme takımı (silah başına ortak kullanılır) */
 function matSet(fid, wid) {
   const fc = (!fid || fid === "mat") && FACTORY[wid] ? FACTORY[wid] : null, key = fc ? "mat|" + wid : fid || "mat"; if (MATC[key]) return MATC[key];
   const f = fc ? { b: fc[0], m: fc[1], a: fc[2], pl: fc[3] } : (FBY[fid] || FBY.mat), S = (o) => new THREE.MeshStandardMaterial(Object.assign({ envMapIntensity: 1.5 }, o));
   const tex = f.p ? patTex(f) : null, full = !!(f.pk && tex);
-  const M = { body: S({ color: tex ? 0xffffff : f.b, map: tex, metalness: f.mt ? 1 : 0.32, roughness: f.rg || 0.5 }),
-    metal: S({ color: f.m, metalness: 0.88, roughness: f.rg ? f.rg + 0.06 : 0.38 }), poly: S({ color: full ? 0xc9c9c9 : f.pl || (f.mt ? f.a : 0x24272b), map: full ? tex : null, metalness: 0.06, roughness: 0.66 }),
-    accent: S({ color: f.a, metalness: 0.62, roughness: 0.33 }), steel: S({ color: f.mt ? f.m : 0xa3aab2, metalness: 0.8, roughness: 0.32 }),
+  const M = { body: S({ color: tex ? 0xffffff : f.b, map: tex, metalness: f.mt ? 1 : 0.34, roughness: f.rg || 0.46, bumpMap: grainTex("metal"), bumpScale: 0.35 }),
+    metal: S({ color: f.m, metalness: 0.9, roughness: f.rg ? f.rg + 0.06 : 0.34, bumpMap: grainTex("metal"), bumpScale: 0.3, envMapIntensity: 1.8 }), poly: S({ color: full ? 0xc9c9c9 : f.pl || (f.mt ? f.a : 0x24272b), map: full ? tex : null, metalness: 0.04, roughness: 0.72, bumpMap: grainTex("poly"), bumpScale: 0.9 }),
+    accent: S({ color: f.a, metalness: 0.66, roughness: 0.28, envMapIntensity: 1.8 }), steel: S({ color: f.mt ? f.m : 0xa8afb7, metalness: 0.84, roughness: 0.28, bumpMap: grainTex("metal"), bumpScale: 0.25, envMapIntensity: 1.9 }),
     dark: S({ color: 0x0b0c0d, metalness: 0.35, roughness: 0.72 }), wood: S({ color: 0xffffff, map: woodTex(), metalness: 0, roughness: 0.5 }),
-    rubber: S({ color: 0x161617, metalness: 0, roughness: 0.94 }), brass: S({ color: 0xc9973a, metalness: 1, roughness: 0.3 }), shell: S({ color: 0xb3261c, metalness: 0.1, roughness: 0.55 }),
+    rubber: S({ color: 0x161617, metalness: 0, roughness: 0.94, bumpMap: grainTex("poly"), bumpScale: 1.4 }), brass: S({ color: 0xc9973a, metalness: 1, roughness: 0.3 }), shell: S({ color: 0xb3261c, metalness: 0.1, roughness: 0.55 }),
     glass: S({ color: 0x1a2a3c, metalness: 0.9, roughness: 0.06, transparent: true, opacity: 0.55, envMapIntensity: 1.6 }),
     red: new THREE.MeshBasicMaterial({ color: 0xff3a2a }), lens: new THREE.MeshBasicMaterial({ color: 0x9ad8ff, transparent: true, opacity: 0.16, depthWrite: false }) };
   return MATC[key] = M;
@@ -3547,7 +3558,11 @@ function vmInit() {
   x.fillStyle = g; for (let i = 0; i < 7; i++) { x.rotate(6.283 / 7 + 0.2); x.beginPath(); x.moveTo(0, -6); x.lineTo(60, 0); x.lineTo(0, 6); x.closePath(); x.fill(); } x.beginPath(); x.arc(0, 0, 26, 0, 7); x.fill();
   const ft = new THREE.CanvasTexture(c); ft.colorSpace = THREE.SRGBColorSpace;
   VM.flash = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ft, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false })); VM.flash.visible = false; VM.flash.renderOrder = 9; GFX.vm.add(VM.flash);
-  const brass = new THREE.MeshStandardMaterial({ color: 0xe0b450, metalness: 0.9, roughness: 0.28, emissive: 0x3a2a08 }), sg = new THREE.CylinderGeometry(0.0026, 0.0026, 0.012, 6); sg.rotateX(Math.PI / 2);
+  /* namlu dumanı (yumuşak gri bulutçuklar) ve kıvılcımlar */
+  const sc2 = document.createElement("canvas"); sc2.width = sc2.height = 64; const sx = sc2.getContext("2d"), sgr = sx.createRadialGradient(32, 32, 2, 32, 32, 30); sgr.addColorStop(0, "rgba(235,238,242,.85)"); sgr.addColorStop(0.5, "rgba(200,206,214,.35)"); sgr.addColorStop(1, "rgba(190,196,204,0)"); sx.fillStyle = sgr; sx.fillRect(0, 0, 64, 64); const st2 = new THREE.CanvasTexture(sc2); st2.colorSpace = THREE.SRGBColorSpace;
+  VM.puffs = []; for (let i = 0; i < 8; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: st2, transparent: true, opacity: 0, depthWrite: false, depthTest: false })); m.visible = false; m.renderOrder = 8; GFX.vm.add(m); VM.puffs.push({ m, v: new THREE.Vector3(), t: 0, d: 1, s: 1 }); }
+  VM.sparks = []; const spg = new THREE.PlaneGeometry(1, 1); for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(spg, new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false })); m.visible = false; m.renderOrder = 9; GFX.vm.add(m); VM.sparks.push({ m, v: new THREE.Vector3(), t: 0 }); }
+  const brass = new THREE.MeshStandardMaterial({ color: 0xe0b450, metalness: 0.9, roughness: 0.28, emissive: 0x3a2a08 }), sg = new THREE.CylinderGeometry(0.0032, 0.0032, 0.015, 8); sg.rotateX(Math.PI / 2);
   for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(sg, brass); m.visible = false; GFX.vm.add(m); VM.shells.push({ m, v: new THREE.Vector3(), w: new THREE.Vector3(), t: 0 }); }
   const tg = new THREE.CylinderGeometry(1, 1, 1, 5, 1, true); tg.rotateX(Math.PI / 2); tg.translate(0, 0, -0.5);
   for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: 0xffd76a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); m.visible = false; m.frustumCulled = false; GFX.vm.add(m); VM.tracers.push({ m, t: 0 }); }
@@ -3587,7 +3602,9 @@ function vmTick(dt, st) {
   const scoped = U.scoped && a > 0.92; VM.root.visible = VM.shown && !scoped; VM.scopedNow = scoped;
   if (U.charm && U.charm.userData.sw) { U.charm.rotation.z = Math.sin(VM.t * 3) * 0.12 + VM.sx * 6; U.charm.rotation.x = VM.kr * 2; }
   /* namlu alevi ve ışığı */
-  if (VM.flashT > 0) { VM.flashT -= dt; if (VM.flashT <= 0) { VM.flash.visible = false; GFX.flashL.intensity = 0; } }
+  if (VM.flashT > 0) { VM.flashT -= dt; const k = clamp(VM.flashT / 0.06, 0, 1); VM.flash.material.opacity = 0.35 + 0.65 * k; VM.flash.scale.setScalar(VM.flashS * (1.35 - 0.35 * k)); GFX.flashL.intensity *= 0.6; if (VM.flashT <= 0) { VM.flash.visible = false; GFX.flashL.intensity = 0; } }
+  for (const p of VM.puffs) if (p.t > 0) { p.t -= dt; const k = 1 - clamp(p.t / p.d, 0, 1); p.m.position.addScaledVector(p.v, dt); p.v.multiplyScalar(1 - 2.2 * dt); p.m.scale.setScalar(p.s * (0.35 + k * 1.5)); p.m.material.opacity = (1 - k) * (1 - k) * 0.5; if (p.t <= 0) p.m.visible = false; }
+  for (const p of VM.sparks) if (p.t > 0) { p.t -= dt; p.v.y -= 2.4 * dt; p.m.position.addScaledVector(p.v, dt); p.m.material.opacity = clamp(p.t / 0.1, 0, 1); if (p.t <= 0) p.m.visible = false; }
   for (const s of VM.shells) if (s.t > 0) { s.t -= dt; s.v.y -= 6 * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.x += s.w.x * dt; s.m.rotation.z += s.w.z * dt; if (s.t <= 0) s.m.visible = false; }
   for (const tr of VM.tracers) if (tr.t > 0) { tr.t -= dt; tr.m.material.opacity = clamp(tr.t / 0.07, 0, 1) * 0.9; if (tr.t <= 0) tr.m.visible = false; }
   if (VM.help) { const h = VM.help; h.t += dt; h.g.position.set(-0.34 + Math.sin(h.t * 1.3) * 0.03, 0.2 + Math.sin(h.t * 2.1) * 0.015, -0.9); h.g.rotation.y = Math.sin(h.t) * 0.3; for (const r of h.g.userData.rot) r.rotation.y += dt * 40; }
@@ -3597,8 +3614,10 @@ function vmFire(st, aim, col) {
   if (!VM.gun) return; const k = st.rec / 2.2; VM.kz += 0.012 + k * 0.016; VM.kr += (0.018 + k * 0.03) * (1 - VM.ads * 0.35); VM.ky += rand(-1, 1) * 0.012 * k; VM.slide = 1;
   if (st.md === "pump" || st.md === "bolt") VM.cyc = 1;
   vmMuzzle(_m); const fl = st.fl * (st.c === "keskin" || st.c === "pompali" ? 1.5 : st.c === "tabanca" ? 0.8 : 1);
-  if (fl > 0.1 && !VM.scopedNow && SV.set.flash) { VM.flash.visible = true; VM.flash.position.copy(_m); VM.flash.quaternion.identity(); VM.flash.rotation.z = rand(6.283); const s = (0.1 + rand(0.06)) * fl * (1 - VM.ads * 0.5); VM.flash.scale.set(s, s, s); VM.flashT = 0.045; GFX.flashL.position.copy(_m); GFX.flashL.intensity = 2.2 * fl; }
-  if (!st.rkt) { const s = VM.shells.find(q => q.t <= 0) || VM.shells[0]; _a.set(0.02 * (SV.set.left ? -1 : 1), VM.U.optic[1] - 0.01, -0.02); VM.gun.localToWorld(_a); s.m.position.copy(_a); s.m.visible = !VM.scopedNow; s.v.set((0.5 + rand(0.4)) * (SV.set.left ? -1 : 1), 0.7 + rand(0.5), rand(-0.2, 0.2)); s.w.set(rand(10, 30), 0, rand(10, 30)); s.t = 0.55; }
+  if (fl > 0.1 && !VM.scopedNow && SV.set.flash) { VM.flash.visible = true; VM.flash.position.copy(_m); VM.flash.quaternion.identity(); VM.flash.rotation.z = rand(6.283); const s = (0.11 + rand(0.07)) * fl * (1 - VM.ads * 0.5); VM.flashS = s; VM.flash.scale.set(s, s, s); VM.flash.material.opacity = 1; VM.flashT = 0.06; GFX.flashL.position.copy(_m); GFX.flashL.intensity = 3 * fl;
+    const ns = st.c === "pompali" ? 6 : 3; for (let i = 0; i < ns; i++) { const p = VM.sparks.find(q => q.t <= 0); if (!p) break; p.m.position.copy(_m); p.m.visible = true; p.m.scale.setScalar(0.006 + rand(0.006)); p.v.set(rand(-0.9, 0.9), rand(-0.3, 0.9), -1.2 - rand(1.6)); p.t = 0.09 + rand(0.07); } }
+  if (!VM.scopedNow) { const np = st.c === "pompali" || st.c === "keskin" || st.rkt ? 2 : 1; for (let i = 0; i < np; i++) { const p = VM.puffs.find(q => q.t <= 0); if (!p) break; p.m.position.copy(_m); p.m.visible = true; p.s = (0.05 + rand(0.04)) * Math.max(0.6, fl) * (st.sup ? 0.6 : 1); p.d = p.t = 0.45 + rand(0.3); p.v.set(rand(-0.06, 0.06), 0.1 + rand(0.1), -0.25 - rand(0.25)); p.m.material.rotation = rand(6.283); } }
+  if (!st.rkt) { const s = VM.shells.find(q => q.t <= 0) || VM.shells[0]; _a.set(0.02 * (SV.set.left ? -1 : 1), VM.U.optic[1] - 0.01, -0.02); VM.gun.localToWorld(_a); s.m.position.copy(_a); s.m.visible = !VM.scopedNow; s.v.set((0.5 + rand(0.4)) * (SV.set.left ? -1 : 1), 0.7 + rand(0.5), rand(-0.2, 0.2)); s.w.set(rand(10, 30), 0, rand(10, 30)); s.t = 0.7; }
   if (col) vmTracer(aim, col, _m);
 }
 function aimRay(aim, out) { out.set(aim[0] / (GFX.w / 2), -aim[1] / (GFX.h / 2), 0.5).unproject(GFX.vcam).normalize(); return out; }
@@ -3701,7 +3720,9 @@ function Sig(id, h) {
   const tok = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2, 6), url = SIG_URL + "/peerjs?key=peerjs&id=" + encodeURIComponent(id) + "&token=" + tok + "&version=1.5.4";
   const S = { ws: null, open: false, was: false, dead: false, taken: false, hb: 0, rt: 0, tries: 0,
     send(type, dst, payload) { try { if (S.ws && S.ws.readyState === 1) { S.ws.send(JSON.stringify({ type, dst, payload })); return true; } } catch (e) { } return false; },
-    close() { S.dead = true; S.open = false; clearInterval(S.hb); clearTimeout(S.rt); try { S.ws && S.ws.close(); } catch (e) { } } };
+    close() { S.dead = true; S.open = false; clearInterval(S.hb); clearTimeout(S.rt); try { S.ws && S.ws.close(); } catch (e) { } },
+    /* hemen yeni soketle bağlan (arka plandan dönüş, ağ değişimi): aynı kimlik + anahtar → sunucu eski soketin yerine bunu koyar, oda yerinde kalır */
+    kick() { if (S.dead || !S.was) return; clearTimeout(S.rt); const old = S.ws; S.ws = null; S.open = false; try { old && old.close(); } catch (e) { } dial(); } };
   const dial = () => {
     if (S.dead) return; let ws; try { ws = new WebSocket(url); } catch (e) { setTimeout(() => { if (!S.dead && !S.was) h.err("Bağlantı sunucusuna ulaşılamadı (internet?)"); }, 0); return; } S.ws = ws;
     ws.onmessage = ev => { if (S.ws !== ws || S.dead) return; let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
@@ -3713,7 +3734,7 @@ function Sig(id, h) {
     ws.onerror = () => { };
     ws.onclose = () => { if (S.ws !== ws || S.dead) return; const wasOpen = S.open; S.open = false;
       if (!S.was) { if (!S.taken) h.err("Bağlantı sunucusuna ulaşılamadı (internet?)"); return; }
-      if (S.tries++ < 6) { if (wasOpen) h.lost && h.lost(); S.rt = setTimeout(dial, Math.min(4000, 600 * S.tries)); } else h.closed && h.closed(); };
+      S.tries++; if (wasOpen) h.lost && h.lost(); S.rt = setTimeout(dial, Math.min(3000, 500 * S.tries)); };   /* oda açık kaldıkça denemeyi bırakmaz */
   };
   S.hb = setInterval(() => { try { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify({ type: "HEARTBEAT" })); } catch (e) { } }, 5000);
   dial(); return S;
@@ -3752,7 +3773,7 @@ function relayIn(src, p) {
   if (src === NET.myId || !String(src).startsWith(PEER_PREFIX + NET.code)) return; let L = NET.links.get(src);
   if (p.k === "hi") { if (!NET.isHost || src === NET.hostId) return; if (!L) L = mkLink(src); L.rOk = true; L.seen = nowS(); NET.sig.send("CANDIDATE", src, { osea: 1, k: "ok" }); relayLater(L); return; }
   if (!L) return; L.seen = nowS();
-  if (p.k === "ok") { if (!L.rOk) { L.rOk = true; clearTimeout(L.hiT); L.hiT = 0; relayLater(L); } return; }
+  if (p.k === "ok") { if (!L.rOk) { L.rOk = true; clearTimeout(L.hiT); L.hiT = 0; relayLater(L); if (L.redo) { L.redo = false; offerTo(L); } } return; }   /* redo: ilk teklif kurucu yokken yitti, yenisi gider */
   if (p.k === "ka") return;
   if (p.k === "bye") { linkDrop(L, !L.open); return; }
   if (p.d !== undefined) { if (!L.open && !dcOpen(L)) { L.rOk = true; L.relay = true; linkOpen(L); } linkMsg(L, p.d); }
@@ -3762,9 +3783,12 @@ async function connectTo(remote) {
   const L = NET.links.get(remote) || mkLink(remote);
   /* 1) el sıkışma: kurucu yanıtlarsa oda vardır; doğrudan yol kurulamazsa veri de bu yoldan akar */
   const hi = () => { if (NET.links.get(remote) !== L || L.rOk || !NET.sig) return; NET.sig.send("CANDIDATE", remote, { osea: 1, k: "hi" }); L.hiT = setTimeout(hi, 1300); }; hi();
-  /* 2) doğrudan yol denemesi */
+  await offerTo(L);
+}
+/* 2) doğrudan yol denemesi (teklif) */
+async function offerTo(L) {
   const pc = linkPc(L, "dc_" + rid(10, 1)); linkBind(L, pc.createDataChannel("g", { ordered: true }));
-  try { const off = await pc.createOffer(); await pc.setLocalDescription(off); NET.sig.send("OFFER", remote, { sdp: pc.localDescription, type: "data", connectionId: L.cid, label: "g", reliable: true, serialization: "json", browser: "oseaarena" }); } catch (e) { pcLost(L, pc); }
+  try { const off = await pc.createOffer(); await pc.setLocalDescription(off); NET.sig.send("OFFER", L.id, { sdp: pc.localDescription, type: "data", connectionId: L.cid, label: "g", reliable: true, serialization: "json", browser: "oseaarena" }); } catch (e) { pcLost(L, pc); }
 }
 async function onSignal(m) {
   const src = m.src, p = m.payload || {}; if (p.osea) { relayIn(src, p); return; }
@@ -3785,7 +3809,7 @@ function bcSetup(room) { NET.bc = new BroadcastChannel(PEER_PREFIX + "veri-" + r
   NET.bc.onmessage = ev => { const m = ev.data; if (!m || m.to !== NET.myId) return; let L = NET.links.get(m.from); if (m.k === "hi") { if (!L) L = mk(m.from); NET.bc.postMessage({ to: m.from, from: NET.myId, k: "ok" }); linkOpen(L); } else if (m.k === "ok") { if (!L) L = mk(m.from); linkOpen(L); } else if (m.k === "d") { if (L) linkMsg(L, m.d); } else if (m.k === "bye") { if (L) { L.open = true; linkDrop(L); } } }; }
 function netHost() {
   return new Promise((res, rej) => {
-    netClose(); NET.isHost = true; NET.mode = "host"; NET.local = localMode(); NET.code = /^[A-Z]{4}$/.test(SV.room || "") ? SV.room : rid(4); NET.full = false;   /* aynı kurucu hep aynı oda koduyla açar: kopunca arkadaşlar aynı kodla döner */
+    netClose(); NET.isHost = true; NET.mode = "host"; NET.local = localMode(); NET.code = rid(4); NET.full = false;   /* her kurmada yeni kod: eski bir odanın koduyla karışmaz */
     const m = /[?&]oda=([A-Za-z]{4})/.exec(QS); if (m && NET.local) NET.code = m[1].toUpperCase();
     NET.myId = NET.hostId = PEER_PREFIX + NET.code;
     if (NET.local === 2) { bcSetup(NET.code); NET.ready = true; res(NET.code); return; }
@@ -3793,26 +3817,24 @@ function netHost() {
     let tries = 0, done = false; const go = () => { NET.myId = NET.hostId = PEER_PREFIX + NET.code; const S = NET.sig = Sig(NET.myId, {
       open() { if (NET.sig !== S) return; NET.ready = true; done = true; res(NET.code); },
       err(e) { if (NET.sig !== S) return; if (/kullanımda/.test(e) && !done && tries++ < 4) { S.close(); NET.code = rid(4); go(); } else if (!done) { done = true; S.close(); rej(e); } else toast(e, 3500); },
-      lost() { if (NET.sig === S) toast("Bağlantı sunucusuyla bağ koptu; yeniden bağlanılıyor…", 3000); }, reopen() { if (NET.sig === S) toast("Yeniden bağlandı"); },
-      closed() { if (NET.sig !== S) return; toast("Bağlantı sunucusuna ulaşılamıyor: yeni oyuncu katılamaz", 4000); for (const L of [...NET.links.values()]) if (!dcOpen(L)) linkDrop(L); },
+      lost() { if (NET.sig === S) { toast("Bağlantı sunucusuyla bağ koptu; yeniden bağlanılıyor…", 3000); NET.onSig && NET.onSig(); } }, reopen() { if (NET.sig === S) { toast("Oda yeniden açık"); NET.onSig && NET.onSig(); } },
       msg: onSignal, gone: sigGone }); }; go();
     setTimeout(() => { if (!done) { done = true; try { NET.sig && NET.sig.close(); } catch (e) { } rej("Bağlantı sunucusu yanıt vermedi. İnternetini denetle ve yeniden dene."); } }, 12000);
   });
 }
 function netJoin(code) {
   return new Promise((res, rej) => {
-    netClose(); NET.isHost = false; NET.mode = "client"; NET.local = localMode(); NET.code = codeClean(code); NET.full = false; NET.note = ""; NET.hostId = PEER_PREFIX + NET.code; NET.myId = PEER_PREFIX + NET.code + "-" + rid(6, 1); let done = false, t1 = 0, t2 = 0;
-    const NOROOM = "Oda bulunamadı. Kodu denetle; kurucu lobide bekliyor olmalı.";
-    const fin = ok => { if (done) return; done = true; clearInterval(iv); clearTimeout(t1); clearTimeout(t2); if (ok === true) { NET.ready = true; res(); } else { netClose(); rej(ok); } };
-    const iv = setInterval(() => { const L = NET.links.get(NET.hostId); if (NET.full) fin("Oda dolu (en fazla " + NET.max + " oyuncu)"); else if (L && L.open) { if (!dcOpen(L) && NET.local !== 2) NET.note = "yedek"; fin(true); } }, 100);
-    if (NET.local === 2) { bcSetup(NET.code); connectTo(NET.hostId); t1 = setTimeout(() => fin(NOROOM), 4000); return; }
-    const arm = () => { t1 = setTimeout(() => { const L = NET.links.get(NET.hostId); if (!L || (!L.rOk && !L.open)) fin(NOROOM); }, 8000); };
-    const h = { open() { connectTo(NET.hostId); arm(); }, err(e) { if (!done) fin(e); else toast(e, 3500); }, msg: onSignal,
-      gone(src) { if (src !== NET.hostId) return; if (!done) fin(NOROOM); else sigGone(src); },
-      lost() { if (done) toast("Bağlantı sunucusuyla bağ koptu; yeniden bağlanılıyor…", 3000); }, reopen() { if (done) toast("Yeniden bağlandı"); },
-      closed() { const L = NET.links.get(NET.hostId); if (!done) fin("Bağlantı sunucusuna ulaşılamadı (internet?)"); else if (L && !dcOpen(L)) linkDrop(L); } };
+    netClose(); NET.isHost = false; NET.mode = "client"; NET.local = localMode(); NET.code = codeClean(code); NET.full = false; NET.note = ""; NET.hostId = PEER_PREFIX + NET.code; NET.myId = PEER_PREFIX + NET.code + "-" + rid(6, 1); let done = false, t2 = 0;
+    let sawGone = false; const t0 = nowS(), WAIT = 26;
+    const why = () => sawGone ? "Oda bulunamadı: sunucuda “" + NET.code + "” kodlu açık oda yok. Kurucunun ekranındaki kodu denetle (her oda kurulduğunda kod değişir). Kurucunun telefonu açık ve lobi ekranında olmalı; ekran kapanırsa ya da başka uygulamaya geçilirse oda kapanır." : "Oda yanıt vermedi. Kurucunun telefonu açık ve lobi ekranında mı? İki telefonun da interneti açık olmalı.";
+    const fin = ok => { if (done) return; done = true; clearInterval(iv); clearTimeout(t2); NET.onWait = null; if (ok === true) { NET.ready = true; res(); } else { netClose(); rej(ok); } };
+    const iv = setInterval(() => { const L = NET.links.get(NET.hostId); if (NET.full) fin("Oda dolu (en fazla " + NET.max + " oyuncu)"); else if (L && L.open) { if (!dcOpen(L) && NET.local !== 2) NET.note = "yedek"; fin(true); } else if (NET.onWait) NET.onWait(sawGone, Math.max(0, Math.ceil(WAIT - (nowS() - t0)))); }, 100);
+    if (NET.local === 2) { bcSetup(NET.code); connectTo(NET.hostId); t2 = setTimeout(() => fin("Oda bulunamadı. Kodu denetle; kurucu lobide bekliyor olmalı."), 4000); return; }
+    const h = { open() { connectTo(NET.hostId); }, err(e) { if (!done) fin(e); else toast(e, 3500); }, msg: onSignal,
+      gone(src) { if (src !== NET.hostId) return; if (done) { sigGone(src); return; } sawGone = true; const L = NET.links.get(NET.hostId); if (L && !L.rOk) L.redo = true; },   /* kurucu şu an sunucuda yok: selamı yinelemeyi sürdür */
+      lost() { if (done) toast("Bağlantı sunucusuyla bağ koptu; yeniden bağlanılıyor…", 3000); NET.onSig && NET.onSig(); }, reopen() { if (done) toast("Yeniden bağlandı"); else if (!NET.links.get(NET.hostId)) connectTo(NET.hostId); NET.onSig && NET.onSig(); } };
     NET.sig = NET.local === 1 ? SigLocal(NET.myId, NET.code, h) : Sig(NET.myId, h);
-    t2 = setTimeout(() => fin("Odaya bağlanılamadı. İki telefonun da interneti açık mı? Yeniden dene."), 20000);
+    t2 = setTimeout(() => fin(why()), WAIT * 1000);
   });
 }
 function netBroadcast(o) { if (!NET.isHost) { const L = NET.links.get(NET.hostId); if (L && L.open) L.send(o); return; } for (const L of NET.links.values()) if (L.open && !L.rej) L.send(o); }
@@ -3823,6 +3845,9 @@ function netClose() {
   netBye(); try { if (NET.bc) NET.bc.close(); } catch (e) { }
   for (const L of [...NET.links.values()]) { clearTimeout(L.rt); clearTimeout(L.hiT); try { L.pc && L.pc.close(); } catch (e) { } } NET.links.clear(); try { NET.sig && NET.sig.close(); } catch (e) { } NET.sig = null; NET.bc = null; NET.mode = "solo"; NET.isHost = true; NET.ready = false; NET.myId = NET.hostId = "me";
 }
+let netHidAt = 0;
+document.addEventListener("visibilitychange", () => { if (document.hidden) { netHidAt = Date.now(); return; } const away = netHidAt ? Date.now() - netHidAt : 0; netHidAt = 0; const S = NET.sig; if (S && S.kick && NET.mode !== "solo" && (away > 2500 || !S.open)) S.kick(); });
+addEventListener("online", () => { const S = NET.sig; if (S && S.kick && !S.open) S.kick(); });
 addEventListener("pagehide", () => { try { netBye(); for (const L of NET.links.values()) L.pc && L.pc.close(); } catch (e) { } });
 /* ---------------- BAĞLANTI TESTİ ----------------
    Oyuncunun kendi telefonunda, gerçek sunucuya karşı çalışır; sonucu ekranda okunur ve kopyalanabilir.
@@ -4281,25 +4306,28 @@ function cardDraw(cv, c, bar) {
 }
 function cardMini(cv, c) { const x = cv.getContext("2d"), W = cv.width, H = cv.height, K = CARDS.find(k => k.id === c.kart) || CARDS[0], g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, K.c[0]); g.addColorStop(1, K.c[1]); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = "rgba(0,0,0,.28)"; x.beginPath(); x.arc(W / 2, H / 2, H * 0.4, 0, 7); x.fill(); emblemDraw(x, c.amb, W / 2, H / 2, H * 0.25, "#fff"); x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 3; x.strokeRect(1.5, 1.5, W - 3, H - 3); }
 /* ---------------- silah küçük resimleri (bir kez çizilir, önbelleklenir) ---------------- */
-/* saydam zeminli 3B küçük resim: nesne ölçülür, ortalanır, dik izdüşümle çizilir */
+/* saydam zeminli 3B küçük resim: ana WebGL tuvalinin bir köşesine çizilir ve 2B tuvale kopyalanır.
+   Ekran kartından geri okuma (readPixels / toDataURL) yoktur; telefonda takılma yapmaz. */
 function rtShot(piv, W, H, pad = 0.54) {
-  const key = W + "x" + H, rts = UI.rts || (UI.rts = {}), rt = rts[key] || (rts[key] = new THREE.WebGLRenderTarget(W, H, { colorSpace: THREE.SRGBColorSpace })), sc = UI.tsc || (UI.tsc = (() => { const s = new THREE.Scene(); s.environment = GFX.env; s.add(new THREE.HemisphereLight(0xffffff, 0x8a9098, 3.0)); const d = new THREE.DirectionalLight(0xffffff, 4.6); d.position.set(1, 1.5, 1.4); s.add(d); const k = new THREE.DirectionalLight(0xffd9a0, 2.2); k.position.set(-1.2, 0.6, -0.8); s.add(k); return s; })());
+  const sc = UI.tsc || (UI.tsc = (() => { const s = new THREE.Scene(); s.environment = GFX.env; s.add(new THREE.HemisphereLight(0xffffff, 0x8a9098, 2.6)); const d = new THREE.DirectionalLight(0xffffff, 4.4); d.position.set(1, 1.5, 1.4); s.add(d); const k = new THREE.DirectionalLight(0xffd9a0, 2.4); k.position.set(-1.2, 0.6, -0.8); s.add(k); return s; })());
+  const r = GFX.r, gl = r.domElement, pr = r.getPixelRatio(), k0 = Math.min(1, gl.width / W, gl.height / H), w = Math.floor(W * k0), h = Math.floor(H * k0);
   sc.add(piv); piv.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(piv), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3()), k = Math.max(sz.x / (W / H), sz.y) * pad, cam = new THREE.OrthographicCamera(-k * W / H, k * W / H, k, -k, 0.01, 30); cam.position.set(c.x, c.y, c.z + 8); cam.lookAt(c);
-  const r = GFX.r; r.setRenderTarget(rt); r.setClearColor(0x000000, 0); r.clear(); r.render(sc, cam); const px = new Uint8Array(W * H * 4); r.readRenderTargetPixels(rt, 0, 0, W, H, px); r.setRenderTarget(null); sc.remove(piv);
-  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d"), im = x.createImageData(W, H); for (let y = 0; y < H; y++) im.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); x.putImageData(im, 0, 0); return cv;
+  r.setRenderTarget(null); r.setViewport(0, 0, w / pr, h / pr); r.setScissor(0, 0, w / pr, h / pr); r.setScissorTest(true); r.setClearColor(0x000000, 0); r.clear(); r.render(sc, cam); sc.remove(piv);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; cv.getContext("2d").drawImage(gl, 0, gl.height - h, w, h, 0, 0, W, H); r.setScissorTest(false); r.setViewport(0, 0, GFX.w, GFX.h); return cv;
 }
-/* silah küçük resmi; anahtar: "silah" ya da "silah~kaplama" */
+/* silah küçük resmi; anahtar: "silah" ya da "silah~kaplama". Listelerde <canvas data-w=anahtar> olarak durur */
 function thumbKey(id, fin) { return fin && fin !== "mat" ? id + "~" + fin : id; }
 function thumbMake(key) {
-  if (!gfxInit()) return ""; const [id, fin] = key.split("~"), g = buildWeapon(id, {}, fin || "mat"), piv = new THREE.Group(), c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); g.position.sub(c); piv.add(g); piv.rotation.set(0.1, -Math.PI / 2 + 0.3, 0);
-  const cv = rtShot(piv, 480, 160, 0.52); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return cv.toDataURL("image/png");
+  if (!gfxInit()) return null; const [id, fin] = key.split("~"), g = buildWeapon(id, {}, fin || "mat"), piv = new THREE.Group(), c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); g.position.sub(c); piv.add(g); piv.rotation.set(0.1, -Math.PI / 2 + 0.3, 0);
+  const cv = rtShot(piv, 480, 160, 0.52); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return cv;
 }
-function thumb(key) { if (UI.thumbs[key]) return UI.thumbs[key]; if (!UI.thQ.includes(key)) UI.thQ.push(key); return "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }
-function thumbTick() { if (!UI.thQ.length) return; const key = UI.thQ.shift(); try { UI.thumbs[key] = thumbMake(key); } catch (e) { UI.thumbs[key] = "data:,"; } for (const im of document.querySelectorAll('img[data-w="' + key + '"]')) im.src = UI.thumbs[key]; }
+function thEl(key) { return "<canvas data-w='" + key + "' width='480' height='160'></canvas>"; }
+function thumbFill() { for (const c of document.querySelectorAll("canvas[data-w]")) { if (c.dataset.ok) continue; const t = UI.thumbs[c.dataset.w]; if (t) { c.getContext("2d").drawImage(t, 0, 0); c.dataset.ok = "1"; } else if (t === undefined && !UI.thQ.includes(c.dataset.w)) UI.thQ.push(c.dataset.w); } }
+function thumbTick() { if (!UI.thQ.length) return; const key = UI.thQ.shift(); try { UI.thumbs[key] = thumbMake(key); } catch (e) { UI.thumbs[key] = null; } thumbFill(); }
 /* ---------------- ANA MENÜ ---------------- */
 function coinsUp() { for (const id of ["mCoin", "aCoin", "gCoin", "cCoin", "kCoin", "tCoin", "sCoin"]) if ($(id)) $(id).textContent = fmt(SV.coins); }
 function uiMenu() {
-  scr("menu"); const r = rankOf(SV.xp); cardDraw($("mcard"), myCard(), r.k); coinsUp(); $("mRank").innerHTML = "<b style='color:var(--tx)'>" + esc(RANKS[r.lv]) + "</b><br>" + (r.lv < RANKS.length - 1 ? "sonraki rütbeye " + fmt(r.next - SV.xp) + " XP" : "en yüksek rütbe"); $("ver").textContent = VER;
+  scr("menu"); wakeOff(); const r = rankOf(SV.xp); cardDraw($("mcard"), myCard(), r.k); coinsUp(); $("mRank").innerHTML = "<b style='color:var(--tx)'>" + esc(RANKS[r.lv]) + "</b><br>" + (r.lv < RANKS.length - 1 ? "sonraki rütbeye " + fmt(r.next - SV.xp) + " XP" : "en yüksek rütbe"); $("ver").textContent = VER;
   const n = SV.crates.length; $("crB").style.display = n ? "block" : "none"; $("crB").textContent = n; menuShow(); music("menu");
   let dailyNow = false;
   if (!UI.daily) { UI.daily = true; const d = dailyCheck(); if (d) { dailyNow = true; coinsUp(); setTimeout(() => { sfx("buy"); msg("Günlük Giriş · " + d.day + ". gün", "<p>Bugünkü ödülün: <b class='am'>★ " + d.coins + " yıldız</b>" + (d.crate >= 0 ? " ve bir <b style='color:" + rarC(d.crate) + "'>" + RAR[d.crate].n + "</b> destek sandığı" : "") + ".</p><p class='mu'>Art arda 7 gün girersen 7. gün en az Nadir bir sandık gelir.</p>", [{ t: "Al", fn: uiMenu }]); }, 500); } }
@@ -4312,32 +4340,47 @@ function menuShow() {
   $("mStat").innerHTML = statTable(id, SV.builds[id]); for (const b of $("mSw").children) b.classList.toggle("sel", b.dataset.s === sl);
 }
 /* ---------------- MOD SEÇİMİ ---------------- */
-function uiMode() { scr("mod"); UI.show = null; for (const im of document.querySelectorAll("#modes img[data-art]")) if (!im.dataset.ok) { im.src = modeArt(im.dataset.art); im.dataset.ok = "1"; } }
-/* mod kartı resimleri: tuvalle çizilir (Tek Başına kartındaki dron oyunun kendi 3B modelidir) */
-function modeArt(kind) {
-  const A = UI.art || (UI.art = {}); if (A[kind]) return A[kind]; const W = 340, H = 440, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+function uiMode() { scr("mod"); UI.show = null; let drew = false; for (const cv of document.querySelectorAll("#modes canvas[data-art]")) if (!cv.dataset.ok) { try { modeArt(cv.dataset.art, cv); cv.dataset.ok = "1"; drew = true; } catch (e) { console.warn(e); } } if (drew) showRender(0); }
+/* mod kartı resimleri: katmanlı manzara tuvalle çizilir; dronlar ve silahlar oyunun kendi 3B modelleridir */
+function modeArt(kind, cv) {
+  const W = cv.width, H = cv.height, x = cv.getContext("2d"); let sd = kind.length * 977 + 13; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
   const sky = st => { const g = x.createLinearGradient(0, 0, 0, H); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); x.fillStyle = g; x.fillRect(0, 0, W, H); }, glow = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2); };
-  if (kind === "solo") {
-    sky(["#07202e", "#0d4756", "#178088", "#0a1b25"]); glow(W / 2, H * 0.36, 190, "rgba(130,255,240,.34)"); const hz = H * 0.6; x.strokeStyle = "rgba(120,240,230,.3)"; x.lineWidth = 1.2;
-    for (let i = -12; i <= 12; i++) { x.beginPath(); x.moveTo(W / 2 + i * 12, hz); x.lineTo(W / 2 + i * 96, H); x.stroke(); } for (let j = 0; j < 8; j++) { const y = hz + Math.pow(j / 7, 2) * (H - hz); x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
-    const mini = (cx, cy, s) => { x.fillStyle = "rgba(6,20,28,.85)"; x.beginPath(); x.ellipse(cx, cy, 15 * s, 7 * s, 0, 0, 7); x.fill(); for (const d of [-1, 1]) { x.beginPath(); x.ellipse(cx + d * 19 * s, cy - 5 * s, 11 * s, 2.4 * s, 0, 0, 7); x.fill(); } x.fillStyle = "#ff5a3c"; x.beginPath(); x.arc(cx, cy + 1 * s, 2.6 * s, 0, 7); x.fill(); };
-    mini(58, 96, 0.9); mini(286, 132, 1.15); mini(252, 54, 0.65);
-    let d = null; try { if (gfxInit()) { const g = mkDrone("sinek"), p = new THREE.Group(); p.add(g); p.rotation.set(0.3, -0.55, 0.06); d = rtShot(p, 420, 330, 0.56); } } catch (e) { d = null; }
-    if (d) x.drawImage(d, W / 2 - 210, H * 0.37 - 165); else mini(W / 2, H * 0.37, 4.2);
-  } else if (kind === "ffa") {
-    sky(["#2c0b2a", "#7d1c48", "#de5a2c", "#2a0c12"]); const cx = W / 2, cy = H * 0.38; glow(cx, cy, 200, "rgba(255,190,120,.3)");
-    x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, 30, 0, 7); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, 52, 0, 7); x.globalAlpha = 0.45; x.stroke(); x.globalAlpha = 1; for (const [a, b] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { x.beginPath(); x.moveTo(cx + a * 16, cy + b * 16); x.lineTo(cx + a * 44, cy + b * 44); x.stroke(); } x.fillStyle = "#fff"; x.beginPath(); x.arc(cx, cy, 3.5, 0, 7); x.fill();
-    const who = (px, py, col, s) => { x.fillStyle = col; x.beginPath(); x.arc(px, py - 26 * s, 11 * s, 0, 7); x.fill(); x.beginPath(); x.moveTo(px - 17 * s, py + 26 * s); x.lineTo(px - 12 * s, py - 10 * s); x.quadraticCurveTo(px, py - 17 * s, px + 12 * s, py - 10 * s); x.lineTo(px + 17 * s, py + 26 * s); x.closePath(); x.fill();
-      x.strokeStyle = col; x.lineWidth = 3; const bw = 30 * s, bh = 46 * s, q = 10 * s; for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { x.beginPath(); x.moveTo(px + sx * bw, py + sy * bh - sy * q); x.lineTo(px + sx * bw, py + sy * bh); x.lineTo(px + sx * bw - sx * q, py + sy * bh); x.stroke(); } };
-    who(cx - 108, cy + 44, "#ffb020", 1.0); who(cx + 108, cy + 40, "#36c5f0", 1.0); who(cx - 62, cy - 96, "#b46bff", 0.7); who(cx + 66, cy - 100, "#5dff9a", 0.7);
-  } else {
-    sky(["#101826", "#16233a", "#0c121c"]); x.save(); x.beginPath(); x.moveTo(0, 0); x.lineTo(W * 0.62, 0); x.lineTo(W * 0.38, H); x.lineTo(0, H); x.closePath(); x.clip(); sky(["#ff9a2e", "#d9641a", "#5a2408"]); x.restore();
-    x.save(); x.beginPath(); x.moveTo(W * 0.62, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W * 0.38, H); x.closePath(); x.clip(); sky(["#3aa8ff", "#1b62c2", "#0a2550"]); x.restore();
-    x.strokeStyle = "rgba(255,255,255,.92)"; x.lineWidth = 5; x.beginPath(); x.moveTo(W * 0.62, 0); x.lineTo(W * 0.38, H); x.stroke();
-    const shield = (cx, cy, s, c1, c2) => { x.save(); x.translate(cx, cy); x.scale(s, s); x.beginPath(); x.moveTo(0, -52); x.lineTo(42, -36); x.lineTo(38, 14); x.quadraticCurveTo(30, 44, 0, 58); x.quadraticCurveTo(-30, 44, -38, 14); x.lineTo(-42, -36); x.closePath(); x.fillStyle = "rgba(6,10,16,.78)"; x.fill(); x.lineWidth = 6; x.strokeStyle = c1; x.stroke(); x.fillStyle = c2; x.beginPath(); x.moveTo(0, -30); x.lineTo(22, -20); x.lineTo(20, 10); x.quadraticCurveTo(15, 28, 0, 36); x.quadraticCurveTo(-15, 28, -20, 10); x.lineTo(-22, -20); x.closePath(); x.fill(); x.restore(); };
-    shield(W * 0.27, H * 0.34, 1.0, "#ffd08a", "#ffb020"); shield(W * 0.73, H * 0.42, 1.0, "#a8dcff", "#36c5f0");
+  const ridge = (y0, amp, col, n, sharp) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, H); let px = 0, py = y0 - R() * amp; x.lineTo(0, py); while (px < W) { const nx = px + W / n * (0.6 + R() * 0.8), ny = y0 - R() * amp; if (sharp) { x.lineTo((px + nx) / 2, Math.min(py, ny) - amp * (0.25 + R() * 0.5)); x.lineTo(nx, ny); } else x.quadraticCurveTo((px + nx) / 2, Math.min(py, ny) - amp * 0.5 * R(), nx, ny); px = nx; py = ny; } x.lineTo(W, H); x.closePath(); x.fill(); };
+  const stars = (n, yMax) => { x.fillStyle = "#fff"; for (let i = 0; i < n; i++) { x.globalAlpha = 0.25 + R() * 0.7; const s = R() < 0.12 ? 1.7 : 0.9; x.fillRect(R() * W, R() * yMax, s, s); } x.globalAlpha = 1; };
+  const shot = (obj, w, h, pad) => { try { return gfxInit() ? rtShot(obj, w, h, pad) : null; } catch (e) { return null; } };
+  const put = (img, cx, cy, w, rot, flip, gc) => { if (!img) return; const h = w * img.height / img.width; x.save(); x.translate(cx, cy); x.rotate(rot || 0); x.scale(flip || 1, 1); if (gc) { x.shadowColor = gc; x.shadowBlur = 20; } x.drawImage(img, -w / 2, -h / 2, w, h); x.restore(); };
+  const vig = () => { const g = x.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.45, H * 0.85); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.55)"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+  if (kind === "solo") {                                   /* gece vadisi, ay, ışıldaklar; önde nöbetçi dron */
+    sky(["#04121c", "#08293a", "#0f5560", "#2aa3a0"]); stars(70, H * 0.42); const mx = W * 0.77, my = H * 0.16;
+    glow(mx, my, 130, "rgba(190,255,245,.36)"); x.fillStyle = "#e8fff9"; x.beginPath(); x.arc(mx, my, 30, 0, 7); x.fill(); x.fillStyle = "rgba(110,180,180,.32)"; for (const [a, b, r] of [[-9, -6, 7], [9, 5, 5], [-2, 12, 4]]) { x.beginPath(); x.arc(mx + a, my + b, r, 0, 7); x.fill(); }
+    ridge(H * 0.62, 64, "#14606a", 5, 1); ridge(H * 0.7, 48, "#0d4650", 6, 1);
+    for (const [bx, a] of [[W * 0.18, -0.3], [W * 0.86, 0.26]]) { const tx = bx + Math.sin(a) * 330, ty = H * 0.8 - 330, g = x.createLinearGradient(bx, H * 0.8, tx, ty); g.addColorStop(0, "rgba(170,255,240,.3)"); g.addColorStop(1, "rgba(170,255,240,0)"); x.fillStyle = g; x.beginPath(); x.moveTo(bx - 5, H * 0.8); x.lineTo(bx + 5, H * 0.8); x.lineTo(tx + 48, ty); x.lineTo(tx - 48, ty); x.closePath(); x.fill(); }
+    ridge(H * 0.8, 34, "#082c35", 7); ridge(H * 0.91, 24, "#051a21", 8);
+    const mk = (ry, rx) => { const g = mkDrone("sinek"), p = new THREE.Group(); p.add(g); p.rotation.set(rx, ry, 0.05); return p; }, far = shot(mk(0.7, 0.18), 220, 160, 0.6), hero = shot(mk(-0.52, 0.3), 460, 350, 0.58);
+    x.globalAlpha = 0.8; put(far, W * 0.17, H * 0.27, 78); put(far, W * 0.5, H * 0.1, 50, 0, -1); x.globalAlpha = 1;
+    const g2 = x.createLinearGradient(0, H * 0.5, 0, H * 0.86); g2.addColorStop(0, "rgba(255,96,64,.36)"); g2.addColorStop(1, "rgba(255,96,64,0)"); x.fillStyle = g2; x.beginPath(); x.moveTo(W * 0.56, H * 0.5); x.lineTo(W * 0.94, H * 0.88); x.lineTo(W * 0.5, H * 0.88); x.closePath(); x.fill();
+    glow(W * 0.5, H * 0.46, 160, "rgba(120,255,235,.24)"); if (hero) put(hero, W * 0.5, H * 0.44, W * 1.04, -0.05, 1, "rgba(0,0,0,.6)");
+  } else if (kind === "ffa") {                              /* gün batımı sıradağları; dört köşeden ortaya çevrilmiş dört silah */
+    sky(["#140822", "#4a1140", "#b23a3c", "#f3a551"]); stars(40, H * 0.26); glow(W * 0.5, H * 0.63, 200, "rgba(255,214,140,.55)"); x.fillStyle = "#ffe6a8"; x.beginPath(); x.arc(W * 0.5, H * 0.64, 46, 0, 7); x.fill();
+    ridge(H * 0.68, 74, "#7a2147", 4, 1); ridge(H * 0.76, 56, "#4c1338", 5, 1); ridge(H * 0.85, 34, "#2a0b24", 7); ridge(H * 0.94, 22, "#14050f", 8);
+    const W3 = id => { const g = buildWeapon(id, {}, "mat"), p = new THREE.Group(), c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); g.position.sub(c); p.add(g); p.rotation.set(0.12, -Math.PI / 2 + 0.22, 0); const im = shot(p, 440, 190, 0.52); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return im; };
+    const cx = W * 0.5, cy = H * 0.35; glow(cx, cy, 130, "rgba(255,255,255,.3)");
+    put(W3("lodos"), cx - 82, cy - 82, 196, 0.52, 1, "#ffb020"); put(W3("saganak"), cx + 82, cy - 82, 196, -0.52, -1, "#36c5f0"); put(W3("poyraz"), cx - 80, cy + 82, 172, -0.52, 1, "#c58bff"); put(W3("deprem"), cx + 70, cy + 76, 104, 0.52, -1, "#5dff9a");
+    x.save(); x.translate(cx, cy); x.fillStyle = "#fff"; x.shadowColor = "#ffd27a"; x.shadowBlur = 26; x.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, r = i % 2 ? 6 : i % 4 ? 18 : 32; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.restore();
+  } else {                                                  /* iki takım karşı karşıya: telefonlarını doğrultmuş turuncu ve mavi oyuncular */
+    const half = (pts, st) => { x.save(); x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.clip(); sky(st); x.restore(); };
+    half([[0, 0], [W * 0.6, 0], [W * 0.4, H], [0, H]], ["#2a1206", "#8a3a10", "#ff9a2e", "#ffb65a"]); half([[W * 0.6, 0], [W, 0], [W, H], [W * 0.4, H]], ["#06101f", "#10346e", "#2f8fe6", "#6cc4ff"]);
+    glow(W * 0.5, H * 0.42, 150, "rgba(255,255,255,.3)"); x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 4; x.beginPath(); x.moveTo(W * 0.6, 0); x.lineTo(W * 0.4, H); x.stroke();
+    const fig = (cx, by, s, dir, c1, c2) => { x.save(); x.translate(cx, by); x.scale(s * dir, s); const g = x.createLinearGradient(-34, 0, 40, 0); g.addColorStop(0, c2); g.addColorStop(1, c1); x.fillStyle = g;
+      x.beginPath(); x.moveTo(-32, 20); x.lineTo(-36, -70); x.quadraticCurveTo(-32, -98, -8, -102); x.lineTo(12, -102); x.quadraticCurveTo(32, -98, 36, -70); x.lineTo(32, 20); x.closePath(); x.fill(); x.beginPath(); x.arc(2, -126, 23, 0, 7); x.fill();
+      x.fillStyle = c2; x.beginPath(); x.arc(2, -130, 24, Math.PI, 0); x.lineTo(30, -124); x.lineTo(-22, -124); x.closePath(); x.fill(); x.fillStyle = "rgba(255,255,255,.88)"; x.fillRect(8, -124, 17, 7);
+      x.fillStyle = c1; x.beginPath(); x.moveTo(6, -90); x.lineTo(56, -80); x.lineTo(56, -64); x.lineTo(4, -66); x.closePath(); x.fill(); x.fillStyle = "#0b0f14"; x.fillRect(53, -92, 11, 34); x.fillStyle = "rgba(255,255,255,.92)"; x.fillRect(55, -89, 7, 26); x.restore(); };
+    const by = H * 0.72; fig(W * 0.08, by - 8, 0.62, 1, "#c96a14", "#5a2a08"); fig(W * 0.3, by - 4, 0.74, 1, "#e07d1a", "#6a320a"); fig(W * 0.17, by + 14, 0.98, 1, "#ffb020", "#8a4a0c");
+    fig(W * 0.92, by - 8, 0.62, -1, "#1f6fc0", "#0a2550"); fig(W * 0.7, by - 4, 0.74, -1, "#2a8ae0", "#0c2f66"); fig(W * 0.83, by + 14, 0.98, -1, "#36c5f0", "#104a86");
+    for (const [cx, col, t] of [[W * 0.2, "#ffb020", "TURUNCU"], [W * 0.8, "#36c5f0", "MAVİ"]]) { x.save(); x.translate(cx, H * 0.17); x.beginPath(); x.moveTo(0, -30); x.lineTo(25, -21); x.lineTo(22, 8); x.quadraticCurveTo(17, 26, 0, 34); x.quadraticCurveTo(-17, 26, -22, 8); x.lineTo(-25, -21); x.closePath(); x.fillStyle = "rgba(6,10,16,.8)"; x.fill(); x.lineWidth = 4; x.strokeStyle = col; x.stroke(); x.fillStyle = col; x.font = "900 13px 'Arial Narrow',Arial,sans-serif"; x.textAlign = "center"; x.fillText(t, 0, 54); x.restore(); }
+    x.save(); x.translate(W * 0.5, H * 0.42); x.fillStyle = "rgba(8,12,17,.9)"; x.beginPath(); x.arc(0, 0, 27, 0, 7); x.fill(); x.lineWidth = 3; x.strokeStyle = "#fff"; x.stroke(); x.fillStyle = "#fff"; x.font = "italic 900 22px 'Arial Narrow',Arial,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("VS", 0, 1); x.restore();
   }
-  try { return A[kind] = cv.toDataURL("image/jpeg", 0.88); } catch (e) { return ""; }
+  vig();
 }
 /* ---------------- GÜÇ TABLOSU, CEPHANELİK, ATÖLYE, MAĞAZA ---------------- */
 function statRow(n, v, base, max, inv, txt) { const k = clamp(inv ? 1 - (v - inv[0]) / (inv[1] - inv[0]) : v / max, 0.03, 1), kb = clamp(inv ? 1 - (base - inv[0]) / (inv[1] - inv[0]) : base / max, 0.03, 1); return "<div class='stat'><span>" + n + "</span><i><u class='d' style='width:" + (Math.max(k, kb) * 100).toFixed(0) + "%;background:" + (k >= kb ? "#37d67a" : "#c8463c") + "'></u><u style='width:" + (Math.min(k, kb) * 100).toFixed(0) + "%'></u></i><em>" + txt + "</em></div>"; }
@@ -4352,8 +4395,8 @@ function tryWeapon(id) { UI.tryW = id; goPlay("alan"); }
 function uiArm(sel) {
   if (sel) UI.sel = sel; scr("arm"); coinsUp(); const L = $("aList"); let h = "";
   for (const c in CLS) { h += "<div class='sth' style='margin:6px 4px 5px'>" + CLS[c].toUpperCase() + "</div>"; for (const w of WEAPONS.filter(w => w.c === c)) { const own = SV.weapons[w.id], eq = SV.load.p === w.id ? "BİRİNCİL" : SV.load.s === w.id ? "İKİNCİL" : "", tk = thumbKey(w.id, own ? SV.fin[w.id] : "");
-    h += "<button class='wc" + (UI.sel === w.id ? " sel" : "") + "' data-w='" + w.id + "' style='--rc:" + rarC(w.r) + "'><img data-w='" + tk + "' src='" + thumb(tk) + "' alt=''><span class='nm'><b>" + w.n + "</b><span style='color:" + (eq ? "#37d67a" : own ? "#8b98a8" : "#ffb020") + "'>" + (eq || (own ? "SENDE" : "★ " + fmt(w.pr))) + "</span></span></button>"; } }
-  L.innerHTML = h; for (const b of L.querySelectorAll(".wc")) b.onclick = () => { sfx("tab"); uiArm(b.dataset.w); };
+    h += "<button class='wc" + (UI.sel === w.id ? " sel" : "") + "' data-w='" + w.id + "' style='--rc:" + rarC(w.r) + "'>" + thEl(tk) + "<span class='nm'><b>" + w.n + "</b><span style='color:" + (eq ? "#37d67a" : own ? "#8b98a8" : "#ffb020") + "'>" + (eq || (own ? "SENDE" : "★ " + fmt(w.pr))) + "</span></span></button>"; } }
+  L.innerHTML = h; thumbFill(); for (const b of L.querySelectorAll(".wc")) b.onclick = () => { sfx("tab"); uiArm(b.dataset.w); };
   armDet(); const s = L.querySelector(".sel"); if (s && sel) s.scrollIntoView({ block: "nearest" });
 }
 function armDet() {
@@ -4389,9 +4432,9 @@ function uiStore() {
   scr("store"); coinsUp(); UI.show = null; const B = $("sBody"), st0 = B.scrollTop;
   let h = "<p class='mu' style='margin:0 0 8px;font-size:12.5px;line-height:1.4'>Mağazada gerçek para geçmez: her şey maçlarda kazandığın <b class='am'>★ yıldızla</b> alınır. Yıldız; maç sonunda, rütbe atlayınca, günlük girişte ve sandıklardan gelir. Pakette zaten sende olan parça için ödemezsin.</p><div class='pgrid'>";
   for (const p of PACKS) { const own = packOwned(p), pr = packPrice(p), f = FBY[p.fin], c = CHARMS.find(q => q.id === p.sus), tk = thumbKey(p.w[0], p.fin), have = p.w.filter(id => SV.weapons[id]).length;
-    h += "<div class='pk' style='--rc:" + rarC(p.r) + "66'><div class='im'><img data-w='" + tk + "' src='" + thumb(tk) + "' alt=''>" + (p.w.length > 1 ? "<div class='mn'>" + p.w.slice(1).map(id => { const k = thumbKey(id, p.fin); return "<img data-w='" + k + "' src='" + thumb(k) + "' alt=''>"; }).join("") + "</div>" : "") + "</div><div class='tx'><b class='cnd'>" + p.n + " <small style='color:" + rarC(p.r) + ";font-style:normal;font-size:11px'>" + RAR[p.r].n + "</small></b><small>" + p.ds + "</small><small style='color:#cfd8e3'>" + p.w.map(id => WBY[id].n).join(" + ") + " · " + f.n + " kaplaması · " + c.n + " süsü</small>" + (!own && have ? "<small>" + (have === p.w.length ? "Silah sende: yalnız görünümü ödersin." : have + " silah sende: onlar için ödemezsin.") + "</small>" : "")
+    h += "<div class='pk' style='--rc:" + rarC(p.r) + "66'><div class='im'>" + thEl(tk) + (p.w.length > 1 ? "<div class='mn'>" + p.w.slice(1).map(id => thEl(thumbKey(id, p.fin))).join("") + "</div>" : "") + "</div><div class='tx'><b class='cnd'>" + p.n + " <small style='color:" + rarC(p.r) + ";font-style:normal;font-size:11px'>" + RAR[p.r].n + "</small></b><small>" + p.ds + "</small><small style='color:#cfd8e3'>" + p.w.map(id => WBY[id].n).join(" + ") + " · " + f.n + " kaplaması · " + c.n + " süsü</small>" + (!own && have ? "<small>" + (have === p.w.length ? "Silah sende: yalnız görünümü ödersin." : have + " silah sende: onlar için ödemezsin.") + "</small>" : "")
       + (own ? "<button class='b g sm' data-go='" + p.id + "'>Sende · Cephanelikte gör</button>" : "<button class='b sm' data-pk='" + p.id + "'" + (SV.coins < pr ? " style='opacity:.55'" : "") + ">Al · ★ " + fmt(pr) + "</button>") + "</div></div>"; }
-  B.innerHTML = h + "</div><p class='mu' style='margin:10px 0 0;font-size:12px'>Tek tek silahlar, parçalar ve öteki kaplamalar Cephanelik, Atölye ve Kozmetik'te; onlar da yalnız yıldızla alınır.</p>"; B.scrollTop = st0;
+  B.innerHTML = h + "</div><p class='mu' style='margin:10px 0 0;font-size:12px'>Tek tek silahlar, parçalar ve öteki kaplamalar Cephanelik, Atölye ve Kozmetik'te; onlar da yalnız yıldızla alınır.</p>"; B.scrollTop = st0; thumbFill();
   for (const b of B.querySelectorAll("[data-go]")) b.onclick = () => { sfx("click"); uiArm(PACKS.find(p => p.id === b.dataset.go).w[0]); };
   for (const b of B.querySelectorAll("[data-pk]")) b.onclick = () => { const p = PACKS.find(q => q.id === b.dataset.pk), pr = packPrice(p); if (SV.coins < pr) { sfx("deny"); toast(fmt(pr - SV.coins) + " yıldız eksik. Maç oynayarak kazanırsın."); return; }
     msg(p.n, "<p>" + p.w.map(id => "<b>" + WBY[id].n + "</b>").join(", ") + ", <b>" + FBY[p.fin].n + "</b> kaplaması ve <b>" + CHARMS.find(q => q.id === p.sus).n + "</b> süsü.</p><p>Tutarı: <b class='am'>★ " + fmt(pr) + "</b> · Sende: ★ " + fmt(SV.coins) + "</p>", [{ t: "Vazgeç", c: "g" }, { t: "Al", fn: () => { if (!packBuy(p)) { sfx("deny"); return; } sfx("buy"); buzz([30, 30, 60]); toast(p.n + " artık senin"); uiStore(); } }]); };
@@ -4488,7 +4531,7 @@ function roomDialog(mode, code) {
   codeDraw(); for (const b of $("jKeys").children) b.onclick = () => codeKey(b.dataset.k); $("jBk").onclick = () => codeKey("<");
   $("jM0").onclick = () => { md = "ffa"; $("jM0").classList.add("sel"); $("jM1").classList.remove("sel"); sfx("tab"); }; $("jM1").onclick = () => { md = "takim"; $("jM1").classList.add("sel"); $("jM0").classList.remove("sel"); sfx("tab"); };
   const enter = host => { const c = codeClean($("jCode").value); if (!host && c.length !== 4) { sfx("deny"); toast("Kod 4 harf olmalı"); return; } SV.name = ($("jName").value || "").trim().slice(0, 12); persist(true); ov("oMsg", false);
-    const go = async () => { UI.again = go; if (!(await prep())) return; ov("oLoad", true); $("ldT").textContent = host ? "Oda kuruluyor…" : c + " odasına bağlanılıyor…"; $("ldI").style.width = "100%";
+    const go = async () => { UI.again = go; NET.onWait = (gone, left) => { $("ldT").textContent = gone ? "Bu kodla açık oda henüz görünmüyor. Kurucunun lobi ekranında olması bekleniyor… " + left + " sn" : c + " odasına bağlanılıyor…"; }; if (!(await prep())) return; ov("oLoad", true); $("ldT").textContent = host ? "Oda kuruluyor…" : c + " odasına bağlanılıyor…"; $("ldI").style.width = "100%";
       try { if (host) await roomHost(md); else await roomJoin(c); ov("oLoad", false); uiLobby(); if (!host && NET.note === "yedek") toast("Doğrudan bağlantı kurulamadı; yedek yoldan bağlandın. Küçük bir gecikme olabilir.", 4500); }
       catch (e) { ov("oLoad", false); camStop(); detRun(false); roomLeave(); msg("Bağlanılamadı", "<p>" + esc(String(e && e.message || e)) + "</p>" + (host ? "" : "<p class='mu'>Girilen kod: <b style='letter-spacing:.2em;color:#e9eef5'>" + c + "</b></p>"), [{ t: "Menü", c: "g", fn: uiMenu }, { t: "Bağlantı testi", c: "g", fn: () => { uiMenu(); uiNetTest(); } }, { t: "Yeniden dene", fn: () => { uiMenu(); roomDialog(md, host ? "" : c); } }]); } };
     if (!SV.safetyOk) uiSafety(go); else go(); };
@@ -4509,9 +4552,13 @@ function codeDlgOn(e) { return $("jCode") && $("oMsg").classList.contains("on") 
 function qrBig() { if (!NET.code) return; sfx("click"); msg("Odaya katıl", "<div style='display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap'><canvas id='qrB' width='600' height='600' style='width:min(calc(var(--vh)*56),270px);height:min(calc(var(--vh)*56),270px);border-radius:10px;background:#fff'></canvas><div style='max-width:210px'><div class='cnd' style='font-size:46px;font-weight:900;letter-spacing:.2em;color:var(--am);line-height:1'>" + NET.code + "</div><p class='mu' style='margin-top:8px'>Öteki telefonun kamerasıyla okut ya da oyunda “Kodla katıl”a bu dört harfi gir.</p></div></div>", [{ t: "Kapat" }]); qrDraw($("qrB"), joinLink()); }
 function joinLink() { return location.origin + location.pathname + "?oda=" + NET.code; }
 function qrDraw(cv, text) { try { const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), x = cv.getContext("2d"), W = cv.width, m = 2, s = W / (n + m * 2); x.fillStyle = "#fff"; x.fillRect(0, 0, W, W); x.fillStyle = "#000"; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(Math.floor((c + m) * s), Math.floor((r + m) * s), Math.ceil(s), Math.ceil(s)); } catch (e) { } }
+/* lobide sunucu bağı: kurucuda "oda açık" / "bağ koptu" */
+function lobbyNet() { const e = $("lobNet"); if (!e) return; if (NET.mode === "solo" || NET.local === 2 || !NET.sig) { e.textContent = ""; return; } const ok = !!NET.sig.open, bad = "<span style='color:#ff6b5e'>○ Sunucuyla bağ koptu; yeniden bağlanılıyor…</span>";
+  e.innerHTML = NET.isHost ? (ok ? "<span style='color:#37d67a'>● Oda açık</span> <span class='mu'>· arkadaşların katılana dek bu ekranda kal</span>" : bad) : ok ? "" : bad; }
+NET.onSig = () => { if (UI.scr === "lobby") lobbyNet(); };
 function uiLobby() {
   if (G.state !== "lobi" && G.state !== "end") return; if (UI.scan) return; if (UI.scr !== "lobby" && G.state === "end") return;   /* maç sonu penceresi açıkken lobi arkada beklesin; "Lobiye dön" ile gelinir */
-  scr("lobby"); detRun(false); UI.show = null; const host = NET.isHost, me = G.PL[G.myId], tk = G.mode === "takim";
+  scr("lobby"); detRun(false); UI.show = null; wakeOn(); lobbyNet(); const host = NET.isHost, me = G.PL[G.myId], tk = G.mode === "takim";
   $("lobM").textContent = (tk ? "TAKIM" : "HERKES TEK") + " · ODA KODU"; $("code").textContent = NET.code || "----"; if (UI.qr !== NET.code) { UI.qr = NET.code; qrDraw($("qr"), joinLink()); }
   const P = $("lobP"); P.innerHTML = ""; const need = G.rules.rec && G.order.length > 2, miss = G.order.filter(id => G.PL[id] && !G.PL[id].sig);
   for (const id of G.order) { const p = G.PL[id]; if (!p) continue; const d = document.createElement("div"); d.className = "pl"; const cv = document.createElement("canvas"); cv.width = 132; cv.height = 102; cardMini(cv, p); d.appendChild(cv); d.insertAdjacentHTML("beforeend", "<span class='nm'><b>" + esc(p.name) + "</b><small>" + RANKS[p.lv || 0] + "</small></span>");
@@ -4589,7 +4636,7 @@ function hudBind() {
   const F = $("bFire"), A = $("bAim");
   hold(F, () => { sndInit(); F.classList.add("dn"); setFire(true); }, () => { F.classList.remove("dn"); setFire(false); });
   hold(A, () => { if (SV.set.aimToggle) { HUD.aimOn = !HUD.aimOn; setAds(HUD.aimOn); A.classList.toggle("dn", HUD.aimOn); } else { A.classList.add("dn"); setAds(true); } }, () => { if (!SV.set.aimToggle) { A.classList.remove("dn"); setAds(false); } });
-  hold($("bRel"), () => reload()); hold($("bSwap"), () => { swapWeapon(); hudGear(); });
+  hold($("bRel"), () => reload()); hold($("magB"), () => reload()); hold($("bSwap"), () => { swapWeapon(); hudGear(); });
   hold($("bG1"), () => useGear("l")); hold($("bG2"), () => useGear("t")); hold($("bG3"), () => useGear("d")); hold($("bPause"), () => { sfx("click"); uiPause(); });
   /* bakış alanı: sensör yoksa sürükleyerek bak; farede sol = ateş, sağ = nişan */
   const L = $("look");
@@ -4604,7 +4651,7 @@ function hudBind() {
   addEventListener("keydown", e => { if (UI.scr !== "hud" || e.repeat || (e.target && e.target.tagName === "INPUT")) return; if ($("oMsg").classList.contains("on")) return; const c = e.code;
     if (c === "Space") { setFire(true); e.preventDefault(); } else if (c === "ShiftLeft" || c === "ShiftRight") setAds(true); else if (c === "KeyR") reload(); else if (c === "KeyQ") { swapWeapon(); hudGear(); } else if (c === "KeyG") useGear("l"); else if (c === "KeyF") useGear("t"); else if (c === "KeyE") useGear("d"); else if (c === "Escape" || c === "KeyP") uiPause(); else if (c.startsWith("Arrow")) { HUD.keys[c] = 1; e.preventDefault(); } });
   addEventListener("keyup", e => { const c = e.code; if (c === "Space") setFire(false); else if (c === "ShiftLeft" || c === "ShiftRight") setAds(false); else if (c.startsWith("Arrow")) HUD.keys[c] = 0; });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { setFire(false); if (UI.scr === "hud" && (G.mode === "solo" || G.mode === "alan") && G.state === "play" && !G.pauseOn) uiPause(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && (UI.scr === "lobby" || UI.scr === "hud")) wakeOn(); if (document.hidden) { setFire(false); if (UI.scr === "hud" && (G.mode === "solo" || G.mode === "alan") && G.state === "play" && !G.pauseOn) uiPause(); } });
   addEventListener("resize", () => setTimeout(() => { gfxResize(); fxResize(); }, 90));
 }
 function keysTick(dt) { const K = HUD.keys, s = 1.6 * dt; if (ORI.has) return; if (K.ArrowLeft) ORI.man.yaw += s; if (K.ArrowRight) ORI.man.yaw -= s; if (K.ArrowUp) ORI.man.pitch += s; if (K.ArrowDown) ORI.man.pitch -= s; }
@@ -4613,8 +4660,11 @@ function hudSetup() {
   HUD.aimOn = false; HUD.last = {}; HUD.noDet = 0; setFire(false); setAds(false); document.documentElement.classList.toggle("lh", !!SV.set.left); for (const b of document.querySelectorAll(".hb.dn")) b.classList.remove("dn");
   $("dead").style.display = "none"; $("banner").style.opacity = 0; $("warn").style.display = "none"; fxResize(); hudGear();
   clearTimeout(HUD.oriT); if (!HUD.oriSaid) HUD.oriT = setTimeout(() => { if (UI.scr === "hud" && !ORI.has && G.state !== "end") { HUD.oriSaid = true; toast(IS_TOUCH ? (ORI.denied ? "Hareket izni verilmedi: ekranı sürükleyerek bak" : "Hareket sensörü yanıt vermiyor: ekranı sürükleyerek bak") : "Fareyi sürükleyerek ya da ok tuşlarıyla bak · Boşluk: ateş · Shift: nişan", 4500); } }, 2500);
-  try { if (navigator.wakeLock && !HUD.lock) navigator.wakeLock.request("screen").then(l => { HUD.lock = l; l.addEventListener("release", () => { HUD.lock = null; }); }).catch(() => { }); } catch (e) { }
+  wakeOn();
 }
+/* ekran açık kalsın (lobide ve oyunda): kurucunun ekranı kapanırsa oda sunucudan düşer */
+function wakeOn() { try { if (navigator.wakeLock && !HUD.lock) navigator.wakeLock.request("screen").then(l => { HUD.lock = l; l.addEventListener("release", () => { HUD.lock = null; }); }).catch(() => { }); } catch (e) { } }
+function wakeOff() { try { if (HUD.lock) { HUD.lock.release().catch(() => { }); HUD.lock = null; } } catch (e) { } }
 function hudRelease() { setFire(false); setAds(false); HUD.aimOn = false; HUD.mFire = HUD.mAds = false; for (const b of document.querySelectorAll(".hb.dn")) b.classList.remove("dn"); try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) { } try { if (HUD.lock) { HUD.lock.release(); HUD.lock = null; } } catch (e) { } }
 /* ---------------- yazı / çubuk güncellemesi ---------------- */
 function hudDom(dt) {
@@ -4649,7 +4699,7 @@ function hudDom(dt) {
   setS("warn", "display", wr ? "block" : "none"); if (wr) { setT("warn", wr); setS("warn", "background", wc); }
   /* cephane */
   setH("amN", w.relT >= 0 ? "<small>DOLDURULUYOR</small>" : "<span style='color:" + (w.ammo <= Math.max(1, w.st.mag * 0.2) ? "#ff6b5e" : "#fff") + "'>" + w.ammo + "</span><small> / " + w.st.mag + "</small>");
-  setT("amW", w.st.n + " · " + (w.st.rkt ? "ROKET" : MD_N[w.st.md] || "") + (w.st.sup ? " · SUSTURUCU" : "")); $("bRel").classList.toggle("dn", w.relT < 0 && w.ammo <= Math.max(1, w.st.mag * 0.2));
+  magDraw(w); setT("amW", w.st.n + " · " + (w.st.rkt ? "ROKET" : MD_N[w.st.md] || "") + (w.st.sup ? " · SUSTURUCU" : "")); $("bRel").classList.toggle("dn", w.relT < 0 && w.ammo <= Math.max(1, w.st.mag * 0.2));
   hudGear();
   /* ekran etkileri */
   const fl = fx.flash > 0 ? clamp(fx.flash / Math.min(fx.flashD, 1.2), 0, 1) : 0; setS("flash", "background", SV.set.flash ? "#fff" : "#000"); setS("flash", "transition", SV.set.flash ? "none" : "opacity .45s"); setS("flash", "opacity", (fl * (SV.set.flash ? 1 : 0.8)).toFixed(2)); setS("fog", "opacity", (clamp(fx.fog, 0, 1) * 0.95).toFixed(2));
@@ -4737,10 +4787,18 @@ function showRender(dt) {
 }
 /* ---------------- ana döngü ---------------- */
 let lastT = performance.now(), introWas = 1, errN = 0;
+/* sağdaki şarjör göstergesi: her çizgi bir mermi (30'dan büyük şarjörde orantılı); dokununca şarjör değişir */
+function magDraw(w) { const n = Math.min(w.st.mag, 30), key = w.id + "|" + w.st.mag; if (HUD.magK !== key) { HUD.magK = key; $("magS").innerHTML = "<i></i>".repeat(n); HUD.magE = [...$("magS").children]; HUD.magOn = -1; }
+  const rel = w.relT >= 0, frac = rel ? clamp(w.relT / Math.max(0.01, w.relDur), 0, 1) : w.ammo / w.st.mag, on = Math.ceil(frac * n - 1e-6); if (on !== HUD.magOn) { HUD.magOn = on; HUD.magE.forEach((e, i) => e.classList.toggle("on", i < on)); }
+  const B = $("magB"); B.classList.toggle("rel", rel); B.classList.toggle("low", !rel && w.ammo <= Math.max(1, w.st.mag * 0.2)); B.classList.toggle("dn", !rel && w.ammo === 0); setT("magN", rel ? "···" : String(w.ammo)); }
+/* takılmaya karşı: kare hızı düşük kalırsa çizim çözünürlüğünü basamak basamak indir; düzelince yavaşça geri çıkar */
+const AQ = { n: 0, hold: 0 };
+function autoQ() { if (!GFX.ok || document.hidden || window.INTRO_ON || (typeof TEST !== "undefined" && TEST && !/[?&]aq=1/.test(QS))) return; const f = HUD.fps, q = GFX.q || 1; AQ.n++; AQ.hold = Math.max(0, AQ.hold - 1); if (AQ.n < 4 || !(f > 1)) return; let nq = q;
+  if (f < 26 && q > 0.55) { nq = Math.max(0.55, q - 0.15); AQ.hold = 40; } else if (f > 50 && q < 1 && !AQ.hold) nq = Math.min(1, q + 0.08); if (nq !== q) { GFX.q = nq; AQ.n = 0; gfxResize(); } }
 function frame(now) {
   requestAnimationFrame(frame); const real = (now - lastT) / 1000, dt = clamp(real, 0, 0.05), rdt = clamp(real, 0, 0.5); lastT = now; if (window.INTRO_ON) return;
   if (introWas) { introWas = 0; sndInit(); if (UI.scr === "menu") music("menu"); }
-  HUD.fa += dt; HUD.fn++; if (HUD.fa > 0.5) { HUD.fps = HUD.fn / HUD.fa; HUD.fa = 0; HUD.fn = 0; }
+  HUD.fa += real; HUD.fn++; if (HUD.fa > 0.5) { HUD.fps = HUD.fn / HUD.fa; HUD.fa = 0; HUD.fn = 0; autoQ(); }
   try {
     oriTick(dt);
     if (UI.scr === "hud") { keysTick(dt); gfxCam(); gameTick(dt, rdt); ptTick(dt); hudDom(dt); gfxRender(); }
