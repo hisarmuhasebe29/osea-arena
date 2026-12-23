@@ -2728,7 +2728,7 @@ var qrcode = function() {
    Telefon kamerasıyla oynanan özgün bir lazer-etiket oyunu.
    ===================================================================== */
 "use strict";
-const VER = "v.8";
+const VER = "v.9";
 const QS = location.search || "";
 const TEST = /[?&]test=1/.test(QS);
 const DEBUG = /[?&]hata=1/.test(QS);
@@ -3238,17 +3238,29 @@ function histSim(a, b) { if (!a || !b) return 0; let s = 0; for (let i = 0; i < 
 /* imzanın baskın rengi (lobide küçük renk kutusu için) */
 function sigColor(s) { if (!s) return "#666"; let bi = 0; for (let i = 1; i < SIG_N; i++) if (s[i] > s[bi]) bi = i; if (bi >= 12) return ["#1b1b1b", "#555", "#aaa", "#f2f2f2"][bi - 12]; return "hsl(" + (bi * 30) + ",75%,50%)"; }
 /* izlenen kişilerin renk oyları: adaylar = [{id, sig}] */
-const REC = { cands: [], on: false, thr: 0.5 };
-function recUpdate() { if (!REC.on || !REC.cands.length) return; for (const p of DET.poses) { const tr = p.tr; if (!tr) continue; const h = torsoHist(p); if (!h) continue; tr.hist = h; let b = null, bs = 0, s2 = 0; for (const c of REC.cands) { const s = histSim(h, c.sig), o = tr.votes[c.id]; const v = tr.votes[c.id] = o == null ? s : o * 0.75 + s * 0.25; if (v > bs) { s2 = bs; bs = v; b = c.id; } else if (v > s2) s2 = v; } tr.pid = b; tr.conf = bs; tr.gap = bs - s2; } }
+/* v.9: kimlik için üç koşul birden aranır — yeterli gözlem (minN), yeterli benzerlik (thr) ve ikinci adaydan açık fark (gap).
+   Biri eksikse sonuç "tanınmadı / belirsiz"tir ve hasar verilmez. */
+/* Dördüncü koşul (iz kayması): izleme, kişiler kesişince ya da telefon hızlı dönünce bir kişinin izini başkasına takabilir; birikmiş
+   oylar o zaman birkaç kare eski kişiyi gösterir. Bu yüzden SON karenin kendi ölçümü de aynı oyuncuyu göstermeli (now === pid) ve
+   o kare tek başına yeterince benzemeli (inst). Uymuyorsa o kare için hasar yok. */
+const REC = { cands: [], on: false, thr: 0.62, gap: 0.08, minN: 3, inst: 0.5 };
+function recUpdate() { if (!REC.on || !REC.cands.length) return; for (const p of DET.poses) { const tr = p.tr; if (!tr) continue; tr.now = null; tr.nowS = 0;   /* bu karede gövde ölçülemezse kimlik bu kare için geçersiz */ const h = torsoHist(p); if (!h) continue; tr.hist = h; let b = null, bs = 0, s2 = 0, ib = null, is = 0; for (const c of REC.cands) { const s = histSim(h, c.sig), o = tr.votes[c.id]; if (s > is) { is = s; ib = c.id; } const v = tr.votes[c.id] = o == null ? s : o * 0.75 + s * 0.25; if (v > bs) { s2 = bs; bs = v; b = c.id; } else if (v > s2) s2 = v; } tr.pid = b; tr.conf = bs; tr.gap = bs - s2; tr.vn = (tr.vn || 0) + 1; tr.now = ib; tr.nowS = is; }
+  /* bir oyuncu aynı anda iki yerde olamaz: aynı kimliğe benzeyen birden çok kişi varsa en belirgin olan dışındakiler (fark azsa hepsi) belirsiz sayılır */
+  const by = {}; for (const p of DET.poses) { const tr = p.tr; if (!tr) continue; tr.dup = false; if (tr.pid == null || tr.conf < REC.thr) continue; (by[tr.pid] = by[tr.pid] || []).push(tr); }
+  for (const id in by) { const L = by[id]; if (L.length < 2) continue; L.sort((a, b) => b.conf - a.conf); const clear = L[0].conf - L[1].conf >= 0.1; for (let i = clear ? 1 : 0; i < L.length; i++) L[i].dup = true; } }
 
+/* aynı kişiye ait çift algılamayı tek hedefe indir: kutuları ya da gövde merkezleri üst üste binen iki iskeletten puanı düşük olan atılır */
+function detDedupe(P) { if (P.length < 2) return P; P.sort((a, b) => b.sc - a.sc); const out = [];
+  for (const p of P) { let dup = false; for (const q of out) { const ix = Math.max(0, Math.min(p.box[2], q.box[2]) - Math.max(p.box[0], q.box[0])), iy = Math.max(0, Math.min(p.box[3], q.box[3]) - Math.max(p.box[1], q.box[1])), ia = ix * iy, ua = (p.box[2] - p.box[0]) * (p.box[3] - p.box[1]) + (q.box[2] - q.box[0]) * (q.box[3] - q.box[1]) - ia, d = Math.hypot(p.cx - q.cx, p.cy - q.cy), sw = Math.max(p.sw || 0, q.sw || 0, 0.02); if ((ua > 0 && ia / ua > 0.55) || d < sw * 0.6) { dup = true; break; } } if (!dup) out.push(p); }
+  return out; }
 async function detStep() {
   if (DET.busy || !DET.ready) return; const t0 = performance.now();
-  if (DET.fake) { DET.poses = DET.fake.map(f => { const p = { sc: 0.9, k: Float32Array.from(f.k), box: f.box.slice(), good: 17 }; poseShape(p); return p; }); DET.span = CAM.short * CAM.sc * CAM.zoom / clamp(CAM.zoom / 1.4, 1, 3.2); DET.qCap.copy(ORI.q); DET.t = nowS(); detTrack(DET.poses, DET.t); if (DET.fakeImg) { DET.img = DET.fakeImg; recUpdate(); } DET.n++; return; }
+  if (DET.fake) { DET.poses = detDedupe(DET.fake.map((f, i) => { const p = { sc: 0.9 - i * 0.001, k: Float32Array.from(f.k), box: f.box.slice(), good: 17 }; poseShape(p); return p; })); DET.span = CAM.short * CAM.sc * CAM.zoom / clamp(CAM.zoom / 1.4, 1, 3.2); DET.qCap.copy(ORI.q); DET.t = nowS(); detTrack(DET.poses, DET.t); if (DET.fakeImg) { DET.img = DET.fakeImg; recUpdate(); } DET.n++; return; }
   if (DET.off || !DET.model) { DET.poses = []; DET.t = nowS(); return; }
   if (!detGrab()) return; DET.busy = true;
   try {
     const inp = tf.tidy(() => tf.expandDims(tf.browser.fromPixels(DET.cv), 0)), res = DET.model.execute(inp); const out = await res.data(); inp.dispose(); res.dispose();
-    DET.poses = detParse(out); DET.t = nowS(); detTrack(DET.poses, DET.t);
+    DET.poses = detDedupe(detParse(out)); DET.t = nowS(); detTrack(DET.poses, DET.t);
     if ((DET.n & 1) === 0 || REC.on) { DET.img = DET.cx.getImageData(0, 0, DET.N, DET.N).data; let s = 0, n = 0; for (let i = 0; i < DET.img.length; i += 4 * 37) { s += DET.img[i] * 0.3 + DET.img[i + 1] * 0.59 + DET.img[i + 2] * 0.11; n++; } CAM.lum = CAM.lum * 0.8 + (s / n / 255 / CAM.bright) * 0.2; recUpdate(); }
     DET.n++; DET.ms = DET.ms * 0.8 + (performance.now() - t0) * 0.2; DET.fps = 1000 / Math.max(1, DET.ms);
   } catch (e) { if (!DET.warned) { DET.warned = 1; console.warn("algılama", e); } }
@@ -3257,7 +3269,7 @@ async function detStep() {
 let detTimer = 0;
 function detRun(on) { DET.run = on; clearTimeout(detTimer); if (!on) return; const loop = async () => { if (!DET.run) return; const t0 = performance.now(); await detStep(); const el = performance.now() - t0; detTimer = setTimeout(loop, Math.max(DET.fake ? 50 : 4, 42 - el)); }; loop(); }
 
-/* ön ya da arka kamerayla tek kişinin renk imzasını al (lobi). onP(durum) çağrılır; sözü iptal için DET.scanStop = true */
+/* arka kamerayla tek kişinin renk imzasını al (lobi; ön kamera hiçbir yerde açılmaz). onP(durum) çağrılır; sözü iptal için DET.scanStop = true */
 async function scanSignature(onP) {
   DET.scanStop = false; let acc = null, n = 0, miss = 0; const t0 = nowS();
   while (!DET.scanStop && nowS() - t0 < 25) {
@@ -4059,6 +4071,16 @@ const G = {
   rules: { lives: 3, time: 5, rounds: 3, rlives: 1, even: false, rec: true }, PL: {}, order: [], myId: "me", round: 0, score: [0, 0], tEnd: 0, count: 0, respT: 0, marks: [], feed: [], nums: [], nades: [], endInfo: null, dark: 0, fast: 0, pauseOn: false, stats: null
 };
 const HP_MAX = 100;
+/* ---- v.9: kimliğe dayalı atış olayı. Her maç turunun bir kimliği (mid), her atışın bir kimliği (shot) vardır;
+   hasar yalnızca kurucunun doğruladığı tek bir hedef kimliğine (to) işler ---- */
+const PROTO = 9;
+function shotNew() { G.shot = { id: (G.shotPfx || "s") + (G.shotN = (G.shotN || 0) + 1).toString(36), tgt: null, pi: 0 }; return G.shot; }
+const evId = () => (G.shotPfx || "s") + "e" + (G.shotN = (G.shotN || 0) + 1).toString(36);
+/* maç turu başından beri geçen süre (ms), KURUCUNUN saatine göre: misafir, kurucunun durum iletilerindeki saatle farkını (tOff) öğrenir.
+   Böylece "başla" iletisi geç ulaşmış bir telefonun atışları "bayat" sayılıp reddedilmez. */
+const mTs = () => Math.round((nowS() - (G.mT0 || 0)) * 1000 + (G.tOff || 0));
+const WHY = { dost: "DOST", ayna: "AYNA", kalkan: "KORUMALI", yok: "SAF DIŞI", belirsiz: "BELİRSİZ", yabanci: "TANINMADI", kimlik: "KİMLİK YOK" };
+function whyTip(w) { if (G.t - (G.whyT || -99) < 14) return; G.whyT = G.t; feed(w === "belirsiz" ? "Kimlik belirsiz: bu kişi iki oyuncuya da benziyor, hasar verilmedi" : w === "kimlik" ? "Renk tanıtımı eksik: kimlik doğrulanamıyor, hasar verilmedi" : "Bu kişi tanınmadı: rengini tanıtmış bir oyuncu değil ya da ışık yetersiz; hasar verilmedi", "#9fb4c8"); }
 function meNew() { return { hp: HP_MAX, ar: 0, lives: 1, alive: true, k: 0, d: 0, dmg: 0, hs: 0, shots: 0, hits: 0 }; }
 /* seçili donanımdan silah ve teçhizat durumunu kur */
 /* uçuştaki bomba ve roketleri, gelen bomba göstergelerini temizle (maç / mod değişiminde) */
@@ -4082,7 +4104,7 @@ function setAds(on) { G.adsBtn = on; }
 function curSpread() { const w = G.wp[G.cur]; if (!w) return 2; const st = w.st, a = VM.ads; return (lerp(st.hip, st.ads, a * a) * (1 + G.bloom) + Math.min(4, ORI.rate * (a > 0.5 ? 0.8 : 1.6))) * (G.fx.stun > 0 ? 2.4 : 1); }
 function degPx(d) { return Math.tan(d * DEG) * CAM.f * CAM.zoom; }
 function shoot(w) {
-  const st = w.st, me = G.me; w.ammo--; G.lastShot = G.t; me.shots++; SV.st.sh++;
+  const st = w.st, me = G.me; w.ammo--; G.lastShot = G.t; me.shots++; SV.st.sh++; shotNew();
   if (st.md === "burst") { w.burst = w.burst > 0 ? w.burst - 1 : 2; w.next = G.t + (w.burst > 0 ? st.ivl : 0.3); } else w.next = G.t + st.ivl * (G.fx.stun > 0 ? 1.4 : 1);
   sndShot(st.snd, st.sup); buzz(st.c === "keskin" || st.c === "pompali" ? 40 : 18);
   const sp = curSpread(), iz = TBY[SV.iz] || TRACERS[0], col = st.sup ? 0 : iz.rb ? new THREE.Color().setHSL((G.t * 1.7) % 1, 1, 0.6).getHex() : iz.c; let first = null;
@@ -4105,26 +4127,33 @@ function bullet(aim, st, wid) {
 }
 /* kişiye isabet: kim olduğunu çöz, hasarı bildir. part: bas | govde | kol | bacak | patlama */
 function personHit(pose, dmg, part, wid, aim, nid) {
-  const me = G.me, head = part === "bas", Z = ZONE[part]; let res;
+  const me = G.me, head = part === "bas", Z = ZONE[part], blast = part === "patlama"; let res;
   if (G.mode === "alan") res = { id: "kukla" }; else res = resolveTarget(pose);
   const sp = aim ? [LAY.w / 2 + aim[0], LAY.h / 2 + aim[1]] : uvToStage(pose.cx, pose.cy);
-  if (!res.id) { mark(sp[0], sp[1], res.why === "dost" ? "DOST" : res.why === "ayna" ? "AYNA" : res.why === "kalkan" ? "KORUMALI" : res.why === "yok" ? "SAF DIŞI" : "?", "#9fb4c8"); return; }
+  if (!res.id) { mark(sp[0], sp[1], WHY[res.why] || "TANINMADI", "#9fb4c8"); if (res.why === "yabanci" || res.why === "belirsiz" || res.why === "kimlik") whyTip(res.why); return; }
+  /* bir atış yalnız bir oyuncuya hasar verir: aynı atışın saçmaları ilk doğrulanan hedefe kilitlenir */
+  let sh = null; if (G.mode !== "alan" && !blast) { sh = G.shot || shotNew(); if (sh.tgt && sh.tgt !== res.id) return; sh.tgt = res.id; }
   me.hits++; SV.st.hit++; if (head) { me.hs++; SV.st.hs++; } me.dmg += dmg; sfx(head ? "head" : "hit"); mark(sp[0], sp[1], "", head ? "#ffcf3a" : "#fff", true); num(sp[0], sp[1] - 14, Math.max(1, Math.round(dmg)), head, Z ? Z.c : "#ffb35a");
   if (Z && G.t - (G.zoneT || 0) > 0.32) { G.zoneT = G.t; mark(sp[0], sp[1] + 20, Z.n, Z.c); }   /* nereden vurduğun: kısa yazı (seri atışta seyrek) */
   if (G.mode === "alan") return;
-  const m = { t: "hit", to: res.id, d: Math.round(dmg * 10) / 10, h: head ? 1 : 0, w: wid }; if (nid) m.nid = nid; if (NET.isHost) hostHit(G.myId, m); else netToHost(m);
+  /* atış olayı: maç, atan, hedef, atış kimliği, silah, bölge, hasar, zaman. Kurucu hepsini doğrular; hasarı kendi üst sınırıyla keser */
+  const m = { t: "hit", mid: G.mid, sid: G.myId, to: res.id, shot: blast ? "n:" + (nid || evId()) : sh.id, pi: blast ? 0 : sh.pi++, w: wid, part: part || "govde", d: Math.round(dmg * 10) / 10, h: head ? 1 : 0, ts: mTs() }; if (nid) m.nid = nid; if (NET.isHost) hostHit(G.myId, m); else netToHost(m);
 }
+/* v.9: kimlik doğrulanmadan hasar yok. v.8'e kadar, renk tanıma kapalıyken (ya da biri rengini tanıtmamışken) nişandaki kişi
+   "rastgele bir rakip" sayılıyordu; üç-dört oyunculu maçlarda yanlış oyuncunun canını düşüren hata buydu. O yol tümüyle kaldırıldı:
+   emin olunamayan her durumda sonuç "hasar yok"tur. */
 function resolveTarget(pose) {
-  const me = G.PL[G.myId], foe = id => id !== G.myId && !!G.PL[id] && (G.mode !== "takim" || !me || G.PL[id].team !== me.team), E = G.order.filter(id => foe(id) && G.PL[id].alive); if (!E.length) return { why: "yok" };
-  const tr = pose.tr;
-  if (!REC.on) { /* tanıma yok: nişandaki herkes rakiptir (birden çok rakip varsa kişi başına sabit bir eşleme) */
-    let id = E[0]; if (E.length > 1) { if (tr) { if (!tr.rnd || !E.includes(tr.rnd)) tr.rnd = pick(E); id = tr.rnd; } else id = pick(E); } return G.PL[id].sh > 0 ? { why: "kalkan" } : { id }; }
-  if (!tr || tr.pid == null || tr.conf < REC.thr) return { why: "yabanci" };
-  let pid = tr.pid;
-  if (!foe(pid)) { /* kendi rengim ya da takım arkadaşım gibi görünüyor; bir rakibin rengi neredeyse aynıysa o rakip sayılır ki oyun kilitlenmesin */
-    let alt = null, av = 0; for (const id in tr.votes) if (foe(id) && tr.votes[id] > av) { av = tr.votes[id]; alt = id; }
-    if (alt && av >= REC.thr && tr.conf - av < 0.08) pid = alt; else return { why: pid === G.myId ? "ayna" : "dost" }; }
-  const p = G.PL[pid]; if (!p || !p.alive) return { why: "yok" }; if (p.sh > 0) return { why: "kalkan" }; return { id: pid };
+  const me = G.PL[G.myId], tr = pose && pose.tr;
+  if (!G.order.some(id => id !== G.myId && G.PL[id] && G.PL[id].alive && (G.mode !== "takim" || !me || G.PL[id].team !== me.team))) return { why: "yok" };
+  if (!REC.on) return { why: "kimlik" };                                                    /* herkes rengini tanıtmadıysa kimse vurulamaz (maç zaten başlatılamaz) */
+  if (!tr || tr.pid == null || !(tr.vn >= REC.minN) || tr.conf < REC.thr) return { why: "yabanci" };   /* tanıtılmış hiçbir oyuncuya yeterince benzemiyor */
+  if (!(tr.nowS >= REC.inst)) return { why: "yabanci" };                                    /* son karede gövde ölçülemedi ya da kimseye benzemiyor (örtü arkası, iz başkasına kaymış) */
+  if (tr.dup || !(tr.gap >= REC.gap) || tr.now !== tr.pid) return { why: "belirsiz" };                           /* iki oyuncuya da benziyor ya da aynı kimlik iki kişide */
+  const pid = tr.pid; if (pid === G.myId) return { why: "ayna" };                           /* kendi yansımam */
+  const p = G.PL[pid]; if (!p || !G.order.includes(pid)) return { why: "yabanci" };
+  if (G.mode === "takim" && me && p.team === me.team) return { why: "dost" };
+  if (!p.alive) return { why: "yok" }; if (p.sh > 0) return { why: "kalkan" };
+  return { id: pid };
 }
 function mark(x, y, txt, col, hit) { G.marks.push({ x, y, txt, col, t: 0, hit }); if (G.marks.length > 12) G.marks.shift(); }
 function num(x, y, n, crit, col) { G.nums.push({ x: x + rand(-10, 10), y, n, crit, col, t: 0 }); if (G.nums.length > 14) G.nums.shift(); }
@@ -4137,12 +4166,12 @@ function missMark(aim, st) { if (st && st.rkt) return; const H = G.holes || (G.h
 function worldDir(aim, out) { out.set(aim[0] / (GFX.w / 2), -aim[1] / (GFX.h / 2), 0.5).unproject(GFX.cam).normalize(); return out; }
 function dirToAim(dir) { _fw.copy(dir).multiplyScalar(10).project(GFX.cam); if (_fw.z > 1 || Math.abs(_fw.x) > 1.6 || Math.abs(_fw.y) > 1.6) return null; return [_fw.x * GFX.w / 2, -_fw.y * GFX.h / 2]; }
 /* roket: görünen füze, arkasında duman izi ve alev; fırlatırken etrafı saran duman */
-function rocketFly(aim, dmg) { const dir = worldDir(aim, new THREE.Vector3()), rk = mkMissile(); rk.scale.setScalar(1.6); GFX.world.add(rk); fxTex(); G.nades.push({ k: "roket", dir, t: 0, fuse: 0.42, dmg, m: null, rk, d1: G.mode === "solo" ? soloRange(dir, 7) : 4.5, trT: 0 });
+function rocketFly(aim, dmg) { const dir = worldDir(aim, new THREE.Vector3()), rk = mkMissile(); rk.scale.setScalar(1.6); GFX.world.add(rk); fxTex(); G.nades.push({ k: "roket", nid: G.myId + ".r" + (G.nadeSeq = (G.nadeSeq || 0) + 1), dir, t: 0, fuse: 0.42, dmg, m: null, rk, d1: G.mode === "solo" ? soloRange(dir, 7) : 4.5, trT: 0 });
   for (let i = 0; i < 5; i++) fxSprite(PT.dtex, _a.copy(dir).multiplyScalar(0.9).add(_b.set(rand(-0.35, 0.35), rand(-0.3, 0.1), rand(-0.2, 0.2))), { c0: 0xe6e6e6, c1: 0x8d8d8d, s0: 0.25, s1: rand(0.9, 1.5), life: rand(0.9, 1.5), in: 0.1, out: 1.3, op: 0.5, ease: 2.4, v: new THREE.Vector3(rand(-0.4, 0.4), rand(0.1, 0.4), rand(-0.2, 0.2)) }); }
 function useGear(k) {
   const g = G.gear[k]; if (!canAct() || !g || g.n <= 0) { sfx("deny"); return; } const def = GBY[g.id]; g.n--;
   if (k === "d") { if (g.id === "kit") { G.fx.regen = 4; G.fx.regenAmt = 45; sfx("heal"); feed("Onarım kiti kullanıldı", "#7dffa8"); if (G.mode !== "solo" && G.mode !== "alan") sendHeal(45); }
-    else if (g.id === "zirh") { sfx("shield"); feed("Zırh plakası takıldı", "#8fd3ff"); if (G.mode === "solo" || G.mode === "alan") G.me.ar = Math.min(100, G.me.ar + 50); else { const m = { t: "arm", a: 50 }; NET.isHost ? hostArm(G.myId, m) : netToHost(m); } }
+    else if (g.id === "zirh") { sfx("shield"); feed("Zırh plakası takıldı", "#8fd3ff"); if (G.mode === "solo" || G.mode === "alan") G.me.ar = Math.min(100, G.me.ar + 50); else { const m = { t: "arm", mid: G.mid, sid: G.myId, e: evId(), a: 50 }; NET.isHost ? hostArm(G.myId, m) : netToHost(m); } }
     else if (g.id === "dron") { G.fx.helper = 20; vmHelper(true); sfx("zap"); feed("Yardımcı dron göreve çıktı", "#8fd3ff"); }
     else if (g.id === "canta") { G.fx.boost = 20; sfx("pick"); feed("Cephane çantası: hızlı doldurma", "#ffd76a"); } return; }
   sfx("thr"); const aim = [G.recoil[0], G.recoil[1]], dir = worldDir(aim, new THREE.Vector3()), m = mkNade(g.id); GFX.vm.add(m); m.position.set(0.12, -0.12, -0.3);
@@ -4155,7 +4184,7 @@ function nadeTargets(n) {
   const aim = dirToAim(n.dir); if (!aim || !detFresh()) return []; let rad; if (n.k === "bomba" || n.k === "yapiskan") { let d0 = 4; const near = aimHit(aim[0], aim[1], 40); if (near) d0 = poseDist(near.pose); rad = (n.k === "yapiskan" ? 0.8 : 1.4) * 1.8 / d0 * CAM.f * CAM.zoom; } else rad = n.k === "flas" ? LAY.w * 0.7 : LAY.h * 0.55;
   const ids = []; for (const b of aimBlast(aim[0], aim[1], rad)) { const r = resolveTarget(b.pose); if (r.id && !ids.includes(r.id) && !n.told.includes(r.id)) ids.push(r.id); } return ids;
 }
-function nadeTell2(n) { if (G.mode !== "ffa" && G.mode !== "takim") return; const ids = nadeTargets(n); if (!ids.length) return; n.told.push(...ids); const m = { t: "nd", nid: n.nid, k: n.k, fuse: Math.max(0.2, n.fuse - n.t), to: ids }; if (NET.isHost) hostNade(G.myId, m); else netToHost(m); }
+function nadeTell2(n) { if (G.mode !== "ffa" && G.mode !== "takim") return; const ids = nadeTargets(n); if (!ids.length) return; n.told.push(...ids); const m = { t: "nd", mid: G.mid, sid: G.myId, nid: n.nid, k: n.k, fuse: Math.max(0.2, n.fuse - n.t), to: ids }; if (NET.isHost) hostNade(G.myId, m); else netToHost(m); }
 function nadeTick(dt) {
   for (let i = G.nades.length - 1; i >= 0; i--) { const n = G.nades[i]; n.t += dt;
     if (n.rk) { const k = clamp(n.t / n.fuse, 0, 1), d = lerp(0.8, n.d1, k * (0.55 + 0.45 * k)); n.rk.position.copy(n.dir).multiplyScalar(d); n.rk.lookAt(_a.copy(n.dir).multiplyScalar(d + 2)); n.trT -= dt; if (n.trT <= 0) { n.trT = 0.022; fxSprite(PT.dtex, n.rk.position, { c0: 0xf0f0f0, c1: 0x8a8a8a, s0: 0.1, s1: 0.5 + rand(0.25), life: 0.8 + rand(0.5), in: 0.08, out: 1.2, op: 0.55, ease: 2.2, v: new THREE.Vector3(rand(-0.1, 0.1), rand(0.03, 0.18), rand(-0.1, 0.1)) }); if (SV.set.flash) fxSprite(PT.tex, n.rk.position, { c0: 0xffc061, c1: 0xff5a14, s0: 0.3, s1: 0.08, life: 0.09, in: 0.2, op: 0.9, add: 1 }); } }
@@ -4173,10 +4202,10 @@ function nadeBlow(n) {
   if (n.k === "sis") { sfx("smoke"); for (let j = 0; j < 7; j++) smoke(_b.copy(wp).add(_v3.set(rand(-0.8, 0.8), rand(-0.3, 0.6), rand(-0.8, 0.8))), rand(1.6, 2.6), rand(6, 9)); if (G.mode === "solo") { soloBlind(6); return; } if (aim) for (const b of aimBlast(aim[0], aim[1], LAY.h * 0.45)) fxSend(b.pose, "sis", 6, n.nid); return; }
   if (n.k === "sersem") { sfx("zap"); sparks(wp, 30, 0x8fd3ff, 4, 0.6); if (G.mode === "solo") { soloStun(5, false); return; } if (aim) for (const b of aimBlast(aim[0], aim[1], LAY.h * 0.45)) fxSend(b.pose, "sersem", 4.5, n.nid); }
 }
-function fxSend(pose, k, dur, nid) { if (G.mode === "alan") { mark(...uvToStage(pose.cx, pose.cy), k === "flas" ? "FLAŞ" : k === "sis" ? "SİS" : "SERSEM", "#8fd3ff"); return; } const r = resolveTarget(pose); if (!r.id) return; const m = { t: "fx", to: r.id, k, dur }; if (nid) m.nid = nid; if (NET.isHost) hostFx(G.myId, m); else netToHost(m); mark(...uvToStage(pose.cx, pose.cy), k === "flas" ? "FLAŞ" : k === "sis" ? "SİS" : "SERSEM", "#8fd3ff"); }
+function fxSend(pose, k, dur, nid) { if (G.mode === "alan") { mark(...uvToStage(pose.cx, pose.cy), k === "flas" ? "FLAŞ" : k === "sis" ? "SİS" : "SERSEM", "#8fd3ff"); return; } const r = resolveTarget(pose); if (!r.id) return; const m = { t: "fx", mid: G.mid, sid: G.myId, to: r.id, k, dur, nid: nid || evId(), ts: mTs() }; if (NET.isHost) hostFx(G.myId, m); else netToHost(m); mark(...uvToStage(pose.cx, pose.cy), k === "flas" ? "FLAŞ" : k === "sis" ? "SİS" : "SERSEM", "#8fd3ff"); }
 function flashLocal(d) { if (!SV.set.flash && d < 1) return; G.fx.flash = Math.max(G.fx.flash, d); G.fx.flashD = Math.max(d, 0.01); }   /* çakmalar kapalıyken kısa parlamalar hiç gösterilmez */
 function fxApply(k, dur) { if (k === "flas") { flashLocal(dur); sfx("flash"); buzz([60, 40, 60]); } else if (k === "sis") { G.fx.fog = Math.max(G.fx.fog, dur); sfx("smoke"); } else if (k === "sersem") { G.fx.stun = Math.max(G.fx.stun, dur); sfx("zap"); buzz(120); } }
-function sendHeal(a) { const m = { t: "heal", a }; if (NET.isHost) hostHeal(G.myId, m); else netToHost(m); }
+function sendHeal(a) { const m = { t: "heal", mid: G.mid, sid: G.myId, e: evId(), a }; if (NET.isHost) hostHeal(G.myId, m); else netToHost(m); }
 /* saldıran oyuncu şu an kadrajda ve tanınıyorsa ekrandaki yatay yönü (−1 sol … +1 sağ); bilinmiyorsa 0: izler iki kenardan gelir */
 function foeDirX(pid) { try { if (!pid || !REC.on || !detFresh()) return 0; let b = null; for (const tr of DET.tracks) if (tr.pid === pid && tr.conf >= REC.thr && (!b || tr.conf > b.conf)) b = tr; if (!b) return 0; return clamp(((b.x - 0.5) * DET.span + detShift()[0]) / (LAY.w * 0.22), -1, 1); } catch (e) { return 0; } }
 /* yerel hasar (tek başına modda doğrudan; çok oyunculuda kurucunun bildirdiği can değişiminden) */
@@ -4217,22 +4246,25 @@ function gameTick(dt, rdt) {
 }
 function helperTick(dt) { const fx = G.fx; fx.helpT -= dt; if (fx.helpT > 0 || !canAct()) return; fx.helpT = 0.55;
   if (G.mode === "solo") { if (soloShot([0, 0], 9, true)) { sfx("zap"); if (VM.help) vmTracer([0, 0], 0x55d8ff, VM.help.g.position); } return; }
-  const h = aimHit(0, 0, LAY.h * 0.12); if (h) { if (VM.help) vmTracer(uvRel(h.pose), 0x55d8ff, VM.help.g.position); sfx("zap"); personHit(h.pose, 6, false, "dron", uvRel(h.pose)); } }
+  const h = aimHit(0, 0, LAY.h * 0.12); if (h) { if (VM.help) vmTracer(uvRel(h.pose), 0x55d8ff, VM.help.g.position); sfx("zap"); const keep = G.shot; shotNew(); personHit(h.pose, 6, "dron", "dron", uvRel(h.pose)); G.shot = keep; } }
 function uvRel(p) { const s = uvToStage(p.cx, p.cy); return [s[0] - LAY.w / 2, s[1] - LAY.h / 2]; }
 function alanTick(dt) { }
 
 /* ---------------- ÇOK OYUNCULU ---------------- */
 const TEAM = [{ n: "TURUNCU", c: "#ff8a1e" }, { n: "MAVİ", c: "#3ea6ff" }];
-function myCard() { const r = rankOf(SV.xp); return { name: (SV.name || "Oyuncu").slice(0, 12), lv: r.lv, kart: SV.kart, amb: SV.amblem, sig: SV.sig || null }; }
+/* renk tanıtımı 6 saat geçerli: üstünü değiştirmiş birinin eski rengiyle "vurulamaz" kalmaması için */
+function sigFresh() { return !!(SV.sig && SV.sigT && Date.now() - SV.sigT < 6 * 3600e3); }
+function myCard() { const r = rankOf(SV.xp); return { name: (SV.name || "Oyuncu").slice(0, 12), lv: r.lv, kart: SV.kart, amb: SV.amblem, sig: sigFresh() ? SV.sig : null }; }
 function plNew(id, c) { return { id, name: c.name || "Oyuncu", lv: c.lv || 0, kart: c.kart || "celik", amb: c.amb || "nisan", sig: c.sig || null, team: 0, ready: false, hp: HP_MAX, ar: 0, lives: 0, alive: false, k: 0, d: 0, sh: 0, resp: 0, out: false }; }
 function teamBalance() { let a = 0, b = 0; for (const id of G.order) { const p = G.PL[id]; if (p.team === 0) a++; else b++; } return a <= b ? 0 : 1; }
-function lobbyPack() { return { t: "lobby", mode: G.mode, rules: G.rules, order: G.order, pl: G.order.map(id => { const p = G.PL[id]; return [id, p.name, p.lv, p.kart, p.amb, p.sig, p.team, p.ready ? 1 : 0]; }), state: G.state, score: G.score, round: G.round }; }
+function lobbyPack() { return { t: "lobby", v: PROTO, mode: G.mode, rules: G.rules, order: G.order, pl: G.order.map(id => { const p = G.PL[id]; return [id, p.name, p.lv, p.kart, p.amb, p.sig, p.team, p.ready ? 1 : 0]; }), state: G.state, score: G.score, round: G.round }; }
 function lobbySync() { if (NET.isHost) netBroadcast(lobbyPack()); recSetup(); uiLobby && uiLobby(); }
-/* renkle tanıma ancak HERKES rengini tanıtınca çalışır (2 kişilik maç dahil); biri eksikse nişandaki herkes rakip sayılır */
-function recSetup() { REC.cands = G.order.filter(id => G.PL[id] && G.PL[id].sig).map(id => ({ id, sig: Float32Array.from(G.PL[id].sig) })); REC.on = !!G.rules.rec && G.order.length >= 2 && REC.cands.length === G.order.length && (G.mode === "ffa" || G.mode === "takim"); }
-function recSimilar() { const out = [], C = REC.cands; for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) if (G.PL[C[i].id] && G.PL[C[j].id] && histSim(C[i].sig, C[j].sig) > 0.8) out.push([G.PL[C[i].id].name, G.PL[C[j].id].name]); return out; }
+/* v.9: renkle tanıma her çok oyunculu maçta zorunlu; HERKES rengini tanıtmadan maç başlamaz. Biri eksikse kimse vurulamaz
+   (eskiden "nişandaki herkes rakip" sayılıp hasar rastgele bir rakibe yazılıyordu). */
+function recSetup() { REC.cands = G.order.filter(id => G.PL[id] && G.PL[id].sig).map(id => ({ id, sig: Float32Array.from(G.PL[id].sig) })); REC.on = G.order.length >= 2 && REC.cands.length === G.order.length && (G.mode === "ffa" || G.mode === "takim"); }
+function recSimilar() { const out = [], C = REC.cands; for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) if (G.PL[C[i].id] && G.PL[C[j].id] && histSim(C[i].sig, C[j].sig) > 0.78) out.push([G.PL[C[i].id].name, G.PL[C[j].id].name]); return out; }
 async function roomHost(mode) { G.mode = mode; G.PL = {}; G.order = []; G.score = [0, 0]; G.round = 0; const code = await netHost(); SV.room = code; persist(); G.myId = NET.myId; const p = plNew(G.myId, myCard()); G.PL[G.myId] = p; G.order.push(G.myId); p.ready = true; G.state = "lobi"; netHooks(); recSetup(); return code; }
-async function roomJoin(code) { await netJoin(code); G.myId = NET.myId; G.PL = {}; G.order = []; netHooks(); G.state = "lobi"; netToHost(Object.assign({ t: "hi" }, myCard())); }
+async function roomJoin(code) { await netJoin(code); G.myId = NET.myId; G.PL = {}; G.order = []; netHooks(); G.state = "lobi"; netToHost(Object.assign({ t: "hi", v: PROTO }, myCard())); }
 function roomLeave() { netClose(); G.state = "menu"; G.mode = "menu"; G.PL = {}; G.order = []; REC.on = false; }
 function netHooks() {
   NET.onMsg = (from, o) => { try { NET.isHost ? hostMsg(from, o) : cliMsg(o); } catch (e) { console.warn("ileti", e); } };
@@ -4241,24 +4273,42 @@ function netHooks() {
   NET.onLost = () => { toast("Kurucuyla bağlantı koptu"); matchAbort(); };
 }
 function hostMsg(from, o) {
-  if (o.t === "hi") { if (G.PL[from]) return; const lim = G.mode === "ffa" ? 4 : 6; if (G.order.length >= lim || (G.state !== "lobi" && G.state !== "end")) { netSendTo(from, { t: "no", why: G.order.length >= lim ? "Oda dolu (en fazla " + lim + " oyuncu)" : "Maç sürüyor; bitince yeniden dene" }); return; } const p = plNew(from, o); p.team = teamBalance(); G.PL[from] = p; G.order.push(from); feed(p.name + " katıldı"); lobbySync(); return; }
+  if (o.t === "hi") { if (G.PL[from]) return; if (o.v !== PROTO) { netSendTo(from, { t: "no", why: "Sürümler farklı. Herkes sayfayı yenileyip aynı sürümü (" + VER + ") açmalı." }); return; } const lim = G.mode === "ffa" ? 4 : 6; if (G.order.length >= lim || (G.state !== "lobi" && G.state !== "end")) { netSendTo(from, { t: "no", why: G.order.length >= lim ? "Oda dolu (en fazla " + lim + " oyuncu)" : "Maç sürüyor; bitince yeniden dene" }); return; } const p = plNew(from, o); p.team = teamBalance(); G.PL[from] = p; G.order.push(from); feed(p.name + " katıldı"); lobbySync(); return; }
   const p = G.PL[from]; if (!p) return;
   if (o.t === "upd") { if (o.sig !== undefined) p.sig = o.sig; if (o.team === 0 || o.team === 1) p.team = o.team; if (o.ready !== undefined) p.ready = !!o.ready; if (o.name) p.name = String(o.name).slice(0, 12); lobbySync(); }
   else if (o.t === "hit") hostHit(from, o); else if (o.t === "fx") hostFx(from, o); else if (o.t === "heal") hostHeal(from, o); else if (o.t === "arm") hostArm(from, o); else if (o.t === "nd") hostNade(from, o); else if (o.t === "ndb") hostNadeBack(from, o);
 }
-function hostFx(from, o) { if (o.nid) { const r = G.hn && G.hn[o.nid]; if (r) { if (r.direct) return; r.done = true; } } const v = G.PL[o.to]; if (!v || !v.alive || v.sh > 0 || G.state !== "play") return; const m = { t: "fx", k: o.k, dur: clamp(+o.dur || 3, 0.5, 8) }; if (o.to === G.myId) fxApply(m.k, m.dur); else netSendTo(o.to, m); }
-function hostHeal(from, o) { const p = G.PL[from]; if (!p || !p.alive) return; p.regen = (p.regen || 0) + clamp(+o.a || 0, 0, 60); }
-function hostArm(from, o) { const p = G.PL[from]; if (!p || !p.alive) return; p.ar = Math.min(100, p.ar + clamp(+o.a || 0, 0, 50)); hostState(); }
+/* ---- kurucu tarafı doğrulama (v.9). Kurucu, istemcinin söylediğine güvenmez: maç, kimlik, hayatta olma, takım, yineleme,
+   hız ve hasar üst sınırı burada denetlenir. Reddedilen her olay nedeniyle birlikte G.rej sayacına yazılır. ---- */
+const HMAX = {};
+function hostWMax(wid) { const key = wid + (G.rules.even ? "=" : ""); if (HMAX[key]) return HMAX[key]; const w = WBY[wid]; if (!w) return null; let d = w.d, rpm = w.rpm;
+  if (!G.rules.even) { const sl = {}; for (const id in ABY) { const a = ABY[id]; if (!a || !a.mod || !attFits(a, w)) continue; const x = sl[a.sl] || (sl[a.sl] = { d: 1, rpm: 1 }); x.d = Math.max(x.d, a.mod.d || 1); x.rpm = Math.max(x.rpm, a.mod.rpm || 1); } for (const k in sl) { d *= sl[k].d; rpm *= sl[k].rpm; } }
+  return HMAX[key] = { d, rpm, hs: w.hs, pel: w.pel || 1, rkt: w.rkt || 0 }; }
+/* bir isabetin alabileceği en çok can: silahın en güçlü parçalarıyla bile aşılamayan sınır */
+function hostDmgMax(wid, part) { if (part === "patlama") return GBY[wid] || wid === "roket" ? (wid === "bomba" ? 45 : 50) : 0; if (wid === "dron") return part === "dron" ? 6 : 0; if (!ZONE[part]) return 0; const m = hostWMax(wid); return m && !m.rkt ? zoneDmg(part, m) + 0.06 : 0; }
+/* bir saniyede kabul edilen en çok isabet (atış hızının bir buçuk katı + pay) */
+function hostRateMax(wid) { if (wid === "dron") return 3; const m = hostWMax(wid); return m ? Math.ceil((m.rpm / 60 * 1.5 + 2) * m.pel) : 0; }
+function hostRej(why) { const R = G.rej || (G.rej = {}); R[why] = (R[why] || 0) + 1; return false; }
+function hostSeen(key) { let S = G.seen || (G.seen = new Set()); if (S.has(key)) return true; S.add(key); if (S.size > 12000) G.seen = new Set([...S].slice(-6000)); return false; }
+/* maç içi her ileti: oyun sürüyor mu, bu maçın iletisi mi, gönderen bu maçın oyuncusu mu, "atan" alanı gerçek gönderenle aynı mı */
+function hostOk(from, o) { if (G.state !== "play") return hostRej("durum"); if (!o || !G.mid || o.mid !== G.mid) return hostRej("mac"); if (o.sid !== from) return hostRej("atan"); if (!G.PL[from] || !G.order.includes(from)) return hostRej("atan"); return true; }
+function fxDeliver(to, k, dur) { const m = { t: "fx", mid: G.mid, k, dur }; if (to === G.myId) fxApply(k, dur); else netSendTo(to, m); }
+function hostFx(from, o) { if (!hostOk(from, o)) return; const s = G.PL[from], v = G.PL[o.to]; if (!v || !G.order.includes(o.to)) return hostRej("hedef"); if (from === o.to) return hostRej("kendi"); if (!{ flas: 1, sis: 1, sersem: 1 }[o.k] || typeof o.nid !== "string" || !o.nid) return hostRej("silah");
+  if (!s.alive) return hostRej("atan-olu"); if (!v.alive) return hostRej("hedef-olu"); if (v.sh > 0) return hostRej("kalkan"); if (G.mode === "takim" && s.team === v.team) return hostRej("takim");
+  const r = G.hn && G.hn[o.nid]; if (r) { if (r.direct) return hostRej("geri-atildi"); r.done = true; }
+  if (hostSeen(from + "|fx|" + o.nid + "|" + o.k + "|" + o.to)) return hostRej("yinelenen"); fxDeliver(o.to, o.k, clamp(+o.dur || 3, 0.5, 8)); }
+function hostHeal(from, o) { if (!hostOk(from, o)) return; const p = G.PL[from]; if (!p.alive) return hostRej("atan-olu"); if (typeof o.e !== "string" || hostSeen(from + "|heal|" + o.e)) return hostRej("yinelenen"); p.regen = (p.regen || 0) + clamp(+o.a || 0, 0, 60); }
+function hostArm(from, o) { if (!hostOk(from, o)) return; const p = G.PL[from]; if (!p.alive) return hostRej("atan-olu"); if (typeof o.e !== "string" || hostSeen(from + "|arm|" + o.e)) return hostRej("yinelenen"); p.ar = Math.min(100, p.ar + clamp(+o.a || 0, 0, 50)); hostState(); }
 /* ---- bomba kaydı (kurucu): kim attı, kimlere gidiyor, ne zaman patlar. Geri atılırsa hedef, atan olur ve bomba doğrudan onda patlar ---- */
 const NADE_RET = { bomba: 1, flas: 1, sis: 1, sersem: 1 };   /* yapışkan yapışır: geri atılamaz */
-function nadeTell(id, m) { if (id === G.myId) cliNade(m); else netSendTo(id, m); }
+function nadeTell(id, m) { m.mid = G.mid; if (id === G.myId) cliNade(m); else netSendTo(id, m); }
 function hostNade(from, o) {
-  if (G.state !== "play" || !GBY[o.k] || !Array.isArray(o.to)) return; const s = G.PL[from]; if (!s || !s.alive) return; const nid = String(o.nid || "").slice(0, 28); if (!nid) return;
+  if (!hostOk(from, o) || !GBY[o.k] || !Array.isArray(o.to)) return; const s = G.PL[from]; if (!s || !s.alive) return; const nid = String(o.nid || "").slice(0, 28); if (!nid) return;
   const H = G.hn || (G.hn = {}); let r = H[nid]; if (!r) r = H[nid] = { nid, k: o.k, from, to: [], tEnd: nowS() + clamp(+o.fuse || 1, 0.2, 4), ret: 0, direct: false, done: false }; else if (r.from !== from || r.direct || r.done) return;
   for (const id of o.to.slice(0, 6)) { const v = G.PL[id]; if (!v || !v.alive || id === from || r.to.includes(id) || (G.mode === "takim" && v.team === s.team)) continue; r.to.push(id); nadeTell(id, { t: "ndin", nid, k: r.k, fuse: Math.max(0.2, r.tEnd - nowS()), from, ret: 0, can: NADE_RET[r.k] ? 1 : 0 }); }
 }
 function hostNadeBack(by, o) {
-  const r = G.hn && G.hn[o.nid], p = G.PL[by]; if (!r || r.done || !r.to.includes(by) || !NADE_RET[r.k] || r.ret >= 3 || nowS() > r.tEnd - 0.05 || G.state !== "play" || !p || !p.alive) { nadeTell(by, { t: "ndno", nid: o.nid }); return; }
+  if (!o || o.mid !== G.mid || o.sid !== by) { hostRej(o && o.sid !== by ? "atan" : "mac"); return; } const r = G.hn && G.hn[o.nid], p = G.PL[by]; if (!r || r.done || !r.to.includes(by) || !NADE_RET[r.k] || r.ret >= 3 || nowS() > r.tEnd - 0.05 || G.state !== "play" || !p || !p.alive) { nadeTell(by, { t: "ndno", nid: o.nid }); return; }
   const prev = r.from; for (const id of r.to) if (id !== by) nadeTell(id, { t: "ndx", nid: r.nid });
   r.ret++; r.from = by; r.to = [prev]; r.direct = true; const fuse = Math.max(0.9, 1.75 - 0.25 * r.ret); r.tEnd = nowS() + fuse;   /* her geri atışta süre kısalır; en çok üç kez el değiştirir */
   nadeTell(by, { t: "ndok", nid: r.nid }); nadeTell(prev, { t: "ndin", nid: r.nid, k: r.k, fuse, from: by, ret: r.ret, can: r.ret < 3 ? 1 : 0, back: 1 });
@@ -4266,31 +4316,55 @@ function hostNadeBack(by, o) {
 function hostNadeTick() {
   const H = G.hn; if (!H) return; const now = nowS();
   for (const nid in H) { const r = H[nid]; if (r.direct && !r.done && now >= r.tEnd) { r.done = true; const to = r.to[0]; nadeTell(to, { t: "ndx", nid, boom: 1, k: r.k });
-      if (r.k === "bomba") hostHit(r.from, { to, d: 38, w: "bomba" }); else hostFx(r.from, { to, k: r.k, dur: r.k === "flas" ? 3.5 : r.k === "sis" ? 6 : 4.5 }); }
+      const s = G.PL[r.from], v = G.PL[to], ok = G.state === "play" && s && v && s.alive && v.alive && !(v.sh > 0) && r.from !== to && !(G.mode === "takim" && s.team === v.team);   /* kurucunun kendi ürettiği olay: aynı kurallar */
+      if (ok) { if (r.k === "bomba") applyDamage(r.from, to, 38, "bomba", 0); else fxDeliver(to, r.k, r.k === "flas" ? 3.5 : r.k === "sis" ? 6 : 4.5); } }
     if (now > r.tEnd + 4) delete H[nid]; }
 }
+/* atış olayı (ağdan ya da kurucunun kendi atışı): { mid, sid, to, shot, pi, w, part, d, ts }. Sırasıyla denetlenir; biri tutmazsa hasar yok. */
 function hostHit(from, o) {
-  if (G.state !== "play") return; if (o.nid) { const r = G.hn && G.hn[o.nid]; if (r) { if (r.direct) return; r.done = true; } }   /* geri atılmış bombanın asıl patlaması sayılmaz */ const s = G.PL[from], v = G.PL[o.to]; if (!s || !v || !s.alive || !v.alive || v.sh > 0 || from === o.to) return; if (G.mode === "takim" && s.team === v.team) return;
-  let d = clamp(+o.d || 0, 0, 400), left = d; if (v.ar > 0) { const a = Math.min(v.ar, left); v.ar -= a; left -= a; } v.hp = Math.max(0, v.hp - left); v.last = from; v.hitT = nowS();
-  if (v.hp <= 0) { v.alive = false; v.d++; s.k++; v.lives--; v.regen = 0; const ev = { t: "ev", k: "kill", by: from, to: o.to, w: o.w, h: o.h ? 1 : 0 }; netBroadcast(ev); cliEv(ev); if (v.lives > 0) v.resp = 5; else v.out = true; }
-  hostState(o.to, d, from, o.w); hostCheckEnd();
+  if (!hostOk(from, o)) return; const s = G.PL[from], v = G.PL[o.to], blast = o.part === "patlama";
+  if (typeof o.shot !== "string" || !o.shot || o.shot.length > 64) return hostRej("atis");
+  if (typeof o.to !== "string" || !v || !G.order.includes(o.to)) return hostRej("hedef"); if (from === o.to) return hostRej("kendi");
+  if (!s.alive) return hostRej("atan-olu"); if (!v.alive) return hostRej("hedef-olu"); if (v.sh > 0) return hostRej("kalkan");
+  if (G.mode === "takim" && s.team === v.team) return hostRej("takim");
+  const ht = mTs(), ts = +o.ts; if (!(ts > ht - 8000 && ts < ht + 4000)) return hostRej("zaman");            /* bayat ya da ileri tarihli olay */
+  const cap = hostDmgMax(o.w, o.part); if (!(cap > 0)) return hostRej("silah");
+  if (o.nid) { const r = G.hn && G.hn[o.nid]; if (r && r.direct) return hostRej("geri-atildi"); }               /* geri atılmış bombanın asıl patlaması sayılmaz */
+  /* her olay yalnız bir kez; mermi atışı tek hedefe; patlama aynı hedefe en çok bir kez */
+  const sk = from + "|" + o.shot; if (hostSeen(blast ? sk + "|" + o.to : sk + "|" + (o.pi | 0))) return hostRej("yinelenen");
+  if (!blast) { const T = G.shotTo || (G.shotTo = {}), x = T[sk] || (T[sk] = { to: o.to, n: 0 }); if (x.to !== o.to) return hostRej("cok-hedef"); const wm = hostWMax(o.w); if (++x.n > (wm ? wm.pel : 1)) return hostRej("sacma");
+    /* hız sınırı atışın KENDİ saniyesine göre sayılır (varış anına göre değil): ağ takılıp iletiler toplu gelse de dürüst atışlar düşmez */
+    const sec = Math.floor(ts / 1000), rl = s.rl || (s.rl = {}), n = (rl[sec] || 0) + 1; if (n > hostRateMax(o.w)) return hostRej("hiz"); rl[sec] = n; }
+  const d = Math.min(clamp(+o.d || 0, 0, 400), cap); if (!(d > 0)) return hostRej("hasar");                    /* istemcinin bildirdiği hasar üst sınırla kesilir */
+  if (o.nid) { const r = G.hn && G.hn[o.nid]; if (r) r.done = true; }
+  applyDamage(from, o.to, d, o.w, o.h ? 1 : 0);
 }
-function hostState(hurtId, hurtD, byId, hw) { const m = { t: "st", p: {}, hurt: hurtId || null, hd: hurtD || 0, by: byId || null, hw: hw || null, tl: Math.max(0, G.tEnd - G.t), sc: G.score, rd: G.round }; for (const id of G.order) { const p = G.PL[id]; m.p[id] = [Math.round(p.hp), Math.round(p.ar), p.lives, p.alive ? 1 : 0, p.k, p.d, p.sh > 0 ? 1 : 0, p.out ? 1 : 0, Math.ceil(p.resp || 0)]; } netBroadcast(m); cliState(m); }
+/* doğrulanmış hasarı yalnız tek bir oyuncuya (to) uygular */
+function applyDamage(from, to, d, w, h) {
+  const s = G.PL[from], v = G.PL[to]; if (!s || !v || !v.alive || G.state !== "play") return; let left = d; if (v.ar > 0) { const a = Math.min(v.ar, left); v.ar -= a; left -= a; } v.hp = Math.max(0, v.hp - left); v.last = from; v.hitT = nowS();
+  if (v.hp <= 0) { v.alive = false; v.d++; s.k++; v.lives--; v.regen = 0; const ev = { t: "ev", mid: G.mid, k: "kill", by: from, to, w, h: h ? 1 : 0 }; netBroadcast(ev); cliEv(ev); if (v.lives > 0) v.resp = 5; else v.out = true; }
+  hostState(to, d, from, w); hostCheckEnd();
+}
+/* durum iletisi: maç kimliği ve sıra numarası taşır; can ondalığıyla gider (eskiden her vuruşta tam sayıya yuvarlanıp hasar kayboluyordu) */
+function hostState(hurtId, hurtD, byId, hw) { const m = { t: "st", mid: G.mid, sq: (G.stSq = (G.stSq || 0) + 1), ht: mTs(), p: {}, hurt: hurtId || null, hd: hurtD || 0, by: byId || null, hw: hw || null, tl: Math.max(0, G.tEnd - G.t), sc: G.score, rd: G.round }; for (const id of G.order) { const p = G.PL[id]; m.p[id] = [Math.round(p.hp * 10) / 10, Math.round(p.ar), p.lives, p.alive ? 1 : 0, p.k, p.d, p.sh > 0 ? 1 : 0, p.out ? 1 : 0, Math.ceil(p.resp || 0)]; } netBroadcast(m); cliState(m); }
 function hostStart() {
   if (!NET.isHost || G.order.length < 2) { toast("En az 2 oyuncu gerekli"); return; }
   if (G.mode === "takim") { const a = G.order.filter(id => G.PL[id].team === 0).length; if (a === 0 || a === G.order.length) { toast("İki takımda da en az bir oyuncu olmalı"); return; } }
+  const miss = G.order.filter(id => !G.PL[id].sig); if (miss.length) { toast("Herkes rengini tanıtmadan maç başlamaz: " + miss.map(id => G.PL[id].name).join(", ")); return; }
+  recSetup(); if (recSimilar().length) { toast("Çok benzer renkte oyuncular var; biri yeniden tanıtmalı"); return; }
+  G.rules.rec = true; G.mbase = rid(6, 1);                                  /* her maça yeni kimlik */
   G.score = [0, 0]; G.round = 0; for (const id of G.order) { G.PL[id].k = 0; G.PL[id].d = 0; } hostRound();
 }
-function hostRound() { G.round++; G.hn = {}; const L = G.mode === "ffa" ? G.rules.lives : G.rules.rlives; for (const id of G.order) { const p = G.PL[id]; p.hp = HP_MAX; p.ar = 0; p.lives = L; p.alive = true; p.out = false; p.sh = 0; p.resp = 0; p.regen = 0; } const m = { t: "start", rules: G.rules, mode: G.mode, round: G.round, score: G.score, time: G.mode === "ffa" ? G.rules.time * 60 : 180 }; netBroadcast(lobbyPack()); netBroadcast(m); cliStart(m); }
+function hostRound() { G.round++; G.hn = {}; G.mid = (G.mbase || (G.mbase = rid(6, 1))) + "." + G.round; G.seen = new Set(); G.shotTo = {}; G.rej = {}; G.stSq = 0; for (const id of G.order) G.PL[id].rl = null;   /* her tura yeni maç kimliği: eski turun olayları işlenmez */ const L = G.mode === "ffa" ? G.rules.lives : G.rules.rlives; for (const id of G.order) { const p = G.PL[id]; p.hp = HP_MAX; p.ar = 0; p.lives = L; p.alive = true; p.out = false; p.sh = 0; p.resp = 0; p.regen = 0; } const m = { t: "start", mid: G.mid, v: PROTO, rules: G.rules, mode: G.mode, round: G.round, score: G.score, time: G.mode === "ffa" ? G.rules.time * 60 : 180 }; netBroadcast(lobbyPack()); netBroadcast(m); cliStart(m); }
 function hostCheckEnd(timeUp) {
   if (G.state !== "play") return; const alive = G.order.filter(id => !G.PL[id].out);
   if (G.mode === "ffa") { if (alive.length <= 1 || timeUp) { let win = alive[0] || null; if (timeUp || !win) { const s = G.order.slice().sort((a, b) => (G.PL[b].k - G.PL[a].k) || (G.PL[b].lives - G.PL[a].lives) || (G.PL[b].hp - G.PL[a].hp)); win = s[0]; } hostEnd({ win, team: -1 }); } return; }
   const ta = alive.filter(id => G.PL[id].team === 0).length, tb = alive.length - ta; if (ta > 0 && tb > 0 && !timeUp) return;
   let wt = ta > tb ? 0 : tb > ta ? 1 : -1; if (timeUp && ta > 0 && tb > 0) { const hp = t => G.order.filter(id => G.PL[id].team === t && !G.PL[id].out).reduce((s, id) => s + G.PL[id].hp, 0); wt = ta !== tb ? (ta > tb ? 0 : 1) : hp(0) >= hp(1) ? 0 : 1; }
   if (wt >= 0) G.score[wt]++; const need = Math.ceil(G.rules.rounds / 2), fin = G.score[0] >= need || G.score[1] >= need || G.round >= G.rules.rounds;
-  if (fin) hostEnd({ win: null, team: G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1 }); else { const m = { t: "rend", team: wt, score: G.score, round: G.round }; netBroadcast(m); cliRoundEnd(m); G.state = "rend"; G.tEnd = G.t + 5; }
+  if (fin) hostEnd({ win: null, team: G.score[0] === G.score[1] ? -1 : G.score[0] > G.score[1] ? 0 : 1 }); else { const m = { t: "rend", mid: G.mid, team: wt, score: G.score, round: G.round }; netBroadcast(m); cliRoundEnd(m); G.state = "rend"; G.tEnd = G.t + 5; }
 }
-function hostEnd(r) { const m = { t: "end", win: r.win, team: r.team, score: G.score, tab: G.order.map(id => { const p = G.PL[id]; return [id, p.k, p.d]; }) }; G.state = "end"; for (const id of G.order) G.PL[id].ready = id === G.myId; netBroadcast(m); cliEnd(m); lobbySync(); }
+function hostEnd(r) { const m = { t: "end", mid: G.mid, win: r.win, team: r.team, score: G.score, tab: G.order.map(id => { const p = G.PL[id]; return [id, p.k, p.d]; }) }; G.state = "end"; for (const id of G.order) G.PL[id].ready = id === G.myId; netBroadcast(m); cliEnd(m); lobbySync(); }
 function pvpTick(dt) {
   const me = G.PL[G.myId];
   if (G.state === "count") { G.count -= dt; const c = Math.ceil(G.count); if (c !== G.countN) { G.countN = c; sfx(c > 0 ? "beep" : "go"); } if (G.count <= 0) { G.state = "play"; music("savas"); } return; }
@@ -4306,8 +4380,11 @@ function pvpTick(dt) {
   if (me) { G.fx.shield = me.sh > 0 ? Math.max(G.fx.shield, 0.2) : G.fx.shield; }
 }
 /* ---- misafir (ve kurucunun kendi) tarafı ---- */
+const MATCH_MSG = { st: 1, ev: 1, fx: 1, rend: 1, end: 1, ndin: 1, ndx: 1, ndok: 1, ndno: 1 };
 function cliMsg(o) {
-  if (o.t === "lobby") { G.mode = o.mode; G.rules = o.rules; G.order = o.order; G.score = o.score || [0, 0]; G.round = o.round || 0; const old = G.PL; G.PL = {}; for (const a of o.pl) { const p = old[a[0]] || plNew(a[0], {}); p.name = a[1]; p.lv = a[2]; p.kart = a[3]; p.amb = a[4]; p.sig = a[5]; p.team = a[6]; p.ready = !!a[7]; G.PL[a[0]] = p; } if (G.state === "menu") G.state = "lobi"; recSetup(); uiLobby && uiLobby(); }
+  if (MATCH_MSG[o.t] && o.mid !== undefined && o.mid !== G.mid) return;                  /* başka maçın / eski turun iletisi */
+  if ((o.t === "st" || o.t === "fx") && o.mid !== G.mid) return;
+  if (o.t === "lobby") { if (o.v !== PROTO) { toast("Kurucu farklı bir sürümde. Herkes sayfayı yenileyip aynı sürümü (" + VER + ") açmalı.", 5000); matchAbort(); return; } G.mode = o.mode; G.rules = o.rules; G.order = o.order; G.score = o.score || [0, 0]; G.round = o.round || 0; const old = G.PL; G.PL = {}; for (const a of o.pl) { const p = old[a[0]] || plNew(a[0], {}); p.name = a[1]; p.lv = a[2]; p.kart = a[3]; p.amb = a[4]; p.sig = a[5]; p.team = a[6]; p.ready = !!a[7]; G.PL[a[0]] = p; } if (G.state === "menu") G.state = "lobi"; recSetup(); uiLobby && uiLobby(); }
   else if (o.t === "no") { toast(o.why || "Odaya girilemedi"); matchAbort(); }
   else if (o.t === "start") cliStart(o); else if (o.t === "st") cliState(o); else if (o.t === "ev") cliEv(o); else if (o.t === "fx") fxApply(o.k, o.dur); else if (o.t === "rend") cliRoundEnd(o); else if (o.t === "end") cliEnd(o); else if (o.t === "ndin" || o.t === "ndx" || o.t === "ndok" || o.t === "ndno") cliNade(o);
 }
@@ -4325,18 +4402,20 @@ function cliNade(o) {
 }
 function incLive() { const I = G.inc; if (!I || !I.length) return null; let b = null; for (const x of I) if (x.can && !x.sent && !x.late && x.t < x.fuse - 0.08 && (!b || x.fuse - x.t < b.fuse - b.t)) b = x; return b; }
 /* gelen (ve geri atılabilen) bombayı tut, geri at: kararı kurucu verir */
-function nadeBack() { const x = incLive(); if (!x || !canAct()) return false; x.sent = true; sfx("pick"); buzz(30); const m = { t: "ndb", nid: x.nid }; if (NET.isHost) hostNadeBack(G.myId, m); else netToHost(m); return true; }
+function nadeBack() { const x = incLive(); if (!x || !canAct()) return false; x.sent = true; sfx("pick"); buzz(30); const m = { t: "ndb", mid: G.mid, sid: G.myId, nid: x.nid }; if (NET.isHost) hostNadeBack(G.myId, m); else netToHost(m); return true; }
 function incTick(dt) { const I = G.inc; if (!I || !I.length) return; for (let i = I.length - 1; i >= 0; i--) { I[i].t += dt; if (I[i].t > I[i].fuse + 0.45 || !G.me || !G.me.alive) I.splice(i, 1); } }
 /* yanımda patlama (geri atılan bomba ya da isabet eden patlayıcı): görüntü, ses, sarsıntı */
 function blastLocal(k) { if (G.t - (G.blastT || -9) < 0.5) return; G.blastT = G.t; if (k === "flas" || k === "sis" || k === "sersem") return; const p = worldDir([rand(-60, 60), LAY.h * 0.12], new THREE.Vector3()).multiplyScalar(2.6); boom(p, 1.3); sfx("boom"); buzz([90, 40, 120]); G.fx.shake = Math.max(G.fx.shake, 0.8); }
 function cliStart(o) {
-  G.rules = o.rules; G.mode = o.mode; G.round = o.round; G.score = o.score; const L = G.mode === "ffa" ? G.rules.lives : G.rules.rlives; for (const id of G.order) { const p = G.PL[id]; if (!p) continue; p.hp = HP_MAX; p.ar = 0; p.lives = L; p.alive = true; p.out = false; p.sh = 0; if (o.round === 1) { p.k = 0; p.d = 0; } }
+  G.rules = o.rules; G.mode = o.mode; G.round = o.round; G.score = o.score; G.mid = o.mid || ""; G.mT0 = nowS(); G.tOff = 0; G.tSync = false; G.stSeen = 0; G.shotPfx = rid(3, 1); G.shotN = 0; G.shot = null; G.whyT = -99; const L = G.mode === "ffa" ? G.rules.lives : G.rules.rlives; for (const id of G.order) { const p = G.PL[id]; if (!p) continue; p.hp = HP_MAX; p.ar = 0; p.lives = L; p.alive = true; p.out = false; p.sh = 0; if (o.round === 1) { p.k = 0; p.d = 0; } }
   if (o.round === 1 || !G.me) { G.me = meNew(); G.stats = { t0: nowS() }; } G.me.hp = HP_MAX; G.me.ar = 0; G.me.alive = true; G.me.lives = L; loadoutApply(); recSetup(); DET.tracks.length = 0;
   G.state = "count"; G.count = 5; G.countN = 6; G.tEnd = G.t + 5 + o.time; G.feed.length = 0; G.fx.flash = G.fx.fog = G.fx.stun = G.fx.regen = 0; G.endInfo = null; G.inc = []; uiMatchStart && uiMatchStart();
 }
 function cliState(o) {
+  if (o.mid !== G.mid) return; if (!NET.isHost) { if (!(o.sq > (G.stSeen || 0))) return; G.stSeen = o.sq;                                 /* başka maçın ya da sırası geçmiş durum iletisi uygulanmaz */
+    if (typeof o.ht === "number") { const off = o.ht - Math.round((nowS() - (G.mT0 || 0)) * 1000); if (!G.tSync || off > G.tOff) { G.tOff = off; G.tSync = true; } } }   /* kurucu saatiyle eşitle: en az gecikmeli örnek */
   const al0 = G.me ? G.me.alive : false; G.score = o.sc || G.score;   /* önceki durum G.me'den okunur: kurucuda G.PL kaydı bu noktada çoktan güncellenmiştir */ if (!NET.isHost) G.tEnd = G.t + (o.tl || 0);
-  for (const id in o.p) { const a = o.p[id], p = G.PL[id]; if (!p) continue; p.hp = a[0]; p.ar = a[1]; p.lives = a[2]; p.alive = !!a[3]; p.k = a[4]; p.d = a[5]; p.sh = a[6] ? Math.max(p.sh, 0.3) : 0; p.out = !!a[7]; p.respN = a[8]; }
+  for (const id in o.p) { const a = o.p[id], p = G.PL[id]; if (!p) continue; if (!NET.isHost) { p.hp = a[0]; p.ar = a[1]; } p.lives = a[2]; p.alive = !!a[3]; p.k = a[4]; p.d = a[5]; p.sh = a[6] ? Math.max(p.sh, 0.3) : 0; p.out = !!a[7]; p.respN = a[8]; }
   const me = G.PL[G.myId]; if (!me || !G.me) return; G.me.hp = me.hp; G.me.ar = me.ar; G.me.lives = me.lives; G.me.k = me.k; G.me.d = me.d;
   if (o.hurt === G.myId && o.hd > 0) { hurtFx(o.hd, foeDirX(o.by)); if (o.hw === "bomba" || o.hw === "yapiskan" || o.hw === "roket") blastLocal(o.hw); }
   if (al0 && !me.alive) { G.me.alive = false; SV.st.d++; sfx("lose"); buzz([120, 60, 200]); G.fire = false; G.adsBtn = false; G.wp.forEach(w => { w.relT = -1; w.burst = 0; }); }
@@ -4761,7 +4840,7 @@ function uiSet(inGame) {
 const SAFETY = "<ul><li><b>Yalnız özel ve kapalı bir alanda</b> (ev, kapalı bahçe) ve ev sahibinin izniyle oyna. Sokakta, parkta, okulda, mağazada oynama.</li><li><b>Yerinde dur, olduğun yerde dön.</b> Yürüme, koşma, zıplama. Yer değiştireceksen oyunu duraklat.</li><li>Oyun alanından kablo, halı kenarı, cam eşya, merdiven ve evcil hayvanları uzak tut.</li><li>Telefonu <b>oyunda olmayan kimseye</b> doğrultma.</li><li>Ekranda ışık çakmaları olur. Işığa duyarlıysan Ayarlar'dan “Işık çakmalarını göster”i kapat; baş dönmesi ya da göz yorgunluğu olursa bırak.</li><li>Çocuklar yalnız bir yetişkinin yanında ve gözetiminde oynasın.</li><li>Kamera görüntüsü telefonundan çıkmaz; kaydedilmez, gönderilmez.</li></ul>";
 function uiSafety(then) { msg("Önce güvenlik", SAFETY, [{ t: "Vazgeç", c: "g" }, { t: "Anladım, kurallara uyacağım", fn: () => { SV.safetyOk = true; persist(true); then && then(); } }]); }
 function uiHow() {
-  msg("Nasıl oynanır", "<p><b>Telefonun silahın.</b> Arka kamera ekranda görünür; telefon, görüntüdeki insanları kendi içinde algılar. Nişan ortadayken <b>ATEŞ</b>'e basarsan vuruş sayılır; başa vuruş daha çok hasar verir.</p><ul><li><b>NİŞAN:</b> basılı tutunca silahı göze alır, görüntü yakınlaşır, sapma azalır.</li><li><b>⟳</b> şarjör değiştirir (boşalınca kendiliğinden de dolar). <b>⇄</b> öteki silaha geçer.</li><li>Sol alttaki küçük düğmeler: bomba, taktik teçhizat ve destek.</li><li><b>Tek Başına:</b> dronlar çevrende uçar; telefonu çevirerek ara. Parlayan çekirdeğe vurursan iki kat hasar. Saldırı yükleyen düşmanı çekirdeğinden vurursan saldırısı bozulur.</li><li><b>Herkes Tek / Takım:</b> herkes aynı odada, aynı oda koduyla. Lobide herkes “Rengimi tanıt” ile üst giysisinin rengini okutursa oyun kimin vurulduğunu ayırır; aynadaki yansıman ve oyunda olmayan kişiler sayılmaz.</li><li>Odalar internet üzerinden kurulur; lobide kaç bağlantı sunucusunun açık olduğu yazar (biri yeter). Bağlanamazsan <b>Ayarlar → Bağlantı testi</b>'ne bak. Oda kodu her kuruluşta değişir.</li><li><b>Vurulunca</b> ekranın o kenarından kırmızı izler gelir, canın azaldıkça ekran kızarır. Çok oyunculuda 6 saniye vurulmadan kalırsan canın yavaşça dolar. Iskaladığın atışlar vurduğu yerde bir iki saniye iz bırakır.</li><li><b>Nereden vurduğun önemli:</b> bacak en az, kol az, gövde orta, baş en çok can götürür. Hiçbir silah tek atışta indiremez: en güçlüsüyle bile başa iki, gövdeye üç isabet gerekir.</li><li><b>Bomba gelirse</b> ekranda ne olduğunu, kimin attığını ve kalan süreyi görürsün. Patlamadan <b>TUT · GERİ AT</b>'a dokunursan bomba atana geri gider (en çok üç kez el değiştirir; yapışkan patlayıcı geri atılamaz). Yetişemiyorsan uzaklaş.</li><li><b>Dronlardan kaç:</b> dron ateş edince yana bir adım at ya da çekil; mermi solar ve yanından geçer. Işın ve dalış da aynı biçimde ıskalar. Yerinde durursan vurulursun.</li><li><b>Yıldız (★):</b> maç sonunda, rütbe atlayınca, günlük girişte ve sandıklardan kazanılır. Silahlar, parçalar, kaplamalar ve Mağaza paketleri yalnız yıldızla alınır; oyunda gerçek para yoktur.</li><li>Cephanelik'teki <b>▶ Dene</b> ile bir silahı almadan önce atış alanında deneyebilirsin.</li><li><b>Antrenman</b> (OYNA → Antrenman): bütün silahları denersin, altı adımda düğmeleri öğrenirsin; dronların ateş edip etmeyeceğini sen seçersin. <b>Tek Başına</b>'da Kolay, Normal ve Zor seçilir; Zor'da ödül 1,5 kattır.</li><li>İyi aydınlatılmış yerde oyna; karanlıkta algılama zayıflar. Aynalardan uzak dur.</li></ul>", [{ t: "Güvenlik kuralları", c: "g", fn: () => msg("Güvenlik", SAFETY) }, { t: "Tamam" }]);
+  msg("Nasıl oynanır", "<p><b>Telefonun silahın.</b> Arka kamera ekranda görünür; telefon, görüntüdeki insanları kendi içinde algılar. Nişan ortadayken <b>ATEŞ</b>'e basarsan vuruş sayılır; başa vuruş daha çok hasar verir.</p><ul><li><b>NİŞAN:</b> basılı tutunca silahı göze alır, görüntü yakınlaşır, sapma azalır.</li><li><b>⟳</b> şarjör değiştirir (boşalınca kendiliğinden de dolar). <b>⇄</b> öteki silaha geçer.</li><li>Sol alttaki küçük düğmeler: bomba, taktik teçhizat ve destek.</li><li><b>Tek Başına:</b> dronlar çevrende uçar; telefonu çevirerek ara. Parlayan çekirdeğe vurursan iki kat hasar. Saldırı yükleyen düşmanı çekirdeğinden vurursan saldırısı bozulur.</li><li><b>Herkes Tek / Takım:</b> herkes aynı odada, aynı oda koduyla. Maç, lobide herkes “Rengimi tanıt” ile üst giysisinin rengini okutunca başlar; oyun kimin vurulduğunu bu renkle doğrular. Hasar yalnız kimliği doğrulanan oyuncuya işler: aynadaki yansıman, oyunda olmayan kişiler ve “TANINMADI / BELİRSİZ” yazanlar sayılmaz. Renkler birbirinden belirgin biçimde farklı olmalı; tanıtım 6 saat geçerlidir, üstünü değiştirirsen yeniden tanıt.</li><li>Odalar internet üzerinden kurulur; lobide kaç bağlantı sunucusunun açık olduğu yazar (biri yeter). Bağlanamazsan <b>Ayarlar → Bağlantı testi</b>'ne bak. Oda kodu her kuruluşta değişir.</li><li><b>Vurulunca</b> ekranın o kenarından kırmızı izler gelir, canın azaldıkça ekran kızarır. Çok oyunculuda 6 saniye vurulmadan kalırsan canın yavaşça dolar. Iskaladığın atışlar vurduğu yerde bir iki saniye iz bırakır.</li><li><b>Nereden vurduğun önemli:</b> bacak en az, kol az, gövde orta, baş en çok can götürür. Hiçbir silah tek atışta indiremez: en güçlüsüyle bile başa iki, gövdeye üç isabet gerekir.</li><li><b>Bomba gelirse</b> ekranda ne olduğunu, kimin attığını ve kalan süreyi görürsün. Patlamadan <b>TUT · GERİ AT</b>'a dokunursan bomba atana geri gider (en çok üç kez el değiştirir; yapışkan patlayıcı geri atılamaz). Yetişemiyorsan uzaklaş.</li><li><b>Dronlardan kaç:</b> dron ateş edince yana bir adım at ya da çekil; mermi solar ve yanından geçer. Işın ve dalış da aynı biçimde ıskalar. Yerinde durursan vurulursun.</li><li><b>Yıldız (★):</b> maç sonunda, rütbe atlayınca, günlük girişte ve sandıklardan kazanılır. Silahlar, parçalar, kaplamalar ve Mağaza paketleri yalnız yıldızla alınır; oyunda gerçek para yoktur.</li><li>Cephanelik'teki <b>▶ Dene</b> ile bir silahı almadan önce atış alanında deneyebilirsin.</li><li><b>Antrenman</b> (OYNA → Antrenman): bütün silahları denersin, altı adımda düğmeleri öğrenirsin; dronların ateş edip etmeyeceğini sen seçersin. <b>Tek Başına</b>'da Kolay, Normal ve Zor seçilir; Zor'da ödül 1,5 kattır.</li><li>İyi aydınlatılmış yerde oyna; karanlıkta algılama zayıflar. Aynalardan uzak dur.</li></ul>", [{ t: "Güvenlik kuralları", c: "g", fn: () => msg("Güvenlik", SAFETY) }, { t: "Tamam" }]);
 }
 /* ---------------- oyuna giriş: izinler, kamera, model ---------------- */
 let prepCancel = false;
@@ -4857,20 +4936,22 @@ function uiLobby() {
   if (G.state !== "lobi" && G.state !== "end") return; if (UI.scan) return; if (UI.scr !== "lobby" && G.state === "end") return;   /* maç sonu penceresi açıkken lobi arkada beklesin; "Lobiye dön" ile gelinir */
   scr("lobby"); detRun(false); UI.show = null; wakeOn(); lobbyNet(); const host = NET.isHost, me = G.PL[G.myId], tk = G.mode === "takim";
   $("lobM").textContent = (tk ? "TAKIM" : "HERKES TEK") + " · ODA KODU"; $("code").textContent = NET.code || "----"; if (UI.qr !== NET.code) { UI.qr = NET.code; qrDraw($("qr"), joinLink()); }
-  const P = $("lobP"); P.innerHTML = ""; const need = G.rules.rec && G.order.length > 2, miss = G.order.filter(id => G.PL[id] && !G.PL[id].sig);
+  const P = $("lobP"); P.innerHTML = ""; const need = G.order.length >= 2, miss = G.order.filter(id => G.PL[id] && !G.PL[id].sig);
   for (const id of G.order) { const p = G.PL[id]; if (!p) continue; const d = document.createElement("div"); d.className = "pl"; const cv = document.createElement("canvas"); cv.width = 132; cv.height = 102; cardMini(cv, p); d.appendChild(cv); d.insertAdjacentHTML("beforeend", "<span class='nm'><b>" + esc(p.name) + "</b><small>" + RANKS[p.lv || 0] + "</small></span>");
     d.insertAdjacentHTML("beforeend", (tk ? "<span class='tm' style='background:" + TEAM[p.team].c + ";color:#111'>" + TEAM[p.team].n + "</span>" : "") + (p.sig ? "<span class='sw' style='background:" + sigColor(p.sig) + "'></span>" : "<span class='sw no'>?</span>") + "<small class='mu rk' style='font-size:11px'>" + (p.sig ? "renk tanıtıldı" : need ? "<b style='color:#ff6b5e'>renk yok</b>" : "renk yok") + "</small><span class='ok' style='color:" + (id === NET.hostId ? "#ffb020" : p.ready ? "#37d67a" : "#8b98a8") + "'>" + (id === NET.hostId ? "KURUCU" : p.ready ? "HAZIR" : "bekliyor") + (id === G.myId ? " · SEN" : "") + ((NET.isHost ? id !== G.myId && netKind(id) === "yedek" : id === NET.hostId && netKind(id) === "yedek") ? "<small class='mu' style='display:block;font-weight:600;font-size:10px'>yedek yol</small>" : "") + "</span>"); P.appendChild(d); }
   if (G.order.length < 2) P.insertAdjacentHTML("beforeend", "<p class='mu' style='font-size:12.5px;margin:6px 2px'>Arkadaşların bu kodu yazsın ya da QR'ı telefon kamerasıyla okutsun.</p>");
-  if (G.rules.rec && G.order.length >= 2 && miss.length) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ffcf7a'>" + (need ? "Renkle tanıma için herkes “Rengimi tanıt”ı yapmalı. Eksik: <b>" + esc(miss.map(id => G.PL[id].name).join(", ")) + "</b>." : "İkiniz de “Rengimi tanıt”ı yaparsanız ayna ve oyunda olmayan kişiler vuruş sayılmaz. Yapmazsanız nişandaki herkes rakip sayılır.") + "</p>");
-  if (G.rules.rec) for (const pr of recSimilar()) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ff9a8a'><b>" + esc(pr[0]) + "</b> ile <b>" + esc(pr[1]) + "</b> çok benzer renkte: oyun ikisini karıştırabilir. Biri üstünü değiştirip yeniden tanıtsın.</p>");
+  if (G.order.length >= 2 && miss.length) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ffcf7a'>Maç, herkes “Rengimi tanıt”ı yapınca başlar: hasarın doğru oyuncuya işlemesi için hedefin kimliği renkle doğrulanır. Eksik: <b>" + esc(miss.map(id => G.PL[id].name).join(", ")) + "</b>.</p>");
+  for (const pr of recSimilar()) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ff9a8a'><b>" + esc(pr[0]) + "</b> ile <b>" + esc(pr[1]) + "</b> çok benzer renkte: oyun ikisini ayırt edemez, bu yüzden maç başlamaz. Biri üstünü değiştirip ya da üstüne farklı renkte bir şey giyip yeniden tanıtsın.</p>");
   /* kurallar */ const R = G.rules, opt = (k, vals, lab) => "<div style='margin-bottom:8px'><div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:3px'>" + lab + "</div><div class='chips'>" + vals.map(v => host ? "<button class='chip" + (R[k] === v[0] ? " sel" : "") + "' data-k='" + k + "' data-v='" + JSON.stringify(v[0]) + "'>" + v[1] + "</button>" : (R[k] === v[0] ? "<span class='chip sel'>" + v[1] + "</span>" : "")).join("") + "</div></div>";
-  $("lobRules").innerHTML = (tk ? opt("rounds", [[1, "Tek tur"], [3, "3 turun 2'si"], [5, "5 turun 3'ü"]], "TUR") + opt("rlives", [[1, "1 can"], [2, "2 can"]], "TUR BAŞI CAN") : opt("lives", [[1, "1"], [3, "3"], [5, "5"]], "CAN") + opt("time", [[3, "3 dk"], [5, "5 dk"], [8, "8 dk"]], "SÜRE")) + opt("even", [[false, "Parçalar sayılır"], [true, "Herkes eşit"]], "CEPHANELİK KURALI") + opt("rec", [[true, "Renkle tanı"], [false, "Kapalı"]], "OYUNCU TANIMA") + "<div class='mu' style='font-size:11.5px;line-height:1.35'>" + (R.rec ? "Tanıma açık: herkes rengini tanıtınca çalışır. Aynadaki yansıman, takım arkadaşın ve oyunda olmayan kişiler vuruş sayılmaz." : "Tanıma kapalı: nişandaki herkes rakip sayılır.") + "</div>";
+  $("lobRules").innerHTML = (tk ? opt("rounds", [[1, "Tek tur"], [3, "3 turun 2'si"], [5, "5 turun 3'ü"]], "TUR") + opt("rlives", [[1, "1 can"], [2, "2 can"]], "TUR BAŞI CAN") : opt("lives", [[1, "1"], [3, "3"], [5, "5"]], "CAN") + opt("time", [[3, "3 dk"], [5, "5 dk"], [8, "8 dk"]], "SÜRE")) + opt("even", [[false, "Parçalar sayılır"], [true, "Herkes eşit"]], "CEPHANELİK KURALI") + "<div style='margin-bottom:8px'><div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:3px'>OYUNCU TANIMA</div><div class='chips'><span class='chip sel'>Renkle tanı · zorunlu</span></div></div><div class='mu' style='font-size:11.5px;line-height:1.35'>Hasar yalnızca kimliği renkle doğrulanan oyuncuya işler. Aynadaki yansıman, takım arkadaşın, oyunda olmayan kişiler ve kimliği belirsiz kalanlar vuruş sayılmaz.</div>";
   if (host) for (const b of $("lobRules").querySelectorAll("[data-k]")) b.onclick = () => { G.rules[b.dataset.k] = JSON.parse(b.dataset.v); sfx("tab"); lobbySync(); };
   $("lTeam").style.display = tk ? "" : "none"; const go = $("lGo"); go.textContent = host ? (G.state === "end" ? "Yeni maç" : "Başlat") : me && me.ready ? "Hazır değilim" : "Hazırım"; go.disabled = host && G.order.length < 2;
 }
 function lobbyBind() {
-  $("lGo").onclick = () => { sfx("click"); if (NET.isHost) { const nr = G.order.filter(id => id !== G.myId && !G.PL[id].ready); if (nr.length) { toast(nr.map(id => G.PL[id].name).join(", ") + " hazır değil"); return; } const start = () => { G.state = "lobi"; hostStart(); }, miss = G.order.filter(id => !G.PL[id].sig);
-      if (G.rules.rec && G.order.length > 2 && miss.length) { msg("Rengini tanıtmayan var", "<p><b>" + esc(miss.map(id => G.PL[id].name).join(", ")) + "</b> rengini tanıtmadı. Renkle tanıma ancak herkes tanıtınca çalışır.</p><p class='mu'>Beklemeden başlatırsan tanıma bu maç için kapanır: nişandaki herkes rakip sayılır.</p>", [{ t: "Bekle", c: "g" }, { t: "Tanımasız başlat", fn: () => { G.rules.rec = false; lobbySync(); start(); } }]); return; }
+  $("lGo").onclick = () => { sfx("click"); if (NET.isHost) { const nr = G.order.filter(id => id !== G.myId && !G.PL[id].ready); if (nr.length) { toast(nr.map(id => G.PL[id].name).join(", ") + " hazır değil"); return; } const start = () => { G.state = "lobi"; hostStart(); }, miss = G.order.filter(id => !G.PL[id].sig), sim = recSimilar();
+      /* v.9: kimlik doğrulanamayacaksa maç başlamaz ("Tanımasız başlat" kaldırıldı: yanlış oyuncunun canını düşüren yol buydu) */
+      if (miss.length) { msg("Rengini tanıtmayan var", "<p><b>" + esc(miss.map(id => G.PL[id].name).join(", ")) + "</b> rengini tanıtmadı.</p><p class='mu'>Hasarın doğru oyuncuya işlemesi için hedefin kimliği renkle doğrulanır; bu yüzden herkes “Rengimi tanıt”ı yapmadan maç başlamaz.</p>", [{ t: "Tamam", c: "g" }]); return; }
+      if (sim.length) { msg("Çok benzer renkler", "<p>" + sim.map(pr => "<b>" + esc(pr[0]) + "</b> ile <b>" + esc(pr[1]) + "</b>").join(", ") + " çok benzer renkte.</p><p class='mu'>Oyun ikisini ayırt edemez ve yanlış oyuncunun canı düşebilir; bu yüzden maç başlamaz. Biri üstünü değiştirip ya da üstüne farklı renkte bir şey giyip yeniden tanıtsın.</p>", [{ t: "Tamam", c: "g" }]); return; }
       start(); } else { const me = G.PL[G.myId]; if (me) netToHost({ t: "upd", ready: !me.ready }); } };
   $("lLeave").onclick = () => { sfx("click"); matchAbort(); }; $("lTeam").onclick = () => { const me = G.PL[G.myId]; if (!me) return; sfx("tab"); if (NET.isHost) { me.team = 1 - me.team; lobbySync(); } else netToHost({ t: "upd", team: 1 - me.team }); };
   $("lShare").onclick = async () => { const u = joinLink(), t = "OSEA ARENA odama katıl. Kod: " + NET.code; try { if (navigator.share) await navigator.share({ title: "OSEA ARENA", text: t, url: u }); else { await navigator.clipboard.writeText(t + " " + u); toast("Bağlantı kopyalandı"); } } catch (e) { } };
@@ -4881,7 +4962,7 @@ async function scanStart() {
   sfx("click"); UI.scan = true; scr(""); $("scanB").style.display = "flex"; const on0 = REC.on; REC.on = false; await camStart(); scr(""); detRun(true);          /* renk taraması da yalnız arka kamerayla: ön kamera hiç açılmaz */
   const sig = await scanSignature((s, k, p) => { $("scanT").textContent = "Telefonunu bir arkadaşına ver: arka kamerayla seni çeksin, omuzların ve göğsün görünsün. " + s; UI.scanP = p || null; });
   UI.scan = false; UI.scanP = null; $("scanB").style.display = "none"; await camStart("environment"); REC.on = on0;
-  if (sig) { SV.sig = sig; persist(true); sfx("buy"); toast("Rengin tanıtıldı"); if (NET.isHost) { G.PL[G.myId].sig = sig; lobbySync(); } else netToHost({ t: "upd", sig }); } else if (!DET.scanStop) toast("Renk okunamadı: ışığı aç, üst giysin kadrajda olsun, yeniden dene", 3500); scr("lobby"); uiLobby();
+  if (sig) { SV.sig = sig; SV.sigT = Date.now(); persist(true); sfx("buy"); toast("Rengin tanıtıldı"); if (NET.isHost) { G.PL[G.myId].sig = sig; lobbySync(); } else netToHost({ t: "upd", sig }); } else if (!DET.scanStop) toast("Renk okunamadı: ışığı aç, üst giysin kadrajda olsun, yeniden dene", 3500); scr("lobby"); uiLobby();
 }
 /* ---------------- maç başı / sonu ---------------- */
 function uiMatchStart() { ov("oMsg", false); scr("hud"); UI.show = null; hudSetup(); detRun(G.mode !== "solo"); }
@@ -5039,7 +5120,7 @@ function nadeGlyph(x, k, r) {
 function poseLabel(p) {
   if (G.mode === "alan") return ["#ffb020", "", poseDist(p).toFixed(1) + " m"]; const r = resolveTarget(p);
   if (r.id) { const q = G.PL[r.id], known = REC.on || G.order.length <= 2; return [G.mode === "takim" && q ? TEAM[q.team].c : "#ff5a4d", known && q ? q.name.toUpperCase() : "RAKİP", ""]; }
-  return r.why === "dost" ? ["#36c5f0", "DOST", ""] : r.why === "ayna" ? ["#9fb4c8", "AYNA", ""] : r.why === "kalkan" ? ["#36c5f0", "KORUMALI", ""] : r.why === "yabanci" ? ["#9fb4c8", "?", ""] : ["#9fb4c8", "SAF DIŞI", ""];
+  return r.why === "dost" ? ["#36c5f0", "DOST", ""] : r.why === "ayna" ? ["#9fb4c8", "AYNA", ""] : r.why === "kalkan" ? ["#36c5f0", "KORUMALI", ""] : r.why === "yabanci" || r.why === "belirsiz" || r.why === "kimlik" ? ["#9fb4c8", "?", ""] : ["#9fb4c8", "SAF DIŞI", ""];   /* v.9: kimliği doğrulanamayan kişi "saf dışı" değil "?" görünür */
 }
 function fxDraw(dt) {
   const x = HUD.x; if (!x) return; const W = LAY.w, H = LAY.h; x.setTransform(HUD.dpr, 0, 0, HUD.dpr, 0, 0); x.clearRect(0, 0, W, H);
