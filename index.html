@@ -2728,7 +2728,7 @@ var qrcode = function() {
    Telefon kamerasıyla oynanan özgün bir lazer-etiket oyunu.
    ===================================================================== */
 "use strict";
-const VER = "v.10";
+const VER = "v.11";
 const QS = location.search || "";
 const TEST = /[?&]test=1/.test(QS);
 const DEBUG = /[?&]hata=1/.test(QS);
@@ -2776,7 +2776,7 @@ function buzz(p) { try { if (SV.set.hap && navigator.vibrate) { navigator.vibrat
 const SND = { ctx: null, out: null, nz: null, rev: null, mus: null, musG: null, last: {} };
 function sndInit() {
   try {
-    if (!SND.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; SND.ctx = new AC(); }
+    if (!SND.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; try { SND.ctx = new AC({ latencyHint: "interactive" }); } catch (e) { SND.ctx = new AC(); } }
     if (SND.ctx.state === "suspended") SND.ctx.resume().catch(() => { });
     if (!SND.out) { const c = SND.ctx; SND.out = c.createGain(); SND.out.gain.value = SV.set.vol; const cmp = c.createDynamicsCompressor(); cmp.threshold.value = -14; cmp.ratio.value = 5; cmp.attack.value = 0.003; cmp.release.value = 0.12; SND.out.connect(cmp); cmp.connect(c.destination);
       const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; SND.nz = b;
@@ -2785,23 +2785,26 @@ function sndInit() {
     return true;
   } catch (e) { return false; }
 }
+/* v.11: eşzamanlı ses sınırı. Her ses "kanalı" (kaynak + süzgeç + kazanç) bitiş zamanıyla sayılır. Yoğun çatışmada önce ikincil katmanlar
+   (yankı gönderimi, gecikmeli kuyruk ve eko) atlanır; atışın vuruş katmanları ve bildirim sesleri korunur. soft: ikincil katman mı */
+function sndRoom(end, soft) { const V = SND.v || (SND.v = []), now = SND.ctx.currentTime; if (V.length > 24) { let j = 0; for (let i = 0; i < V.length; i++) if (V[i] > now) V[j++] = V[i]; V.length = j; } if (V.length >= (soft ? 26 : 46)) { SND.drop = (SND.drop || 0) + 1; return false; } V.push(end); return true; }
 function sndVol() { if (SND.out) SND.out.gain.value = SV.set.vol; if (SND.musG) SND.musG.gain.value = SV.set.mus * 0.5; }
 /* gürültü patlaması: süre, ses, başlangıç gecikmesi, süzgeç türü/frekansı (başlangıç→bitiş), Q */
 function nz(dur, vol, at = 0, type = "bandpass", f0 = 1200, f1 = f0, q = 0.8, dest) {
-  if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at, s = c.createBufferSource(); s.buffer = SND.nz; s.loop = true;
+  if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at; if (!sndRoom(t + dur + 0.02, at > 0.012 || (dest && dest === SND.rev))) return; const s = c.createBufferSource(); s.buffer = SND.nz; s.loop = true;
   const f = c.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(Math.max(30, f0), t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
   const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(f); f.connect(g); g.connect(dest || SND.out); s.start(t, Math.random()); s.stop(t + dur + 0.02);
 }
 function tone(type, f0, f1, dur, vol, at = 0, dest) {
-  if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = type;
+  if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at; if (!sndRoom(t + dur + 0.02, at > 0.012 && (dest === SND.rev))) return; const o = c.createOscillator(), g = c.createGain(); o.type = type;
   o.frequency.setValueAtTime(Math.max(20, f0), t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(dest || SND.out); o.start(t); o.stop(t + dur + 0.02);
 }
 /* vurmalı gürültü: anında tepe yapar, sonra doğal biçimde söner (silah, patlama, mekanik tık). dur: duyulur uzunluk */
 function nzx(dur, vol, at = 0, type = "bandpass", f0 = 1200, f1 = f0, q = 0.8, dest) {
-  if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at, s = c.createBufferSource(); s.buffer = SND.nz; s.loop = true;
+  if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at; if (!sndRoom(t + dur * 1.6 + 0.03, at > 0.012 || (dest && dest === SND.rev))) return; const s = c.createBufferSource(); s.buffer = SND.nz; s.loop = true;
   const f = c.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(Math.max(30, f0), t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
   const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.0007); g.gain.setTargetAtTime(0, t + 0.0007, dur / 4.6);
   s.connect(f); f.connect(g); g.connect(dest || SND.out); s.start(t, Math.random()); s.stop(t + dur * 1.6 + 0.03);
@@ -2838,6 +2841,7 @@ const SFX = {
   click() { nzx(0.022, 1.1, 0, "bandpass", 2300, 1700, 1.4); tone("sine", 210, 130, 0.03, 0.3); }, tab() { nz(0.1, 0.3, 0, "bandpass", 800, 2400, 0.7); nzx(0.022, 0.8, 0.085, "bandpass", 2100, 1600, 1.6); }, deny() { tone("sine", 190, 120, 0.07, 0.22); nzx(0.06, 0.3, 0, "bandpass", 700, 380, 0.9); tone("sine", 175, 110, 0.08, 0.22, 0.11); nzx(0.06, 0.3, 0.11, "bandpass", 650, 350, 0.9); },
   buy() { ring([2140, 3270, 4480, 5900], 0.28, 0.16); ring([2420, 3650, 5050], 0.24, 0.13, 0.07); ring([1980, 3010, 4230], 0.3, 0.12, 0.15); nz(0.02, 0.2, 0, "bandpass", 5200, 4000, 2); nz(0.03, 0.3, 0.2, "bandpass", 900, 500, 1.2); tone("sine", 120, 80, 0.05, 0.2, 0.2); },
   dry() { nz(0.025, 0.3, 0, "bandpass", 2400, 1800, 2); },
+  miss() { nz(0.07, 0.13, 0, "bandpass", 3600, 1500, 1.3); tone("sine", 820, 380, 0.07, 0.045); },                                             /* v.11 ıska: kısa, havada sönen enerji tıslaması (isabetin tok "tık"ından açıkça farklı, daha kısık) */
   magOut() { nz(0.045, 0.42, 0, "bandpass", 1500, 700, 1.5); clack(2100, 0.2, 0.005); tone("sine", 150, 95, 0.04, 0.14, 0.01); },
   magIn() { nz(0.05, 0.5, 0, "bandpass", 1100, 500, 1.4); tone("sine", 140, 85, 0.05, 0.26, 0.01); clack(2500, 0.28, 0.035); },
   bolt() { clack(2600, 0.5, 0, 0.02); nz(0.05, 0.3, 0.02, "bandpass", 1500, 900, 1.2); clack(1900, 0.5, 0.1, 0.02); nz(0.04, 0.25, 0.11, "bandpass", 1200, 700, 1.2); },
@@ -3952,15 +3956,29 @@ function vmInit() {
   const tg = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true); tg.rotateX(Math.PI / 2); tg.translate(0, 0, -0.5); const bg = new THREE.CylinderGeometry(1, 0.045, 1, 6, 1, true); bg.rotateX(Math.PI / 2); bg.translate(0, 0, 0.5);
   const TM = (o) => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false });
   for (let i = 0; i < 18; i++) { const g = new THREE.Group(), m = new THREE.Mesh(bg, TM(0.5)), c = new THREE.Mesh(bg, TM(0.95)); m.frustumCulled = c.frustumCulled = false; m.renderOrder = 7; c.renderOrder = 8; g.add(m, c); g.visible = false; GFX.vm.add(g); VM.tracers.push({ g, m, c, t: 0, d: 0.1, len: 1, w: 0.004 }); }
+  /* v.11: enerji halkaları — ağır atışlarda namluda ve ışın boyunca genişleyip sönen ince halkalar (havuzdan, toplamalı, kısa ömürlü) */
+  { const c3 = document.createElement("canvas"); c3.width = c3.height = 128; const q3 = c3.getContext("2d"); q3.strokeStyle = "#fff"; q3.globalAlpha = 0.3; q3.lineWidth = 15; q3.beginPath(); q3.arc(64, 64, 50, 0, 7); q3.stroke(); q3.globalAlpha = 1; q3.lineWidth = 5; q3.beginPath(); q3.arc(64, 64, 50, 0, 7); q3.stroke(); const rt = new THREE.CanvasTexture(c3); rt.colorSpace = THREE.SRGBColorSpace;
+    VM.rings = []; for (let i = 0; i < 8; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: rt, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false })); m.visible = false; m.renderOrder = 8; GFX.vm.add(m); VM.rings.push({ m, t: 0, d: 0.2, s0: 0.01, s1: 0.05, o: 0.6 }); } }
   VM.las = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); VM.las.visible = false; VM.las.frustumCulled = false; VM.root.add(VM.las);
   /* eldeki silahın ekranı: kendi tuvali (kalan enerji sayacı) */
   VM.scrC = document.createElement("canvas"); VM.scrC.width = 128; VM.scrC.height = 64; VM.scrX = VM.scrC.getContext("2d"); VM.scrTex = new THREE.CanvasTexture(VM.scrC); VM.scrTex.colorSpace = THREE.SRGBColorSpace;
 }
+/* v.10.1 bellek: elden çıkan görünüm parçasını (eski eller, önbellekten düşen silah modeli) ekran kartından ve bellekten at.
+   Yalnız o örneğe ait kaynaklar silinir → geometriler (her model kendi geometrisini kurar) ve örneğe özel malzemeler (silahın ışık malzemeleri, haleler, muska).
+   Paylaşılanlara dokunulmaz → gövde malzeme takımları (MATC), el malzemeleri (HANDM), bütün dokular (tane, desen, hale, silah ekranı)
+   ve three.js'in bütün Sprite'larda ortak kullandığı geometri (eskiden o da siliniyor, bir sonraki karede yeniden yükleniyordu). */
+function vmFree(obj) {
+  if (!obj) return; const keep = new Set(); for (const k in HANDM) keep.add(HANDM[k]);
+  for (const k in MATC) { const v = MATC[k]; if (!v || v.isTexture) continue; if (v.isMaterial) keep.add(v); else for (const j in v) if (v[j] && v[j].isMaterial) keep.add(v[j]); }
+  const done = new Set(), mat = m => { if (m && m.isMaterial && !keep.has(m) && !done.has(m)) { done.add(m); m.dispose(); } };
+  obj.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (Array.isArray(o.material)) o.material.forEach(mat); else mat(o.material); });
+  const F = obj.userData && obj.userData.fx; if (F && F.m) for (const k in F.m) mat(F.m[k]);       /* modelde o an kullanılmayan ışık malzemesi kalmışsa o da */
+}
 /* silahı ele al (model önbelleklenir) */
 function vmSet(id, build, fid, sus) {
-  vmInit(); const key = id + "|" + JSON.stringify(build || {}) + "|" + (fid || "mat") + "|" + (sus || ""); if (VM.key === key) return; VM.key = key;
-  if (VM.gun) VM.root.remove(VM.gun); if (VM.hands) VM.root.remove(VM.hands);
-  let g = VM.cache[key]; if (!g) { g = buildWeapon(id, build, fid, sus); const ks = Object.keys(VM.cache); if (ks.length > 8) { const old = VM.cache[ks[0]]; delete VM.cache[ks[0]]; old.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } VM.cache[key] = g; }
+  vmInit(); const key = id + "|" + JSON.stringify(build || {}) + "|" + (fid || "mat") + "|" + (sus || ""); if (VM.key === key) return; VM.key = key; VM.wid = id; VM.bld = build || {};
+  if (VM.gun) VM.root.remove(VM.gun); if (VM.hands) { VM.root.remove(VM.hands); vmFree(VM.hands); VM.hands = null; }                 /* v.10.1: eski eller bellekten atılır */
+  let g = VM.cache[key]; if (!g) { g = buildWeapon(id, build, fid, sus); const ks = Object.keys(VM.cache); if (ks.length > 8) { const old = VM.cache[ks[0]]; delete VM.cache[ks[0]]; vmFree(old); } VM.cache[key] = g; }
   VM.gun = g; VM.U = g.userData; VM.root.add(g); VM.hands = buildHands(VM.U.two); VM.root.add(VM.hands);
   const P = VM.U.parts; if (P.mag) VM.magP.copy(P.mag.position.set(0, 0, 0)); if (P.bolt) P.bolt.position.set(0, 0, 0); if (P.pump) P.pump.position.set(0, 0, 0); if (P.spin) P.spin.rotation.z = 0;
   const R = VM.hands.userData.R, t = WBY[id].m.t; R.position.set(0, t === "tabanca" || t === "toplu" ? -0.05 : -0.065, t === "tabanca" || t === "toplu" ? 0.045 : 0.05); if (t === "roket") R.position.set(0, -0.07, -0.03); if (t === "bullpup") R.position.z = -0.04;
@@ -4015,7 +4033,10 @@ function vmTick(dt, st) {
   if (VM.heat > 0.5 && G.t - (G.lastShot || 0) > 0.14 && !VM.scopedNow) { VM.wispT = (VM.wispT || 0) - dt; if (VM.wispT <= 0) { VM.wispT = 0.11; const p = VM.puffs.find(q => q.t <= 0); if (p) { vmMuzzle(_m); p.m.position.copy(_m); p.m.visible = true; p.m.material.color.setHex(VM.hex, THREE.SRGBColorSpace); p.s = 0.014 + rand(0.01); p.d = p.t = 0.45 + rand(0.3); p.o = 0.3 * Math.min(1, VM.heat); p.v.set(rand(-0.02, 0.02), 0.1 + rand(0.06), rand(-0.02, 0.01)); } } }
   for (const p of VM.sparks) if (p.t > 0) { p.t -= dt; p.v.y -= 1.6 * dt; p.m.position.addScaledVector(p.v, dt); p.m.material.opacity = clamp(p.t / 0.1, 0, 1); if (p.t <= 0) p.m.visible = false; }
   /* ışınlar: bir anda çizilir; çekirdek incelerek, hale solarak söner */
-  for (const tr of VM.tracers) if (tr.t > 0) { tr.t -= dt; if (tr.t <= 0) { tr.g.visible = false; continue; } const q = clamp(tr.t / tr.d, 0, 1), gw = tr.w * tr.gk * (0.55 + 0.45 * q); tr.m.scale.set(gw, gw, tr.len); tr.c.scale.set(tr.w * q, tr.w * q, tr.len); tr.m.material.opacity = tr.go * q * q; tr.c.material.opacity = 0.95 * Math.sqrt(q); }
+  for (const tr of VM.tracers) if (tr.t > 0) {
+    if (tr.mode === 1) { tr.s += tr.vs * dt; if (tr.s >= 1 + (tr.hit ? 0.02 : tr.ls)) { if (tr.hit && !tr.arr) { tr.arr = 1; tr.s = 1; } else { tr.t = 0; tr.g.visible = false; continue; } } vmBolt(tr); continue; }   /* v.11 enerji mermisi: uçar; isabette hedefe vardığı kare mutlaka görünür ve orada biter, ıskada uzaklaşıp söner */
+    tr.t -= dt; if (tr.t <= 0) { tr.g.visible = false; continue; } const q = clamp(tr.t / tr.d, 0, 1), gw = tr.w * tr.gk * (0.55 + 0.45 * q); tr.m.scale.set(gw, gw, tr.len); tr.c.scale.set(tr.w * q, tr.w * q, tr.len); tr.m.material.opacity = tr.go * q * q; tr.c.material.opacity = 0.95 * Math.sqrt(q); }
+  for (const r of VM.rings) if (r.t > 0) { r.t -= dt; if (r.t <= 0) { r.m.visible = false; continue; } const q = 1 - r.t / r.d, sc = lerp(r.s0, r.s1, Math.sqrt(q)); r.m.scale.set(sc, sc, sc); r.m.material.opacity = r.o * (1 - q) * (1 - q); }
   if (VM.help) { const h = VM.help; h.t += dt; h.g.position.set(-0.34 + Math.sin(h.t * 1.3) * 0.03, 0.2 + Math.sin(h.t * 2.1) * 0.015, -0.9); h.g.rotation.y = Math.sin(h.t) * 0.3; for (const r of h.g.userData.rot) r.rotation.y += dt * 40; }
 }
 /* atış görselleri. Her silah sınıfının kendi enerji atışı vardır:
@@ -4038,16 +4059,51 @@ function vmFire(st, aim, col) {
   VM.shotN++; VM.vz = Math.min(VM.vz + (0.55 + k * 0.5) * F.kick[0], 1.9); VM.vr = Math.min(VM.vr + (0.75 + k * 0.85) * F.kick[1] * hip, 3.0); VM.vy += (VM.shotN % 2 ? 1 : -1) * 0.14 * k * hip; VM.slide = 1; VM.fire = 1;
   if (st.md === "pump" || st.md === "bolt") VM.cyc = 1;
   if (U.parts.spin) { if (st.fx === "mg") VM.spinV = Math.min(VM.spinV + 9, 30); else VM.spinT += 1.0472; }
-  vmMuzzle(_m); const fl = st.fl * F.fl, hex = col || VM.hex; VM.heat = Math.min(1.5, (VM.heat || 0) + F.heat);
+  const B = FXB[VM.wid] || FXB0, lite = (GFX.q || 1) < 0.8, spN = lite ? Math.ceil(F.sp / 2) : F.sp;                     /* v.11: silaha özgü ışın biçimi; zayıf cihazda (kalite otomatiği çözünürlüğü düşürdüyse) efekt yoğunluğu yarıya iner */
+  vmEmit(_m); const fl = st.fl * F.fl, hex = col || VM.hex; VM.heat = Math.min(1.5, (VM.heat || 0) + F.heat);
   if (fl > 0.1 && !VM.scopedNow && SV.set.flash) { VM.flash.material.map = VM.ftex[F.tex]; VM.flash.material.color.setHex(hex, THREE.SRGBColorSpace).lerp(_vc.setHex(0xffffff), 0.35); VM.flash.visible = true; VM.flash.position.copy(_m); VM.flash.quaternion.identity(); VM.flash.rotation.z = F.rot ? rand(6.283) : 0; const s = (0.1 + rand(0.03)) * fl * (1 - VM.ads * 0.5); VM.flashS = s; VM.flash.scale.set(s, s, s); VM.flash.material.opacity = 1; VM.flashT = VM.flashD = F.fT; GFX.flashL.color.setHex(hex, THREE.SRGBColorSpace); GFX.flashL.position.copy(_m); GFX.flashL.intensity = F.light * st.fl;
-    for (let i = 0; i < F.sp; i++) { const p = VM.sparks.find(q => q.t <= 0); if (!p) break; p.m.position.copy(_m); p.m.visible = true; p.m.material.color.setHex(hex, THREE.SRGBColorSpace).lerp(_vc.setHex(0xffffff), 0.4); p.m.scale.setScalar(0.004 + rand(0.004)); if (F.back && i < 5) p.v.set(rand(-0.5, 0.5), rand(-0.1, 0.4), 0.6 + rand(0.8)); else p.v.set(rand(-0.6, 0.6) * (F.tex === "huzme" ? 1.6 : 1), rand(-0.2, 0.6), -1.0 - rand(1.4)); p.t = 0.07 + rand(0.06); } }
-  if (col && F.ray) { vmTracer(aim, col, _m, F); if (F.fan) { const pr = GFX.h / (2 * Math.tan(GFX.vcam.fov * Math.PI / 360)) * 0.045; for (let i = 0; i < F.fan; i++) { const an = i / F.fan * 6.283 + rand(0.6), rr = pr * (0.45 + rand(0.75)); vmTracer([aim[0] + Math.cos(an) * rr, aim[1] + Math.sin(an) * rr], col, _m, F, 0.55); } } }
+    for (let i = 0; i < spN; i++) { const p = VM.sparks.find(q => q.t <= 0); if (!p) break; p.m.position.copy(_m); p.m.visible = true; p.m.material.color.setHex(hex, THREE.SRGBColorSpace).lerp(_vc.setHex(0xffffff), 0.4); p.m.scale.setScalar(0.004 + rand(0.004)); if (F.back && i < 5) p.v.set(rand(-0.5, 0.5), rand(-0.1, 0.4), 0.6 + rand(0.8)); else p.v.set(rand(-0.6, 0.6) * (F.tex === "huzme" ? 1.6 : 1), rand(-0.2, 0.6), -1.0 - rand(1.4)); p.t = 0.07 + rand(0.06); } }
+  if (col && F.ray) { const dist = vmAimDist(aim), from = _a.copy(_m); vmTracer(aim, col, from, F, B.wk || 1, B, dist);
+    if (B.twin && !lite) vmTracer([aim[0] + 5, aim[1] - 4], col, from, F, 0.6, B, dist);                                                                        /* ikiz ince mermi */
+    if (F.fan) { const pr = GFX.h / (2 * Math.tan(GFX.vcam.fov * Math.PI / 360)) * 0.045, fn = lite ? Math.ceil(F.fan / 2) : F.fan; for (let i = 0; i < fn; i++) { const an = i / fn * 6.283 + rand(0.6), rr = pr * (0.45 + rand(0.75)); vmTracer([aim[0] + Math.cos(an) * rr, aim[1] + Math.sin(an) * rr], col, from, F, 0.55); } }
+    if ((B.ring || B.rings) && SV.set.flash) vmRings(from, aim, dist, col, B.rings || 0, lite, VM.scopedNow); }
 }
 function aimRay(aim, out) { out.set(aim[0] / (GFX.w / 2), -aim[1] / (GFX.h / 2), 0.5).unproject(GFX.vcam).normalize(); return out; }
-/* ışın: namludan nişan noktasına. F verilmezse (yardımcı dron vb.) ince, anlık çizgi */
-function vmTracer(aim, col, from, F, wk = 1) { const tr = VM.tracers.find(q => q.t <= 0) || VM.tracers[0], R = F && F.ray ? F.ray : [0.08, 1.0, 3.0, 0.36]; aimRay(aim, _b).multiplyScalar(14); if (!from) from = vmMuzzle(_m);
-  tr.len = _b.distanceTo(from); tr.g.position.copy(from); tr.g.lookAt(_b); tr.w = R[1] * wk * tr.len / (GFX.h * 1.025); tr.gk = R[2]; tr.go = R[3]; tr.d = tr.t = R[0];
-  tr.m.material.color.setHex(col, THREE.SRGBColorSpace); tr.c.material.color.setHex(col, THREE.SRGBColorSpace).lerp(_vc.setHex(0xffffff), 0.42); tr.m.scale.set(tr.w * tr.gk, tr.w * tr.gk, tr.len); tr.c.scale.set(tr.w, tr.w, tr.len); tr.m.material.opacity = tr.go; tr.c.material.opacity = 0.95; tr.g.visible = true; }
+/* v.11: silaha özgü ışın biçimi — YALNIZ GÖRSEL; hasar, menzil, atış hızı gibi değerlere dokunmaz (onlar b_data.js'te ve aynen durur).
+   bolt: [boy, süre] → kısa, seri enerji mermisi (yoksa anlık ışın). boy: namlu–nişan çizgisinin ekrandaki uzunluğuna oranı · süre: o çizgiyi kat etme süresi (sn).
+   Mermi EKRANDA sabit hızla ilerler (derinlikte hızlanarak); böylece namludan nişan noktasına uçuşu açıkça görülür. Görseldir: isabet kararı atış anında verilir, mermi onu gösterir · wk: kalınlık çarpanı · after: sönüm süresi çarpanı
+   ring: namluda tek halka · rings: ışın boyunca halka sayısı · twin: ikiz ince mermi */
+const FXB0 = {}, FXB = {
+  meltem: { bolt: [0.24, 0.1] }, ayaz: { bolt: [0.3, 0.12], wk: 1.25 }, cisenti: { bolt: [0.2, 0.085] }, kiragi: { bolt: [0.36, 0.15], wk: 1.5, ring: 1 },
+  poyraz: { bolt: [0.22, 0.085] }, esinti: { bolt: [0.18, 0.07] }, hortum: { bolt: [0.22, 0.085], twin: 1 },
+  lodos: {}, karayel: { wk: 1.2, after: 1.35 }, bora: { bolt: [0.28, 0.075], wk: 1.1 }, tipi: { after: 0.85 }, yildiz: { wk: 1.15, after: 1.6, ring: 1 },
+  dolu: {}, saganak: {}, cifte: { ring: 1 },
+  simsek: { ring: 1 }, tayfun: { wk: 1.2, rings: 3 },
+  tufan: { bolt: [0.24, 0.08] }, cig: {}
+};
+/* atışın çıktığı yayıcı. Çok yayıcılı silahlarda sırayla: Çifte sol/sağ · Ayaz üst/alt · Tufan o an en üstte olan döner namlu */
+function vmEmit(out) { const U = VM.U; let ox = 0, oy = 0;
+  if (VM.wid === "cifte") ox = VM.shotN % 2 ? 0.0128 : -0.0128; else if (VM.wid === "ayaz" && !(VM.bld && VM.bld.muz)) oy = VM.shotN % 2 ? 0.0078 : -0.0066;
+  else if (VM.wid === "tufan" && U.parts.spin) { const a0 = U.parts.spin.rotation.z + 1.5708; let best = a0, bs = -2; for (let i = 0; i < 3; i++) { const sn = Math.sin(a0 + i * 2.0944); if (sn > bs) { bs = sn; best = a0 + i * 2.0944; } } ox = Math.cos(best) * 0.0125; oy = Math.sin(best) * 0.0125; }
+  out.set(ox, U.muzzle[1] + oy, -U.muzzle[0]); return VM.gun.localToWorld(out); }
+/* nişan noktasında bir hedef varsa kabaca uzaklığı (m), yoksa 0. Yalnız ışının nerede biteceğini belirler; isabet ve hasar kararını vermez */
+function vmAimDist(aim) { try {
+    if (G.mode === "solo") { let bd = 0; const K = CAM.f * CAM.zoom; for (const e of SOLO.ents) { if (!e.alive) continue; const a2 = dirToAim(e.pos); if (!a2) continue; const d = e.pos.length(), R = Math.max(14, e.U.r * e.g.scale.x / d * K * 1.1); if (Math.hypot(a2[0] - aim[0], a2[1] - aim[1]) <= R && (!bd || d < bd)) bd = d; } return clamp(bd, 0, 14); }
+    const h = aimHit(aim[0], aim[1], 5); return h ? clamp(poseDist(h.pose), 1.2, 14) : 0; } catch (e) { return 0; } }
+/* enerji mermisinin o anki yeri. tr.s: başın namlu–nişan çizgisindeki ekran oranı (0 namlu … 1 nişan noktası / hedef). Ekran oranı, perspektif düzeltmesiyle
+   çizgi üzerindeki gerçek konuma çevrilir (u = s·zM / (zF − s·(zF − zM))). Kuyruğu ince, başı kalın; ıskada son bölümde solarak kaybolur */
+function vmBolt(tr) { const sh = Math.min(1, tr.s), st = clamp(tr.s - tr.ls, 0, 1), dz = tr.fz - tr.mz, uh = sh * tr.mz / (tr.fz - sh * dz), ut = st * tr.mz / (tr.fz - st * dz), seg = Math.max(0.012, (uh - ut) * tr.len), w = tr.px * (tr.mz + uh * dz) / (GFX.h * 1.025) * 1.35, k = tr.hit ? 1 : clamp((1 - st) / 0.3, 0, 1);
+  tr.g.position.copy(tr.from).addScaledVector(tr.dir, ut * tr.len); tr.m.scale.set(w * tr.gk, w * tr.gk, seg); tr.c.scale.set(w, w, seg); tr.m.material.opacity = tr.go * k; tr.c.material.opacity = 0.95 * k; }
+/* enerji halkaları: n = 0 → namluda tek halka; n > 0 → ışın boyunca n halka. Dürbünde namlu halkası çizilmez (görüşü kapatmasın) */
+function vmRings(from, aim, dist, col, n, lite, scoped) { aimRay(aim, _b).multiplyScalar(dist > 0 ? dist : 14); const fs = n ? (scoped ? [0.55] : [0.12, 0.3, 0.55].slice(0, lite ? 1 : n)) : scoped ? [] : [0.012];   /* dürbünde: namlu halkası yok, ışın boyunca yalnız uzaktaki tek ve soluk halka (hedefi kapatmasın) */
+  for (const f of fs) { const r = VM.rings.find(q => q.t <= 0); if (!r) break; r.m.position.copy(from).lerp(_b, f); r.m.material.color.setHex(col, THREE.SRGBColorSpace); const d = from.distanceTo(_b) * f + 0.4; r.s0 = 0.016 * d; r.s1 = r.s0 * (n ? 6 : 4.2); r.d = r.t = n ? 0.24 + f * 0.3 : 0.15; r.o = scoped ? 0.32 : n ? 0.7 : 0.55; r.m.scale.set(r.s0, r.s0, r.s0); r.m.material.opacity = r.o; r.m.visible = true; } }
+/* ışın: namludan nişan noktasına. F verilmezse (yardımcı dron vb.) ince, anlık çizgi. B: silaha özgü biçim · dist: hedefin uzaklığı (0 → ıska, ışın 14 m gider) */
+function vmTracer(aim, col, from, F, wk = 1, B, dist) { const tr = VM.tracers.find(q => q.t <= 0) || VM.tracers[0], R = F && F.ray ? F.ray : [0.08, 1.0, 3.0, 0.36]; aimRay(aim, _b).multiplyScalar(dist > 0 ? dist : 14); if (!from) from = vmMuzzle(_m);
+  tr.len = _b.distanceTo(from); tr.g.position.copy(from); tr.g.lookAt(_b); tr.gk = R[2]; tr.go = R[3]; tr.px = R[1] * wk; tr.hit = dist > 0;
+  tr.m.material.color.setHex(col, THREE.SRGBColorSpace); tr.c.material.color.setHex(col, THREE.SRGBColorSpace).lerp(_vc.setHex(0xffffff), 0.42);
+  if (B && B.bolt) { tr.mode = 1; (tr.from || (tr.from = new THREE.Vector3())).copy(from); (tr.dir || (tr.dir = new THREE.Vector3())).copy(_b).sub(from).normalize(); tr.mz = Math.max(0.12, from.length()); tr.fz = Math.max(tr.mz + 0.4, _b.length()); tr.ls = B.bolt[0]; tr.vs = 1 / B.bolt[1]; tr.s = tr.ls * 0.85; tr.arr = 0; tr.t = 9; vmBolt(tr); }
+  else { tr.mode = 0; tr.w = tr.px * tr.len / (GFX.h * 1.025); tr.d = tr.t = R[0] * (B && B.after || 1); tr.m.scale.set(tr.w * tr.gk, tr.w * tr.gk, tr.len); tr.c.scale.set(tr.w, tr.w, tr.len); tr.m.material.opacity = tr.go; tr.c.material.opacity = 0.95; }
+  tr.g.visible = true; }
 function vmHelper(on) { vmInit(); if (on && !VM.help) { const g = mkDrone("yardimci"); g.scale.setScalar(0.22); GFX.vm.add(g); VM.help = { g, t: 0 }; } else if (!on && VM.help) { GFX.vm.remove(VM.help.g); VM.help = null; } }
 
 /* ---------------- dünya parçacıkları (kıvılcım, duman) ---------------- */
@@ -5437,12 +5493,50 @@ function poseLabel(p) {
   if (r.id) { const q = G.PL[r.id], known = REC.on || G.order.length <= 2; return [G.mode === "takim" && q ? TEAM[q.team].c : "#ff5a4d", known && q ? q.name.toUpperCase() : "RAKİP", ""]; }
   return r.why === "dost" ? ["#36c5f0", "DOST", ""] : r.why === "ayna" ? ["#9fb4c8", "AYNA", ""] : r.why === "kalkan" ? ["#36c5f0", "KORUMALI", ""] : r.why === "yabanci" || r.why === "belirsiz" || r.why === "kimlik" ? ["#9fb4c8", "?", ""] : ["#9fb4c8", "SAF DIŞI", ""];   /* v.9: kimliği doğrulanamayan kişi "saf dışı" değil "?" görünür */
 }
+/* v.11: aynı karede (ve aynı algılama sonucunda) kimlik çözümünü yeniden hesaplama: etiketler algılama sayacı değişince ya da 0,2 sn'de bir yenilenir */
+const LABC = { n: -1, t: 0, m: new Map() };
+function poseLabelC(p) { if (LABC.n !== DET.n || G.t - LABC.t > 0.2 || G.t < LABC.t) { LABC.n = DET.n; LABC.t = G.t; LABC.m.clear(); } let L = LABC.m.get(p); if (!L) { L = poseLabel(p); LABC.m.set(p, L); } return L; }
+/* v.11: nişanın üstündeki hedefin durumu → [durum, renk, kısa yazı]. Kırmızı YALNIZ doğrulanmış rakipte yanar (durum 1);
+   takım arkadaşında ve korumalı oyuncuda mavi (2); kimliği doğrulanamayan kişide ve aynada gri (3). Karar Aşama 1'in resolveTarget işlevinden okunur, değiştirilmez */
+function aimState(aimE) {
+  if (G.mode === "solo") return aimE ? [1, "#ff5040", ""] : [0, "#ffffff", ""];
+  const h = aimHit(G.recoil[0], G.recoil[1], 5); if (!h) return [0, "#ffffff", ""]; if (G.mode === "alan") return [1, "#ff5040", ""];
+  const r = resolveTarget(h.pose); if (r.id) return [1, "#ff5040", ""];
+  return r.why === "dost" ? [2, "#36c5f0", "DOST"] : r.why === "kalkan" ? [2, "#36c5f0", "KORUMALI"] : r.why === "yabanci" || r.why === "belirsiz" || r.why === "kimlik" ? [3, "#b9c2cc", "?"] : r.why === "ayna" ? [3, "#b9c2cc", "AYNA"] : [3, "#b9c2cc", ""];
+}
+/* v.11: isabet patlaması silah sınıfına göre. Hepsi kısa (0,2–0,34 sn), toplamalı ve küçük: hedefi kapatmaz. Zayıf cihazda sadeleşir */
+function hitBurst(x, m, eh) {
+  if (m.cls == null) { const w = G.wp[G.cur]; m.cls = w ? w.st.fx : "tufek"; m.rot = (m.x * 0.37 + m.y * 0.11) % 6.2832; }
+  const c = m.cls, D = c === "keskin" ? 0.34 : c === "toplu" || c === "tufek" ? 0.3 : c === "pompali" ? 0.2 : 0.22, q = clamp(m.t / D, 0, 1); if (q >= 1) return; const lite = (GFX.q || 1) < 0.8;
+  x.globalCompositeOperation = "lighter"; x.strokeStyle = eh; x.fillStyle = eh; x.lineCap = "round";
+  const ring = (r0, r1, lw, al) => { x.globalAlpha = (1 - q) * al; x.lineWidth = lw * (1 - q) + 0.7; x.beginPath(); x.arc(m.x, m.y, r0 + q * (r1 - r0), 0, 7); x.stroke(); },
+    rays = (n, a0, a1, len, lw) => { x.globalAlpha = (1 - q) * 0.9; x.lineWidth = lw; x.beginPath(); for (let j = 0; j < n; j++) { const an = j / n * 6.2832 + m.rot, b0 = a0 + q * a1, b1 = b0 + len * (1 - q); x.moveTo(m.x + Math.cos(an) * b0, m.y + Math.sin(an) * b0); x.lineTo(m.x + Math.cos(an) * b1, m.y + Math.sin(an) * b1); } x.stroke(); };
+  if (c === "keskin") { ring(6, 30, 3, 0.95); if (!lite) ring(9, 44, 1.6, 0.55); x.globalAlpha = (1 - q) * 0.95; x.lineWidth = 2.2 * (1 - q) + 0.6; const L = 34 * (0.5 + 0.5 * (1 - q)); x.beginPath(); x.moveTo(m.x - L, m.y); x.lineTo(m.x + L, m.y); x.moveTo(m.x, m.y - L * 0.6); x.lineTo(m.x, m.y + L * 0.6); x.stroke(); }   /* mızrak: keskin haç + çift halka */
+  else if (c === "pompali") { ring(3, 11, 1.8, 0.8); if (!lite) { x.globalAlpha = (1 - q) * 0.9; for (let j = 0; j < 3; j++) { const an = j * 2.094 + m.rot, d = 6 + q * 13; x.fillRect(m.x + Math.cos(an) * d - 1.2, m.y + Math.sin(an) * d - 1.2, 2.4, 2.4); } } }                                  /* saçma: çok sayıda küçük darbe */
+  else if (c === "toplu") { ring(5, 24, 3.2, 0.95); x.globalAlpha = (1 - q) * (1 - q) * 0.8; x.beginPath(); x.arc(m.x, m.y, 7 * (1 - q) + 2, 0, 7); x.fill(); rays(4, 8, 12, 10, 2); }                                                                                             /* ağır tabanca: dolgun darbe */
+  else if (c === "tufek") { ring(5, 26, 2.6, 0.95); rays(lite ? 4 : 6, 7, 14, 9, 1.8); }
+  else { ring(4, 17, 2.2, 0.9); rays(4, 6, 9, 6, 1.6); }                                                                                                                                                                                                                         /* tabanca, hafif makineli, makineli: küçük ve seri */
+  x.lineCap = "butt"; x.globalCompositeOperation = "source-over";
+}
+/* v.11: çok oyunculuda hasar sayısı kurucu onayıyla kesinleşir. Atış anında sayı soluk ve gri görünür (yerel tahmin); kurucunun bildirdiği can düşüşü
+   gelince parlayıp rengini alır. Onay gelmezse (kurucu reddetti ya da bağlantı gecikti) soluk kalıp silinir → görsel tek başına "hasar verdim" demek değildir.
+   Hasar mantığına dokunmaz: yalnız ekrandaki sayının görünümüdür. Eşleme yaklaşıktır: hedefin canında, sayı belirdikten SONRA görülen düşüş aranır. */
+const HC = { tot: {}, al: {}, cum: {}, used: {}, all: 0, allUsed: 0 };
+function hitConfirm(pvp) {
+  if (!pvp) { for (const n of G.nums) if (n.hc == null) { n.hc = 1; n.hcT = -9; } return; }
+  for (const n of G.nums) if (n.hc == null) { n.hc = 0; n.tgt = n.col === "#ffb35a" ? null : (G.shot ? G.shot.tgt : null); n.c0 = n.tgt ? (HC.cum[n.tgt] || 0) : HC.all; }   /* yeni sayı: o ana kadarki düşüşler sayılmaz */
+  for (const id of G.order) { if (id === G.myId) continue; const p = G.PL[id]; if (!p) continue; const tot = p.hp + (p.ar || 0), was = HC.tot[id]; let d = 0;
+    if (was != null) { if (tot < was - 0.04) d += was - tot; if (HC.al[id] && !p.alive) d += 400; } if (d > 0) { HC.cum[id] = (HC.cum[id] || 0) + d; HC.all += d; } HC.tot[id] = tot; HC.al[id] = !!p.alive; }
+  for (const n of G.nums) { if (n.hc !== 0) continue; const need = Math.max(0.4, n.n * 0.55);
+    if (n.tgt) { const base = Math.max(n.c0, HC.used[n.tgt] || 0), av = (HC.cum[n.tgt] || 0) - base; if (av >= need) { HC.used[n.tgt] = base + Math.min(av, n.n); n.hc = 1; n.hcT = n.t; } }
+    else { const base = Math.max(n.c0, HC.allUsed), av = HC.all - base; if (av >= need) { HC.allUsed = base + Math.min(av, n.n); n.hc = 1; n.hcT = n.t; } } }
+}
 function fxDraw(dt) {
   const x = HUD.x; if (!x) return; const W = LAY.w, H = LAY.h; x.setTransform(HUD.dpr, 0, 0, HUD.dpr, 0, 0); x.clearRect(0, 0, W, H);
   if (UI.scan) { scanDraw(x, W, H); return; }
   if (UI.scr !== "hud" || !G.me) return; const me = G.me, w = G.wp[G.cur], fx = G.fx, pvp = G.mode === "ffa" || G.mode === "takim", play = G.state === "play" || G.state === "count";
   /* algılanan kişiler */
-  if (G.mode !== "solo" && detFresh() && me.alive) for (const p of DET.poses) { const L = poseLabel(p); if (SV.set.frame) { brackets(x, poseRect(p), L[0], L[1], L[2]); const hc = uvToStage(p.head.x, p.head.y); x.strokeStyle = L[0]; x.globalAlpha = 0.45; x.lineWidth = 1.5; x.beginPath(); x.arc(hc[0], hc[1], Math.max(4, p.head.r * DET.span), 0, 7); x.stroke(); x.globalAlpha = 1; }
+  if (G.mode !== "solo" && detFresh() && me.alive) for (const p of DET.poses) { const L = poseLabelC(p); if (SV.set.frame) { brackets(x, poseRect(p), L[0], L[1], L[2]); const hc = uvToStage(p.head.x, p.head.y); x.strokeStyle = L[0]; x.globalAlpha = 0.45; x.lineWidth = 1.5; x.beginPath(); x.arc(hc[0], hc[1], Math.max(4, p.head.r * DET.span), 0, 7); x.stroke(); x.globalAlpha = 1; }
     if (SV.set.dbg || DEBUG) { x.fillStyle = "#3cf"; for (let j = 0; j < 17; j++) if (p.k[j * 3 + 2] > 0.25) { const s = uvToStage(p.k[j * 3], p.k[j * 3 + 1]); x.fillRect(s[0] - 2, s[1] - 2, 4, 4); } if (p.tr && p.tr.pid != null) { const s = uvToStage(p.cx, p.cy); x.font = "11px monospace"; x.fillText((G.PL[p.tr.pid] ? G.PL[p.tr.pid].name : p.tr.pid) + " " + (p.tr.conf || 0).toFixed(2), s[0], s[1]); } } }
   /* tek başına: dronlar her zeminde seçilsin diye köşeli hedef çerçevesi + can çubuğu; gelen mermide "kaçma" halkası */
   let aimE = null;
@@ -5459,12 +5553,12 @@ function fxDraw(dt) {
   /* nişan */
   const cx = W / 2 + G.recoil[0], cy = H / 2 + G.recoil[1];
   if (w && me.alive && play) {
-    const on = G.mode === "solo" ? !!aimE : !!aimHit(G.recoil[0], G.recoil[1], 5), a = VM.ads, col = on ? "#ff5040" : "#ffffff", sp = Math.max(5, degPx(curSpread()));
+    const AS = aimState(aimE), on = AS[0] === 1, a = VM.ads, col = AS[1], sp = Math.max(5, degPx(curSpread())); HUD.aimS = AS[0];
     if (VM.scopedNow) { const R = H * 0.47; x.fillStyle = "#000"; x.beginPath(); x.rect(0, 0, W, H); x.moveTo(W / 2 + R, H / 2); x.arc(W / 2, H / 2, R, 0, 6.2832, true); x.closePath(); x.fill("evenodd"); const g = x.createRadialGradient(W / 2, H / 2, R * 0.72, W / 2, H / 2, R); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.85)"); x.fillStyle = g; x.beginPath(); x.arc(W / 2, H / 2, R, 0, 7); x.fill();
       x.strokeStyle = "#0a0a0a"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(W / 2 - R, cy); x.lineTo(cx - 9, cy); x.moveTo(cx + 9, cy); x.lineTo(W / 2 + R, cy); x.moveTo(cx, H / 2 - R); x.lineTo(cx, cy - 9); x.moveTo(cx, cy + 9); x.lineTo(cx, H / 2 + R); x.stroke();
       x.lineWidth = 4; x.beginPath(); x.moveTo(W / 2 - R, cy); x.lineTo(cx - R * 0.42, cy); x.moveTo(cx + R * 0.42, cy); x.lineTo(W / 2 + R, cy); x.moveTo(cx, cy + R * 0.42); x.lineTo(cx, H / 2 + R); x.stroke();
       x.fillStyle = "#0a0a0a"; for (let i = 1; i <= 4; i++) for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * i * R * 0.085, cy, 1.6, 0, 7); x.fill(); x.beginPath(); x.arc(cx, cy + i * R * 0.085, 1.6, 0, 7); x.fill(); }
-      x.fillStyle = on ? "#ff3020" : "rgba(255,40,30,.85)"; x.beginPath(); x.arc(cx, cy, on ? 3 : 2, 0, 7); x.fill(); }
+      x.fillStyle = on ? "#ff3020" : AS[0] === 2 ? "#36c5f0" : AS[0] === 3 ? "#b9c2cc" : "rgba(255,40,30,.85)"; x.beginPath(); x.arc(cx, cy, on ? 3 : 2, 0, 7); x.fill(); }
     else {
       const opt = w.st.opt, ak = clamp((a - 0.55) / 0.45, 0, 1);
       if (ak > 0 && (opt === "o_nokta" || opt === "o_holo" || opt === "o_2x")) { x.globalAlpha = ak; x.shadowColor = "#ff2010"; x.shadowBlur = 8; x.fillStyle = "#ff3a28"; x.strokeStyle = "#ff3a28"; x.lineWidth = 1.6;
@@ -5474,6 +5568,9 @@ function fxDraw(dt) {
         for (const pass of [0, 1]) { x.strokeStyle = pass ? col : "rgba(0,0,0,.65)"; x.lineWidth = pass ? 2 : 4; x.beginPath(); if (w.st.pel > 1) { x.arc(cx, cy, sp, 0, 7); } else for (const [u, v] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { x.moveTo(cx + u * sp, cy + v * sp); x.lineTo(cx + u * (sp + 8), cy + v * (sp + 8)); } x.stroke(); }
         x.fillStyle = col; x.beginPath(); x.arc(cx, cy, 1.6, 0, 7); x.fill(); x.globalAlpha = 1; x.lineCap = "butt"; }
     }
+    /* v.11: hedef durumu — doğrulanmış rakipte ince kırmızı kilit yayları; dost / korumalı / tanınmayan kişide nişanın yanında kısa yazı */
+    if (pvp && on && !VM.scopedNow) { x.strokeStyle = "rgba(255,80,64,.9)"; x.lineWidth = 1.6; const rr = sp + 13; for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(cx, cy, rr, j * 1.5708 + 0.5, j * 1.5708 + 1.07); x.stroke(); } }
+    if (AS[2]) { const tx = cx + (VM.scopedNow ? 16 : sp + 14), ty = cy - (VM.scopedNow ? 16 : sp + 10); x.font = "800 12px 'Segoe UI',sans-serif"; x.textAlign = "left"; x.textBaseline = "middle"; x.lineWidth = 3; x.strokeStyle = "rgba(0,0,0,.75)"; x.strokeText(AS[2], tx, ty); x.fillStyle = AS[1]; x.fillText(AS[2], tx, ty); }
     if (w.relT >= 0) { x.strokeStyle = "rgba(0,0,0,.5)"; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, 26, 0, 7); x.stroke(); x.strokeStyle = "#ffb020"; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, 26, -Math.PI / 2, -Math.PI / 2 + clamp(w.relT / w.relDur, 0, 1) * 6.283); x.stroke(); }
     if (pvp && fx.shield > 1.5) { x.font = "800 13px 'Segoe UI',sans-serif"; x.textAlign = "center"; x.fillStyle = "#8fd3ff"; x.fillText("korumadayken ateş edemezsin", W / 2, H / 2 + 52); }
   }
@@ -5481,7 +5578,7 @@ function fxDraw(dt) {
   /* ıska mermi izleri: kırık sıva halkası, çatlaklar, gölgeli oyuk (hazır görsellerden); ilk anda kıvılcım, toz ve saçılan parçalar */
   if (G.holes && G.holes.length) { const HS = holeSprites(), eh = energyHex(G.t), er = eh >> 16 & 255, eg = eh >> 8 & 255, eb = eh & 255;
     /* v.10 ıska izi: enerji çarpması → önce kısa parlama ve genişleyen halka, sonra kor gibi sönen yanık. Ömür ve yer hesabı aynıdır */
-    for (let i = G.holes.length - 1; i >= 0; i--) { const h = G.holes[i]; h.t += dt; if (h.t >= h.life) { G.holes.splice(i, 1); continue; } const a2 = dirToAim(h.dir); if (!a2) continue; const px = W / 2 + a2[0], py = H / 2 + a2[1], fade = clamp((h.life - h.t) / 0.5, 0, 1), r = h.r * h.big, sz = r * 10.5, pop = clamp(h.t / 0.07, 0, 1);
+    for (let i = G.holes.length - 1; i >= 0; i--) { const h = G.holes[i]; if (!h.s) { h.s = 1; if (G.t - (HUD.missT || 0) > 0.12 || G.t < (HUD.missT || 0)) { HUD.missT = G.t; sfx("miss"); } }   /* v.11: ıska sesi (seri atışta saniyede en çok ~8) */ h.t += dt; if (h.t >= h.life) { G.holes.splice(i, 1); continue; } const a2 = dirToAim(h.dir); if (!a2) continue; const px = W / 2 + a2[0], py = H / 2 + a2[1], fade = clamp((h.life - h.t) / 0.5, 0, 1), r = h.r * h.big, sz = r * 10.5, pop = clamp(h.t / 0.07, 0, 1);
       x.save(); x.translate(px, py); x.save(); x.rotate(h.rot); x.globalAlpha = fade * 0.9; const s3 = sz * (0.6 + 0.4 * pop); x.drawImage(HS[h.v == null ? (h.v = (h.rot * 1000 | 0) % HS.length) : h.v], -s3 / 2, -s3 / 2, s3, s3); x.restore();
       x.globalCompositeOperation = "lighter";
       const ember = clamp(1 - h.t / 0.9, 0, 1); if (ember > 0) { const g2 = x.createRadialGradient(0, 0, 0, 0, 0, r * 2.6); g2.addColorStop(0, "rgba(" + er + "," + eg + "," + eb + "," + (0.85 * ember * ember).toFixed(3) + ")"); g2.addColorStop(0.5, "rgba(255,120,40," + (0.45 * ember * ember).toFixed(3) + ")"); g2.addColorStop(1, "rgba(255,90,20,0)"); x.fillStyle = g2; x.beginPath(); x.arc(0, 0, r * 2.6, 0, 7); x.fill(); }   /* kor */
@@ -5490,12 +5587,12 @@ function fxDraw(dt) {
       if (h.t < 0.07 && SV.set.flash) { x.fillStyle = "rgba(255,255,255,.85)"; x.beginPath(); x.arc(0, 0, r * 1.7, 0, 7); x.fill(); }
       x.globalCompositeOperation = "source-over"; x.restore(); } x.globalAlpha = 1; }
   for (const m of G.marks) { const k = clamp(m.t / 0.45, 0, 1); if (m.hit) { x.globalAlpha = 1 - k; x.strokeStyle = m.col; x.lineWidth = 3; x.lineCap = "round"; const r0 = 7 + k * 4, r1 = 15 + k * 5; x.beginPath(); for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { x.moveTo(cx + u * r0, cy + v * r0); x.lineTo(cx + u * r1, cy + v * r1); } x.stroke(); x.lineCap = "butt";
-      /* v.10: isabet noktasında enerji patlaması — parlak çekirdek, genişleyen halka, altı kısa ışın (kısa sürer, hedefi kapatmaz) */
-      const eh2 = "#" + energyHex(G.t).toString(16).padStart(6, "0"), q2 = clamp(m.t / 0.3, 0, 1); x.globalCompositeOperation = "lighter"; x.globalAlpha = (1 - q2) * 0.95; x.strokeStyle = eh2; x.lineWidth = 2.6 * (1 - q2) + 0.8; x.beginPath(); x.arc(m.x, m.y, 5 + q2 * 21, 0, 7); x.stroke();
-      x.lineWidth = 1.8; x.beginPath(); for (let j = 0; j < 6; j++) { const an = j * 1.047 + m.x * 0.37, a0 = 7 + q2 * 14, a1 = a0 + 9 * (1 - q2); x.moveTo(m.x + Math.cos(an) * a0, m.y + Math.sin(an) * a0); x.lineTo(m.x + Math.cos(an) * a1, m.y + Math.sin(an) * a1); } x.stroke();
+      /* v.10: isabet noktasında enerji patlaması · v.11: biçimi silah sınıfına göre (hitBurst) */
+      hitBurst(x, m, "#" + energyHex(G.t).toString(16).padStart(6, "0")); x.globalCompositeOperation = "lighter";
       x.fillStyle = m.col; x.globalAlpha = (1 - k) * 0.85; x.beginPath(); x.arc(m.x, m.y, 3.5 + k * 3, 0, 7); x.fill(); x.globalCompositeOperation = "source-over"; }
     else if (m.txt) { x.globalAlpha = 1 - clamp(m.t / 0.7, 0, 1); x.font = "800 14px 'Segoe UI',sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineWidth = 3; x.strokeStyle = "rgba(0,0,0,.7)"; x.strokeText(m.txt, m.x, m.y - m.t * 26); x.fillStyle = m.col; x.fillText(m.txt, m.x, m.y - m.t * 26); } }
-  for (const n of G.nums) { x.globalAlpha = 1 - clamp((n.t - 0.4) / 0.4, 0, 1); x.font = "900 " + (n.crit ? 22 : 17) + "px 'Arial Narrow','Segoe UI',sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineWidth = 3.5; x.strokeStyle = "rgba(0,0,0,.75)"; const y = n.y - 10 - n.t * 46; x.strokeText(n.n, n.x, y); x.fillStyle = n.col || (n.crit ? "#ffcf3a" : "#fff"); x.fillText(n.n, n.x, y); }
+  hitConfirm(pvp);
+  for (const n of G.nums) { const ok = n.hc === 1, pop = ok && n.hcT > -1 ? clamp(1 - (n.t - n.hcT) / 0.12, 0, 1) : 0, fs = (n.crit ? 22 : 17) * (1 + pop * 0.3); x.globalAlpha = (1 - clamp((n.t - 0.4) / 0.4, 0, 1)) * (ok ? 1 : 0.45); x.font = "900 " + fs.toFixed(1) + "px 'Arial Narrow','Segoe UI',sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineWidth = 3.5; x.strokeStyle = "rgba(0,0,0,.75)"; const y = n.y - 10 - n.t * 46; x.strokeText(n.n, n.x, y); x.fillStyle = ok ? (n.col || (n.crit ? "#ffcf3a" : "#fff")) : "#b9c2cc"; x.fillText(n.n, n.x, y); }
   x.globalAlpha = 1;
   /* hasar ve durum çerçeveleri */
   const low = me.alive && me.hp < 30 ? (0.22 + 0.12 * Math.sin(G.t * 6)) * (1 - me.hp / 30) : 0, hv = Math.max(fx.hurt * 0.8, low);
