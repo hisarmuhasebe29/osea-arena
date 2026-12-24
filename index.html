@@ -60,12 +60,33 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 #mSide{width:clamp(196px,calc(var(--vw)*31),260px);display:flex;flex-direction:column;gap:7px;padding:9px 11px;justify-content:center}
 .sth{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mu)}
 #mBot{display:flex;gap:8px;align-items:stretch;flex:none}
-#nav{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#nav .b{padding:8px 3px;font-size:clamp(10px,calc(var(--vw)*1.45),12.5px);letter-spacing:.02em;position:relative;overflow:hidden;text-overflow:ellipsis}
+#nav{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#nav .b{padding:8px 3px;font-size:clamp(10px,calc(var(--vw)*1.45),12.5px);letter-spacing:.02em;position:relative;overflow:hidden;text-overflow:ellipsis}
 #mPlay{width:min(190px,calc(var(--vw)*24));font-size:clamp(18px,calc(var(--vw)*2.8),25px);letter-spacing:.14em;font-style:italic}
 .bdg{position:absolute;top:1px;right:2px;background:var(--rd);color:#fff;border-radius:10px;font-size:10.5px;min-width:18px;padding:1px 5px;font-weight:800}
 #ver{flex:none;text-align:center;font-size:10.5px;color:#7a8898;margin-top:-4px;line-height:1.1;pointer-events:none}
 /* ---- mod seçimi: üç resimli kart ---- */
-#modes{flex:1;min-height:0;display:flex;gap:8px}
+#modes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}html.mc900 #modes{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+/* v.13: altı mod kartı; geniş ekranda tek sıra, telefonda 3×2 ızgara (kaydırma yok, hepsi görünür). Her kartta "i" düğmesi: modun adı, oyuncu sayısı, kazanma koşulu, süresi ve hedefleri */
+.mcd.mode{min-width:0;min-height:0}html.mc900 .mcd.mode .tx{padding:22px 11px 8px}html.mc900 .mcd.mode span{font-size:11px;line-height:1.25}
+.mcd .mi{position:absolute;right:8px;top:7px;width:28px;height:28px;border-radius:50%;background:rgba(8,12,17,.8);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);font-style:normal;font-weight:900;font-size:15px;line-height:28px;text-align:center;color:#e9eef5;z-index:2}
+.mcd[data-m="hayatta"] canvas{filter:hue-rotate(155deg) saturate(1.15)}.mcd[data-m="zaman"] canvas{filter:hue-rotate(200deg) saturate(1.2)}
+.mt{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;line-height:1.35}.mt i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--mu);text-transform:uppercase;padding-top:2px;white-space:nowrap}
+/* v.16 sonuç ekranı: rütbe çubuğu ve ödül satırlarının sırayla belirmesi (hareket azaltma ayarı açıksa animasyonsuz) */
+.xpw{margin-top:7px}.xpb{height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:3px}.xpb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffb020,#ffe08a);width:var(--b);animation:xpFill 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xpFill{from{width:var(--a)}to{width:var(--b)}}.xpw.up b{display:inline-block;color:var(--am);animation:rkPop .6s 1.2s cubic-bezier(.2,1.6,.4,1) both}@keyframes rkPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+#oMsgB .rwi{animation:rwIn .32s both;animation-delay:calc(var(--i,0)*.11s)}@keyframes rwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.xpb i,.xpw.up b,#oMsgB .rwi{animation:none}}
+/* v.18: menü düğmeleri üç gruba ayrılır (alt çizgi rengi): eşyalar turuncu · ilerleme mavi · öğren / dene yeşil. "?" düğmesi her sayfa başlığında */
+#nav .b[data-n="arm"],#nav .b[data-n="store"],#nav .b[data-n="gear"],#nav .b[data-n="crate"],#nav .b[data-n="cos"]{border-bottom:2px solid rgba(255,176,32,.6)}
+#nav .b[data-n="prof"],#nav .b[data-n="quest"],#nav .b[data-n="ach"]{border-bottom:2px solid rgba(54,197,240,.65)}#nav .b[data-n="alan"],#nav .b[data-n="how"]{border-bottom:2px solid rgba(55,214,122,.65)}
+.hq{flex:none;width:32px;min-height:32px;padding:0;border-radius:50%;font-weight:900}
+/* v.13 görevler ve rozetler */
+.qr{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.05);margin-bottom:5px}.qr.ok{background:rgba(55,214,122,.1);box-shadow:inset 0 0 0 1.5px rgba(55,214,122,.45)}
+.qr .qn{flex:1;min-width:0}.qr .qn b{display:block;font-size:13.5px}.qr .qn small{display:block;font-size:11.5px;color:var(--mu)}.qr .qp{width:min(150px,28%);flex:none}.qr .qw{flex:none;text-align:right;font-size:12px;font-weight:800;color:var(--am);white-space:nowrap}
+.pb{height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.pb i{display:block;height:100%;border-radius:4px;background:var(--am)}.qr.ok .pb i{background:#37d67a}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.ac{background:rgba(255,255,255,.05);border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;gap:3px;opacity:.72}.ac.ok{opacity:1;box-shadow:inset 0 0 0 1.5px rgba(255,176,32,.6);background:rgba(255,176,32,.09)}
+.ac .ic{font-size:24px;line-height:1.1;filter:grayscale(1)}.ac.ok .ic{filter:none}.ac b{font-size:13px}.ac small{font-size:11px;color:var(--mu);line-height:1.25}
+.bdg.qb{background:#c8881a;min-width:15px;padding:1px 4px}.bdg.qb.ok{background:#2a7a4a}
 .mcd{flex:1;min-width:0;position:relative;border-radius:14px;overflow:hidden;padding:0;text-align:left;background:#10161d;box-shadow:inset 0 0 0 1.5px var(--ln);transition:transform .08s}
 .mcd canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mcd:active{transform:scale(.98)}
 .mcd .pt{position:absolute;left:9px;top:9px;background:rgba(8,12,17,.78);border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800;letter-spacing:.08em}
@@ -109,7 +130,22 @@ input[type=range]{width:100%;accent-color:var(--am)}
 #toast{position:absolute;left:50%;top:calc(max(8px,var(--sat)) + 46px);transform:translateX(-50%) translateY(-12px);opacity:0;pointer-events:none;background:rgba(15,21,29,.95);border:1.5px solid var(--am);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:700;z-index:120;transition:.2s;max-width:calc(var(--vw)*70);text-align:center}#toast.on{opacity:1;transform:translateX(-50%)}#app.ingame #toast{left:max(12px,var(--sal));top:calc(max(10px,var(--sat)) + 58px);transform:translateY(-8px);text-align:left;max-width:calc(var(--vw)*36);font-size:12.5px;padding:6px 10px}#app.ingame #toast.on{transform:none}
 #pbar{height:8px;border-radius:4px;background:#222b36;overflow:hidden}#pbar i{display:block;height:100%;width:0;background:var(--am);transition:width .2s}
 /* ---- lobi ---- */
-#lobby{gap:10px}#lobL{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:10px}#lobR{width:min(270px,calc(var(--vw)*33));display:flex;flex-direction:column;gap:7px;padding:10px}
+#lobby{gap:10px}
+/* v.12 lobi */
+#lobCnt{font-size:12px;gap:10px;min-height:18px}#lobN{font-size:13.5px;letter-spacing:.04em;white-space:nowrap}#lobRd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lobWhy{font-size:11.5px;line-height:1.35;color:#ffcf7a;min-height:15px}#lCopy{flex:none;min-height:34px}
+/* dar pencere (dokunmatik olmayan, 620 px'ten dar; telefonlar yatay çevrildiği için bu kural onlara uygulanmaz): lobi ve kurallar alt alta, satırlar sığacak biçimde */
+@media (max-width:620px){html:not(.rot) #lobby{flex-direction:column;overflow-y:auto}html:not(.rot) #lobL{flex:none}html:not(.rot) #lobR{width:auto;flex:none}html:not(.rot) #lobRules{flex:none;overflow:visible}html:not(.rot) #lobP{overflow:visible;flex:none}html:not(.rot) .pl{flex-wrap:wrap}html:not(.rot) .pl .nm{width:auto;flex:1;min-width:84px}html:not(.rot) .pl canvas{display:none}html:not(.rot) #qr{width:84px;height:84px}}
+#lobBt .b.sm{min-height:36px;padding:8px 12px}#lGo.wait{filter:saturate(.45) brightness(.82)}
+.pl{min-height:42px}.pl.me{box-shadow:inset 0 0 0 1.5px rgba(255,176,32,.6)}
+.pl .tm.mv{cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,255,255,.6);padding:6px 9px;white-space:nowrap}
+.pl .cn{width:10px;height:10px;border-radius:50%;flex:none;background:#37d67a;box-shadow:0 0 0 2px rgba(0,0,0,.4)}.pl .cn.w{background:#ffb020}.pl .cn.b{background:#ff5a4d}
+.tmh{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.1em;margin:7px 2px 3px}.tmh i{flex:1;height:2px;border-radius:2px;opacity:.55}
+/* v.12 maç başı bilgilendirme kartı (geri sayım boyunca) */
+#brief{position:absolute;left:50%;top:calc(var(--vh)*14);transform:translateX(-50%);width:min(520px,calc(var(--vw)*80));background:rgba(9,13,19,.86);border:1.5px solid var(--ln);border-radius:14px;padding:9px 13px;z-index:5;pointer-events:none;display:none;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#hud.brf #banner{visibility:hidden}#brief.on{display:block;animation:brIn .25s ease-out both}@keyframes brIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+#brief .bt{display:flex;align-items:baseline;gap:10px;margin-bottom:3px}#brief .bt b{font-size:17px;font-style:italic;letter-spacing:.05em;color:var(--am)}#brief .bt span{color:var(--mu);font-weight:700}
+#brief .bl{display:flex;gap:8px}#brief .bl i{flex:none;width:66px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--mu);text-transform:uppercase;padding-top:2px}#brief .bl span{flex:1;min-width:0}#lobL{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:10px}#lobR{width:min(270px,calc(var(--vw)*33));display:flex;flex-direction:column;gap:7px;padding:10px}
 #qr{width:72px;height:72px;border-radius:6px;background:#fff;margin-left:auto}html.mh420 #qr{width:58px;height:58px}#code{font-size:clamp(26px,calc(var(--vw)*5),46px);font-weight:900;letter-spacing:.22em;color:var(--am);line-height:1}
 .pl{display:flex;align-items:center;gap:8px;padding:4px 7px;border-radius:9px;background:rgba(255,255,255,.05);margin-bottom:3px}.pl .sw.no{background:transparent!important;box-shadow:inset 0 0 0 2px #ff6b5e;color:#ff6b5e;font-size:12px;font-weight:900;text-align:center;line-height:22px}html.mc900 .pl .rk{display:none}.pl canvas{width:38px;height:29px;border-radius:6px;flex:none}.pl .nm{display:flex;flex-direction:column;min-width:0;width:calc(var(--vw)*13);line-height:1.15}.pl .nm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl .nm small{font-size:10.5px;color:var(--mu)}.pl .sw{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.pl .tm{font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}.pl .ok{margin-left:auto;font-size:12px;font-weight:800}
 /* ---- HUD ---- */
@@ -129,6 +165,7 @@ input[type=range]{width:100%;accent-color:var(--am)}
 #bFire{right:calc(max(14px,var(--sar)) + 8px);bottom:calc(max(12px,var(--sab)) + 22px);width:92px;height:92px;font-size:15px;background:rgba(200,40,30,.45);box-shadow:inset 0 0 0 3px rgba(255,120,100,.9)}
 .gi{width:1.3em;height:1.3em;vertical-align:-.28em}
 #nbk{position:absolute;left:50%;bottom:calc(max(12px,var(--sab)) + 14px);transform:translateX(-50%);display:none;flex-direction:column;align-items:center;justify-content:center;min-width:210px;height:60px;padding:0 18px;border-radius:14px;background:linear-gradient(#ffcf3a,#ff9d14);color:#1a1205;box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 22px rgba(255,170,30,.75);animation:nbk .38s ease-in-out infinite alternate;z-index:6}#nbk b{font-size:19px;font-weight:900;letter-spacing:.02em}#nbk small{font-size:11px;font-weight:700;opacity:.8}@keyframes nbk{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.07)}}
+.hb small{display:block;font-size:8px;font-weight:800;letter-spacing:.05em;line-height:1;margin-top:1px;opacity:.9}
 #bRel{right:calc(max(14px,var(--sar)) + 112px);bottom:calc(max(12px,var(--sab)) + 12px);width:54px;height:54px;font-size:20px}
 #bSwap{right:calc(max(14px,var(--sar)) + 92px);bottom:calc(max(12px,var(--sab)) + 82px);width:50px;height:50px;font-size:18px}
 #bAim{left:calc(max(14px,var(--sal)) + 8px);bottom:calc(max(12px,var(--sab)) + 22px);width:84px;height:84px;font-size:14px}
@@ -155,7 +192,7 @@ html.lh #magB{right:auto;left:calc(max(10px,var(--sal)) + 1px);top:calc(max(8px,
 #dead{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:rgba(60,5,5,.55);text-shadow:0 2px 8px #000;text-align:center}#dead h2{font-size:clamp(26px,calc(var(--vw)*5),44px)}#dead p{margin:0;font-size:15px;font-weight:700}
 #scanB{position:absolute;left:50%;bottom:max(14px,var(--sab));transform:translateX(-50%);text-align:center;display:none;flex-direction:column;gap:8px;align-items:center;z-index:60}#scanT{background:rgba(10,14,19,.85);padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px}
 html.mh420 .b{padding:9px 12px;font-size:13.5px}html.mh420 .hd h2{font-size:17px}html.mh420 .card{padding:10px 13px;gap:7px}html.mh420 .card p,html.mh420 .card ul{font-size:12.5px}
-html.mh420 .wc canvas{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh420 .stt{gap:3px}html.mh420 #aInfo,html.mh420 #tStat{padding:6px 9px;gap:4px}html.mh420 #nav .b{padding:6px 3px}html.mh420 .stat{grid-template-columns:58px 1fr 54px;font-size:11px}html.mh420 #mSide .b.sm{padding:6px 6px;font-size:11.5px}html.mh420 #mcard{height:32px;width:102px}html.mh420 .pk .im{height:74px}html.mh420 #lobL,html.mh420 #lobR{padding:8px;gap:5px}html.mh420 #lobL .b.sm{padding:6px 9px;font-size:11.5px}html.mh420 #bFire{width:80px;height:80px}html.mh420 #bAim{width:74px;height:74px}html.mh420 #bG3{bottom:calc(max(12px,var(--sab)) + 104px)}
+html.mh420 .wc canvas{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html.mh420 .stt{gap:3px}html.mh420 #aInfo,html.mh420 #tStat{padding:6px 9px;gap:4px}html.mh420 #nav .b{padding:6px 3px;min-height:32px}html.mh420 .stat{grid-template-columns:58px 1fr 54px;font-size:11px}html.mh420 #mSide .b.sm{padding:6px 6px;font-size:11.5px}html.mh420 #mcard{height:32px;width:102px}html.mh420 .pk .im{height:74px}html.mh420 #lobL,html.mh420 #lobR{padding:8px;gap:5px}html.mh420 #lobL .b.sm{padding:6px 9px;font-size:11.5px}html.mh420 #bFire{width:80px;height:80px}html.mh420 #bAim{width:74px;height:74px}html.mh420 #bG3{bottom:calc(max(12px,var(--sab)) + 104px)}
 </style>
 </head>
 <body>
@@ -171,12 +208,12 @@ html.mh420 .wc canvas{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html
       <div id="mTag"><div id="mCls"></div><div id="mName" class="cnd"></div><div id="mFin"></div></div><div id="mHint">Değiştirmek için dokun ›</div></div>
     <div class="pn" id="mSide"><div class="sth">GÜÇ TABLOSU</div><div id="mStat"></div><div class="rw"><button class="b g sm gr" id="mTry">▶ Dene</button><button class="b g sm gr" id="mAtl">Atölye</button></div></div>
   </div>
-  <div id="mBot"><div id="nav"><button class="b g" data-n="arm">Cephanelik</button><button class="b g" data-n="store">Mağaza</button><button class="b g" data-n="gear">Teçhizat</button><button class="b g" data-n="crate">Sandıklar<span class="bdg" id="crB" style="display:none">0</span></button><button class="b g" data-n="cos">Kozmetik</button><button class="b g" data-n="prof">Profil</button><button class="b g" data-n="alan">Atış Alanı</button><button class="b g" data-n="how">Nasıl Oynanır</button></div><button class="b cnd" id="mPlay">OYNA</button></div>
+  <div id="mBot"><div id="nav"><button class="b g" data-n="arm">Cephanelik</button><button class="b g" data-n="store">Mağaza</button><button class="b g" data-n="gear">Teçhizat</button><button class="b g" data-n="crate">Sandıklar<span class="bdg" id="crB" style="display:none">0</span></button><button class="b g" data-n="cos">Kozmetik</button><button class="b g" data-n="prof">Profil</button><button class="b g" data-n="quest">Görevler<span class="bdg qb" id="qB" style="display:none">0</span></button><button class="b g" data-n="ach">Rozetler</button><button class="b g" data-n="alan">Atış Alanı</button><button class="b g" data-n="how">Nasıl Oynanır</button></div><button class="b cnd" id="mPlay">OYNA</button></div>
   <div id="ver"></div>
 </div>
 <!-- MOD SEÇİMİ -->
 <div class="scr pg" id="mod"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Mod seç</h2></div>
-  <div id="modes"><button class="mcd mode" data-m="ant"><canvas data-art="ant" width="340" height="440"></canvas><div class="pt">YENİ BAŞLAYAN</div><div class="tx"><b class="cnd">ANTRENMAN</b><span>Silahları dene, adım adım öğren</span></div></button><button class="mcd mode" data-m="solo"><canvas data-art="solo" width="340" height="440"></canvas><div class="pt">1 OYUNCU</div><div class="tx"><b class="cnd">TEK BAŞINA</b><span>Dron dalgaları · her 5 dalgada patron</span></div></button><button class="mcd mode" data-m="ffa"><canvas data-art="ffa" width="340" height="440"></canvas><div class="pt">2–4 OYUNCU</div><div class="tx"><b class="cnd">HERKES TEK</b><span>Son kalan kazanır</span></div></button><button class="mcd mode" data-m="takim"><canvas data-art="takim" width="340" height="440"></canvas><div class="pt">2–6 OYUNCU</div><div class="tx"><b class="cnd">TAKIM</b><span>Turuncu ve Mavi · 3 turun 2'si</span></div></button></div></div>
+  <div id="modes"><button class="mcd mode" data-m="ant"><i class="mi" data-info="ant" aria-label="Mod bilgisi">i</i><canvas data-art="ant" width="340" height="440"></canvas><div class="pt">YENİ BAŞLAYAN</div><div class="tx"><b class="cnd">ANTRENMAN</b><span>Silahları dene, adım adım öğren</span></div></button><button class="mcd mode" data-m="solo"><i class="mi" data-info="solo" aria-label="Mod bilgisi">i</i><canvas data-art="solo" width="340" height="440"></canvas><div class="pt">1 OYUNCU</div><div class="tx"><b class="cnd">TEK BAŞINA</b><span>Dron dalgaları · her 5 dalgada patron</span></div></button><button class="mcd mode" data-m="hayatta"><i class="mi" data-info="hayatta" aria-label="Mod bilgisi">i</i><canvas data-art="solo" width="340" height="440"></canvas><div class="pt">1 OYUNCU</div><div class="tx"><b class="cnd">HAYATTA KAL</b><span>Süre dolana kadar dayan · zorluk artar</span></div></button><button class="mcd mode" data-m="zaman"><i class="mi" data-info="zaman" aria-label="Mod bilgisi">i</i><canvas data-art="ant" width="340" height="440"></canvas><div class="pt">1 OYUNCU</div><div class="tx"><b class="cnd">ZAMANLI MÜCADELE</b><span>Süre içinde en çok hedefi vur</span></div></button><button class="mcd mode" data-m="ffa"><i class="mi" data-info="ffa" aria-label="Mod bilgisi">i</i><canvas data-art="ffa" width="340" height="440"></canvas><div class="pt">2–4 OYUNCU</div><div class="tx"><b class="cnd">HERKES TEK</b><span>Serbest mücadele · son kalan kazanır</span></div></button><button class="mcd mode" data-m="takim"><i class="mi" data-info="takim" aria-label="Mod bilgisi">i</i><canvas data-art="takim" width="340" height="440"></canvas><div class="pt">2–6 OYUNCU</div><div class="tx"><b class="cnd">TAKIM</b><span>Takım mücadelesi · Turuncu ve Mavi</span></div></button></div></div>
 <!-- CEPHANELİK -->
 <div class="scr pg" id="arm"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Cephanelik</h2><span class="coin" id="aCoin"></span></div>
   <div class="bd"><div class="lst pn sc" id="aList"></div><div id="aR"><div id="aPrev"></div><div class="pn" id="aInfo"></div></div></div></div>
@@ -193,9 +230,11 @@ html.mh420 .wc canvas{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html
 <div class="scr pg" id="crate"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Destek Sandıkları</h2><span class="coin" id="kCoin"></span></div><div class="bd"><div class="det pn sc" id="kBody"></div></div></div>
 <!-- PROFİL -->
 <div class="scr pg" id="prof"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Profil</h2></div><div class="bd"><div class="det pn sc" id="pBody"></div></div></div>
+<!-- GÖREVLER VE ROZETLER (v.13) -->
+<div class="scr pg" id="quest"><div class="hd"><button class="b g sm" data-back>‹ Geri</button><h2 class="cnd">Görevler ve Rozetler</h2><div class="tabs" id="qTabs"></div><span class="coin" id="qCoin"></span></div><div class="bd"><div class="det pn sc" id="qBody"></div></div></div>
 <!-- LOBİ -->
-<div class="scr" id="lobby"><div class="pn" id="lobL"><div class="rw"><div><div class="mu" style="font-size:11px;font-weight:800;letter-spacing:.1em" id="lobM">ODA KODU</div><div id="code" class="cnd">----</div><div id="lobNet" style="font-size:11px;font-weight:700;line-height:1.25;margin-top:2px"></div></div><canvas id="qr" width="132" height="132"></canvas></div><div class="sc gr" id="lobP"></div><div class="rw" style="flex-wrap:wrap"><button class="b g sm" id="lScan">Rengimi tanıt</button><button class="b g sm" id="lTeam">Takım</button><button class="b g sm" id="lShare">Paylaş</button><button class="b r sm" id="lLeave" style="margin-left:auto">Ayrıl</button></div></div>
-  <div class="pn" id="lobR"><h3 style="font-size:14px">Kurallar</h3><div class="sc gr" id="lobRules"></div><button class="b" id="lGo">Başlat</button></div></div>
+<div class="scr" id="lobby"><div class="pn" id="lobL"><div class="rw" id="lobHd"><div class="gr"><div class="mu" style="font-size:11px;font-weight:800;letter-spacing:.1em" id="lobM">ODA KODU</div><div class="rw" style="gap:10px"><div id="code" class="cnd">----</div><button class="b g sm" id="lCopy" aria-label="Oda kodunu kopyala">Kopyala</button><button class="b g sm hq" id="lHelp" aria-label="Lobi nedir?">?</button></div><div id="lobNet" style="font-size:11px;font-weight:700;line-height:1.25;margin-top:2px"></div></div><canvas id="qr" width="132" height="132"></canvas></div><div class="rw" id="lobCnt"><b id="lobN">1 oyuncu</b><span class="mu gr" id="lobRd"></span></div><div class="sc gr" id="lobP"></div><div class="rw" id="lobBt" style="flex-wrap:wrap"><button class="b g sm" id="lScan">Rengimi tanıt</button><button class="b g sm" id="lTeam">Takım değiştir</button><button class="b g sm" id="lBal">Dengele</button><button class="b g sm" id="lShare">Paylaş</button><button class="b r sm" id="lLeave" style="margin-left:auto">Ayrıl</button></div></div>
+  <div class="pn" id="lobR"><h3 style="font-size:14px">Kurallar</h3><div class="sc gr" id="lobRules"></div><div id="lobWhy"></div><button class="b" id="lGo">Başlat</button></div></div>
 <!-- OYUN İÇİ -->
 <div id="hud">
   <div id="look"></div>
@@ -206,8 +245,9 @@ html.mh420 .wc canvas{height:44px}html.mh420 #mSide{padding:6px 9px;gap:5px}html
   <div id="ammo"><div id="amN">0</div><div id="amW"></div></div>
   <button class="hb" id="bAim">NİŞAN</button><button class="hb" id="bG1"></button><button class="hb" id="bG2"></button><button class="hb" id="bG3"></button>
   <button id="nbk"><b>✋ TUT · GERİ AT</b><small>bomba patlamadan dokun</small></button>
-  <button class="hb" id="bFire">ATEŞ</button><button class="hb" id="bRel">⟳</button><button class="hb" id="bSwap">⇄</button>
+  <button class="hb" id="bFire">ATEŞ</button><button class="hb" id="bRel" aria-label="Doldur">⟳<small>DOLDUR</small></button><button class="hb" id="bSwap" aria-label="Silah değiştir">⇄<small>DEĞİŞTİR</small></button>
   <div id="vic"></div>
+  <div id="brief"></div>
   <div id="trn"><div id="trnS"></div><div id="trnR"><button id="trnP" aria-label="Önceki silah">◀</button><button id="trnW"></button><button id="trnN" aria-label="Sonraki silah">▶</button><button id="trnF"></button></div></div>
   <button id="magB" aria-label="Şarjör değiştir"><div id="magS"></div><b id="magN">0</b><small>DOLDUR</small></button>
   <button id="bPause">❚❚</button>
@@ -2728,7 +2768,7 @@ var qrcode = function() {
    Telefon kamerasıyla oynanan özgün bir lazer-etiket oyunu.
    ===================================================================== */
 "use strict";
-const VER = "v.11";
+const VER = "v.20";
 const QS = location.search || "";
 const TEST = /[?&]test=1/.test(QS);
 const DEBUG = /[?&]hata=1/.test(QS);
@@ -2778,36 +2818,47 @@ function sndInit() {
   try {
     if (!SND.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; try { SND.ctx = new AC({ latencyHint: "interactive" }); } catch (e) { SND.ctx = new AC(); } }
     if (SND.ctx.state === "suspended") SND.ctx.resume().catch(() => { });
-    if (!SND.out) { const c = SND.ctx; SND.out = c.createGain(); SND.out.gain.value = SV.set.vol; const cmp = c.createDynamicsCompressor(); cmp.threshold.value = -14; cmp.ratio.value = 5; cmp.attack.value = 0.003; cmp.release.value = 0.12; SND.out.connect(cmp); cmp.connect(c.destination);
+    if (!SND.out) { const c = SND.ctx, B = sndBus(c); SND.out = B.out; SND.fx = B.fx; sndVol();
       const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; SND.nz = b;
       /* yankı: üretilmiş kısa oda/açık alan tepkisi (erken yansımalar + sönen kuyruk). Silah ve patlama sesleri buraya da gönderilir */
-      try { const rv = c.createConvolver(), n2 = Math.floor(c.sampleRate * 0.95), ir = c.createBuffer(2, n2, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const q = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < n2; i++) { const t = i / c.sampleRate; lp += ((Math.random() * 2 - 1) - lp) * 0.32; q[i] = lp * Math.exp(-t / 0.21) * (t < 0.004 ? t / 0.004 : 1) * (1 + (t > 0.031 + ch * 0.004 && t < 0.036 + ch * 0.004 ? 2.2 : 0) + (t > 0.072 && t < 0.077 ? 1.4 : 0)); } } rv.buffer = ir; SND.rev = c.createGain(); SND.rev.gain.value = 0.55; SND.rev.connect(rv); rv.connect(SND.out); } catch (e) { SND.rev = null; } }
+      try { const rv = c.createConvolver(), n2 = Math.floor(c.sampleRate * 0.95), ir = c.createBuffer(2, n2, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const q = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < n2; i++) { const t = i / c.sampleRate; lp += ((Math.random() * 2 - 1) - lp) * 0.32; q[i] = lp * Math.exp(-t / 0.21) * (t < 0.004 ? t / 0.004 : 1) * (1 + (t > 0.031 + ch * 0.004 && t < 0.036 + ch * 0.004 ? 2.2 : 0) + (t > 0.072 && t < 0.077 ? 1.4 : 0)); } } rv.buffer = ir; SND.rev = c.createGain(); SND.rev.gain.value = 0.55; SND.rev.connect(rv); rv.connect(SND.fx); } catch (e) { SND.rev = null; } }
     return true;
   } catch (e) { return false; }
 }
 /* v.11: eşzamanlı ses sınırı. Her ses "kanalı" (kaynak + süzgeç + kazanç) bitiş zamanıyla sayılır. Yoğun çatışmada önce ikincil katmanlar
    (yankı gönderimi, gecikmeli kuyruk ve eko) atlanır; atışın vuruş katmanları ve bildirim sesleri korunur. soft: ikincil katman mı */
 function sndRoom(end, soft) { const V = SND.v || (SND.v = []), now = SND.ctx.currentTime; if (V.length > 24) { let j = 0; for (let i = 0; i < V.length; i++) if (V[i] > now) V[j++] = V[i]; V.length = j; } if (V.length >= (soft ? 26 : 46)) { SND.drop = (SND.drop || 0) + 1; return false; } V.push(end); return true; }
-function sndVol() { if (SND.out) SND.out.gain.value = SV.set.vol; if (SND.musG) SND.musG.gain.value = SV.set.mus * 0.5; }
+/* v.15: çıkış zinciri. efektler → fx (efekt sesi) → out (genel ses) → sıkıştırıcı → sınırlayıcı → yumuşak tavan → hoparlör. Müzik out'a kendi kazancıyla girer.
+   Sınırlayıcı ve yumuşak tavan, üst üste binen seslerin tepe yapıp cızırdamasını (kırpılmayı) önler: çıkış hiçbir zaman ±0,95'i geçmez */
+function sndBus(c) {
+  const out = c.createGain(), fx = c.createGain(), cmp = c.createDynamicsCompressor(), lim = c.createDynamicsCompressor(), top = c.createWaveShaper(), N = 1025, cv = new Float32Array(N);
+  cmp.threshold.value = -14; cmp.ratio.value = 5; cmp.attack.value = 0.003; cmp.release.value = 0.12;
+  lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.06;
+  for (let i = 0; i < N; i++) { const x = i / (N - 1) * 2 - 1, a = Math.abs(x); cv[i] = (a <= 0.8 ? a : 0.8 + 0.18 * Math.tanh((a - 0.8) / 0.18)) * Math.sign(x); } top.curve = cv;
+  fx.connect(out); out.connect(cmp); cmp.connect(lim); lim.connect(top); top.connect(c.destination); return { out, fx, cmp, lim, top };
+}
+/* ses ayarları: snd (ses açık/kapalı), vol (genel düzey), fxv (efekt düzeyi), mus (müzik düzeyi). Eski kayıtlarda snd / fxv yoktur: açık ve tam sayılır */
+function sndOn() { return SV.set.snd !== false; }
+function sndVol() { const S = SV.set; if (SND.out) SND.out.gain.value = sndOn() ? S.vol : 0; if (SND.fx) SND.fx.gain.value = S.fxv == null ? 1 : S.fxv; if (SND.musG) SND.musG.gain.value = S.mus * 0.5; }
 /* gürültü patlaması: süre, ses, başlangıç gecikmesi, süzgeç türü/frekansı (başlangıç→bitiş), Q */
 function nz(dur, vol, at = 0, type = "bandpass", f0 = 1200, f1 = f0, q = 0.8, dest) {
   if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at; if (!sndRoom(t + dur + 0.02, at > 0.012 || (dest && dest === SND.rev))) return; const s = c.createBufferSource(); s.buffer = SND.nz; s.loop = true;
   const f = c.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(Math.max(30, f0), t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
   const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  s.connect(f); f.connect(g); g.connect(dest || SND.out); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+  s.connect(f); f.connect(g); g.connect(dest || SND.fx); s.start(t, Math.random()); s.stop(t + dur + 0.02);
 }
 function tone(type, f0, f1, dur, vol, at = 0, dest) {
   if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at; if (!sndRoom(t + dur + 0.02, at > 0.012 && (dest === SND.rev))) return; const o = c.createOscillator(), g = c.createGain(); o.type = type;
   o.frequency.setValueAtTime(Math.max(20, f0), t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(dest || SND.out); o.start(t); o.stop(t + dur + 0.02);
+  o.connect(g); g.connect(dest || SND.fx); o.start(t); o.stop(t + dur + 0.02);
 }
 /* vurmalı gürültü: anında tepe yapar, sonra doğal biçimde söner (silah, patlama, mekanik tık). dur: duyulur uzunluk */
 function nzx(dur, vol, at = 0, type = "bandpass", f0 = 1200, f1 = f0, q = 0.8, dest) {
   if (!SND.out) return; const c = SND.ctx, t = c.currentTime + at; if (!sndRoom(t + dur * 1.6 + 0.03, at > 0.012 || (dest && dest === SND.rev))) return; const s = c.createBufferSource(); s.buffer = SND.nz; s.loop = true;
   const f = c.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(Math.max(30, f0), t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
   const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.0007); g.gain.setTargetAtTime(0, t + 0.0007, dur / 4.6);
-  s.connect(f); f.connect(g); g.connect(dest || SND.out); s.start(t, Math.random()); s.stop(t + dur * 1.6 + 0.03);
+  s.connect(f); f.connect(g); g.connect(dest || SND.fx); s.start(t, Math.random()); s.stop(t + dur * 1.6 + 0.03);
 }
 /* metal çınlaması: uyumsuz kısmi sesler, hızlı sönüm (sürgü, kovan, madeni para, mandal) */
 function ring(fs, dur, vol, at = 0, dest) { for (let i = 0; i < fs.length; i++) tone("sine", fs[i], fs[i] * 0.994, dur * (1 - i * 0.12), vol / (1 + i * 0.6), at, dest); }
@@ -2825,28 +2876,70 @@ const SHOT = {
   agirkeskin: { ck: [0.018, 1.2, 3000], bd: [0.24, 1.35, "lowpass", 1500, 180, 0.6], th: [96, 28, 0.32, 0.95], mech: null, tl: [0.95, 0.38, 1300, 160], rv: 1.3, echo: [0.22, 0.7] },
   agir: { ck: [0.012, 1.0, 2900], bd: [0.11, 1.15, "bandpass", 780, 280, 0.7], th: [124, 46, 0.1, 0.65], mech: [0.045, 1900, 0.32], tl: [0.3, 0.26, 1700, 320], rv: 0.65 }
 };
-function sndShot(cls, sup, k = 1) {
-  if (!SND.out) return; const j = rand(0.93, 1.07), R = SND.rev;
-  if (cls === "roket") { nzx(0.03, 0.9 * k, 0, "highpass", 1800, 1200, 0.5); nz(0.6, 0.9 * k, 0, "bandpass", 320 * j, 2600, 0.7); nzx(0.7, 0.6 * k, 0.02, "lowpass", 900, 160, 0.5); tone("sine", 70, 150, 0.45, 0.4 * k); if (R) nzx(0.5, 0.5 * k, 0.05, "bandpass", 600, 1400, 0.6, R); return; }   /* fırlatma: pat + uzayan hışırtı */
+/* v.15: her silahın kendi enerji sesi. Sınıf sesi (SHOT) gövdeyi verir; WSND o silaha özgü katmanları ekler ve gövdenin perdesini kaydırır.
+   p: perde çarpanı · b: gövde süresi çarpanı · h: tiz çatırtı payı · l: alçak vuruş payı · t: kuyruk uzunluğu çarpanı
+   z: enerji cızırtısı [dalga, başlangıç Hz, bitiş Hz, süre, ses] · r: çınlama [kısmi sesler], süre, ses
+   Yalnız ses: silahın hasarı, atış hızı, menzili ve diğer değerleri buradan etkilenmez */
+const WSND = {
+  meltem: { p: 1.1, z: ["triangle", 2100, 620, 0.055, 0.45] },
+  ayaz: { p: 1.05, b: 0.8, h: 1.3, l: 0.7, z: ["square", 1500, 380, 0.07, 0.3], r: [[1320, 1985], 0.09, 0.16] },
+  cisenti: { p: 1.3, b: 0.65, h: 1.6, l: 0.4, t: 0.6, z: ["sine", 3200, 1400, 0.035, 0.5] },
+  kiragi: { p: 0.78, b: 1.35, h: 0.7, l: 1.5, t: 1.4, z: ["sawtooth", 900, 140, 0.18, 0.4], r: [[660, 990, 1490], 0.24, 0.18] },
+  poyraz: { p: 1, b: 1.25, h: 0.9, l: 1.5, t: 1.2, z: ["sawtooth", 1500, 520, 0.06, 0.3] },
+  esinti: { p: 1.15, b: 0.9, h: 1.2, l: 0.8, z: ["triangle", 2500, 900, 0.07, 0.55], r: [[1890, 2830], 0.06, 0.14] },
+  hortum: { p: 0.8, b: 1.45, h: 0.55, l: 1.9, t: 1.5, z: ["square", 950, 300, 0.07, 0.26], r: [[890, 1335], 0.07, 0.12] },
+  lodos: { p: 1, z: ["sawtooth", 1400, 420, 0.075, 0.3] },
+  karayel: { p: 0.84, b: 1.4, h: 0.7, l: 1.6, t: 1.5, z: ["sawtooth", 950, 200, 0.14, 0.36] },
+  bora: { p: 1.22, b: 0.7, h: 1.5, l: 0.55, t: 0.65, z: ["square", 2200, 1000, 0.04, 0.24] },
+  tipi: { p: 1.08, b: 0.9, h: 1.15, l: 0.8, t: 0.8, z: ["triangle", 1900, 520, 0.09, 0.5], r: [[1420, 2130], 0.1, 0.16] },
+  yildiz: { p: 0.9, b: 1.1, h: 0.9, l: 1.2, t: 1.25, z: ["sine", 3200, 300, 0.16, 0.5], r: [[1560, 2340, 3130], 0.2, 0.16] },
+  dolu: { p: 1, z: ["sawtooth", 700, 120, 0.12, 0.36] },
+  saganak: { p: 1.25, b: 0.65, h: 1.5, l: 0.6, t: 0.6, z: ["square", 1100, 300, 0.07, 0.28] },
+  cifte: { p: 0.78, b: 1.45, h: 0.7, l: 1.6, t: 1.5, z: ["sawtooth", 480, 70, 0.24, 0.42] },
+  simsek: { p: 1.12, b: 0.8, h: 1.5, l: 0.7, t: 0.8, z: ["sawtooth", 3600, 260, 0.2, 0.36], r: [[2200, 3300], 0.25, 0.14] },
+  tayfun: { p: 0.8, t: 1.35, z: ["sawtooth", 2400, 110, 0.36, 0.42], r: [[880, 1320, 1975], 0.4, 0.16] },
+  tufan: { p: 0.92, z: ["square", 1100, 480, 0.055, 0.22] },
+  cig: { p: 1, z: ["sine", 240, 900, 0.3, 0.45], r: [[310, 465, 700], 0.5, 0.2] }
+};
+/* o an eldeki silahın ses kaydı (oyun dışında ya da tanınmayan silahta null) */
+function wsnd(id) { if (!id) { const w = typeof G !== "undefined" && G.wp && G.wp[G.cur]; id = w && w.id; } return (id && WSND[id]) || null; }
+function sndWpn(W, k, sup) { if (!W) return; const z = W.z; tone(z[0], z[1] * rand(0.97, 1.03), z[2], z[3], z[4] * k * (sup ? 0.4 : 1), 0.002); if (W.r && !sup) ring(W.r[0], W.r[1], W.r[2] * k, 0.004); }
+function sndShot(cls, sup, k = 1, wid) {
+  if (!SND.out || !sndOn()) return; const W = wsnd(wid), j = rand(0.93, 1.07) * (W ? W.p : 1), R = SND.rev;
+  if (cls === "roket") { nzx(0.03, 0.9 * k, 0, "highpass", 1800, 1200, 0.5); nz(0.6, 0.9 * k, 0, "bandpass", 320 * j, 2600, 0.7); nzx(0.7, 0.6 * k, 0.02, "lowpass", 900, 160, 0.5); tone("sine", 70, 150, 0.45, 0.4 * k); if (R) nzx(0.5, 0.5 * k, 0.05, "bandpass", 600, 1400, 0.6, R); sndWpn(W, k, false); return; }   /* fırlatma: pat + uzayan hışırtı + plazma dolumu */
   const p = SHOT[cls] || SHOT.tufek; k *= 1.7;
-  if (sup) { nzx(0.06, 0.55 * k, 0, "lowpass", 1500 * j, 500, 0.7); nzx(0.14, 0.16 * k, 0.008, "bandpass", 620 * j, 320, 0.6); tone("sine", 170 * j, 75, 0.05, 0.16 * k); if (p.mech) clack(p.mech[1] * j, p.mech[2] * 1.4 * k, p.mech[0]); return; }   /* susturuculu: boğuk "pıt" + belirgin mekanizma */
-  nzx(p.ck[0], p.ck[1] * k, 0, "highpass", p.ck[2] * j, p.ck[2] * 0.7, 0.6);
-  nzx(p.bd[0], p.bd[1] * k, 0, p.bd[2], p.bd[3] * j, p.bd[4], p.bd[5]);
-  tone("sine", p.th[0] * j, p.th[1], p.th[2], p.th[3] * k);
+  if (sup) { nzx(0.06, 0.55 * k, 0, "lowpass", 1500 * j, 500, 0.7); nzx(0.14, 0.16 * k, 0.008, "bandpass", 620 * j, 320, 0.6); tone("sine", 170 * j, 75, 0.05, 0.16 * k); if (p.mech) clack(p.mech[1] * j, p.mech[2] * 1.4 * k, p.mech[0]); sndWpn(W, k / 1.7, true); return; }   /* susturuculu: boğuk "pıt" + belirgin mekanizma + kısık enerji tonu */
+  const wp = W ? W.p : 1, wb = W && W.b || 1, wh = W && W.h || 1, wl = W && W.l || 1;
+  nzx(p.ck[0], p.ck[1] * k * wh, 0, "highpass", p.ck[2] * j, p.ck[2] * 0.7 * wp, 0.6);
+  nzx(p.bd[0] * wb, p.bd[1] * k, 0, p.bd[2], p.bd[3] * j, p.bd[4] * wp, p.bd[5]);
+  tone("sine", p.th[0] * j, p.th[1] * wp, p.th[2] * wb, p.th[3] * k * wl);
   if (p.mech) clack(p.mech[1] * j, p.mech[2] * k, p.mech[0]);
-  nzx(p.tl[0], p.tl[1] * k, 0.015, "lowpass", p.tl[2], p.tl[3], 0.5);
+  nzx(p.tl[0] * (W && W.t || 1), p.tl[1] * k, 0.015, "lowpass", p.tl[2], p.tl[3], 0.5);
+  sndWpn(W, k / 1.7, false);
   if (R) { nzx(p.bd[0], p.rv * k, 0, "bandpass", p.bd[3] * 1.2, p.bd[4], 0.6, R); if (p.echo) nzx(p.bd[0] * 1.3, p.echo[1] * k, p.echo[0], "bandpass", p.bd[3] * 0.7, p.bd[4] * 0.8, 0.6, R); }
 }
 const SFX = {
+  /* v.15 bildirim sesleri */
+  join() { ring([660, 990], 0.14, 0.16); tone("sine", 660, 880, 0.12, 0.14, 0.09); },                                  /* lobiye biri katıldı: yükselen iki nota */
+  leave() { tone("sine", 620, 415, 0.16, 0.16); tone("sine", 415, 300, 0.2, 0.12, 0.12); },                              /* biri ayrıldı: inen iki nota */
+  lost() { tone("square", 330, 110, 0.5, 0.1); nz(0.4, 0.14, 0.05, "lowpass", 1200, 200, 0.7); },                         /* bağlantı koptu */
+  ready() { clack(1900, 0.4); tone("sine", 880, 1320, 0.09, 0.14, 0.02); },                                              /* hazır */
+  team() { tone("triangle", 520, 520, 0.07, 0.16); tone("triangle", 780, 780, 0.1, 0.16, 0.08); },                       /* takım bildirimi */
+  quest() { ring([784, 1175, 1568], 0.32, 0.18); tone("sine", 1568, 2093, 0.16, 0.1, 0.16); },                           /* görev tamamlandı */
+  badge() { const n = [523, 659, 784, 1047]; for (let i = 0; i < 4; i++) tone("triangle", n[i], n[i], 0.16, 0.15, i * 0.09); ring([2093, 3136], 0.4, 0.07, 0.36); },   /* rozet */
+  brief() { nz(0.25, 0.18, 0, "bandpass", 500, 2600, 0.8); tone("sine", 220, 330, 0.3, 0.12, 0.05); },
+  aimIn() { nz(0.07, 0.22, 0, "bandpass", 1800, 2800, 1.4); tone("sine", 620, 920, 0.09, 0.11); },                          /* nişan al: kısa, yükselen */
+  aimSc() { nz(0.16, 0.16, 0, "bandpass", 900, 3200, 1.2); tone("sine", 420, 1250, 0.2, 0.1); clack(2800, 0.2, 0.2, 0.01); },   /* dürbün: uzun odaklanma + kilit tıkı */
+  aimOut() { nz(0.05, 0.18, 0, "bandpass", 2400, 1300, 1.4); tone("triangle", 760, 480, 0.06, 0.09); },                          /* nişanı bırak: kısa, inen */                    /* maç başı kartı */
   click() { nzx(0.022, 1.1, 0, "bandpass", 2300, 1700, 1.4); tone("sine", 210, 130, 0.03, 0.3); }, tab() { nz(0.1, 0.3, 0, "bandpass", 800, 2400, 0.7); nzx(0.022, 0.8, 0.085, "bandpass", 2100, 1600, 1.6); }, deny() { tone("sine", 190, 120, 0.07, 0.22); nzx(0.06, 0.3, 0, "bandpass", 700, 380, 0.9); tone("sine", 175, 110, 0.08, 0.22, 0.11); nzx(0.06, 0.3, 0.11, "bandpass", 650, 350, 0.9); },
   buy() { ring([2140, 3270, 4480, 5900], 0.28, 0.16); ring([2420, 3650, 5050], 0.24, 0.13, 0.07); ring([1980, 3010, 4230], 0.3, 0.12, 0.15); nz(0.02, 0.2, 0, "bandpass", 5200, 4000, 2); nz(0.03, 0.3, 0.2, "bandpass", 900, 500, 1.2); tone("sine", 120, 80, 0.05, 0.2, 0.2); },
   dry() { nz(0.025, 0.3, 0, "bandpass", 2400, 1800, 2); },
   miss() { nz(0.07, 0.13, 0, "bandpass", 3600, 1500, 1.3); tone("sine", 820, 380, 0.07, 0.045); },                                             /* v.11 ıska: kısa, havada sönen enerji tıslaması (isabetin tok "tık"ından açıkça farklı, daha kısık) */
-  magOut() { nz(0.045, 0.42, 0, "bandpass", 1500, 700, 1.5); clack(2100, 0.2, 0.005); tone("sine", 150, 95, 0.04, 0.14, 0.01); },
-  magIn() { nz(0.05, 0.5, 0, "bandpass", 1100, 500, 1.4); tone("sine", 140, 85, 0.05, 0.26, 0.01); clack(2500, 0.28, 0.035); },
-  bolt() { clack(2600, 0.5, 0, 0.02); nz(0.05, 0.3, 0.02, "bandpass", 1500, 900, 1.2); clack(1900, 0.5, 0.1, 0.02); nz(0.04, 0.25, 0.11, "bandpass", 1200, 700, 1.2); },
-  pump() { nz(0.07, 0.5, 0, "bandpass", 900, 500, 1.2); clack(1500, 0.4, 0.045, 0.02); nz(0.07, 0.5, 0.14, "bandpass", 1300, 700, 1.2); clack(1900, 0.45, 0.19, 0.02); },
-  swap() { nz(0.13, 0.45, 0, "bandpass", 600, 1500, 0.8); clack(1700, 0.7, 0.11); },
+  magOut(id) { const W = wsnd(id), p = W ? W.p : 1; nz(0.045, 0.42, 0, "bandpass", 1500 * p, 700 * p, 1.5); clack(2100 * p, 0.2, 0.005); tone("sine", 150 * p, 95 * p, 0.04, 0.14, 0.01); if (W) tone("sine", W.z[1] * 0.45, W.z[1] * 0.16, 0.14, 0.09, 0.02); },   /* enerji hücresi çıkar: silahın tonunda inen ses */
+  magIn(id) { const W = wsnd(id), p = W ? W.p : 1; nz(0.05, 0.5, 0, "bandpass", 1100 * p, 500 * p, 1.4); tone("sine", 140 * p, 85 * p, 0.05, 0.26, 0.01); clack(2500 * p, 0.28, 0.035); if (W) { tone("sine", W.z[1] * 0.2, W.z[1] * 0.5, 0.18, 0.1, 0.05); ring([W.z[1] * 0.5, W.z[1] * 0.75], 0.09, 0.05, 0.2); } },   /* hücre oturur, dolar: çıkan ton + silahın tınısı */
+  bolt(id) { const W = wsnd(id), p = W ? W.p : 1; clack(2600 * p, 0.5, 0, 0.02); nz(0.05, 0.3, 0.02, "bandpass", 1500 * p, 900 * p, 1.2); clack(1900 * p, 0.5, 0.1, 0.02); nz(0.04, 0.25, 0.11, "bandpass", 1200 * p, 700 * p, 1.2); if (W) tone("sine", W.z[2] * 1.5, W.z[1] * 0.4, 0.16, 0.07, 0.12); },   /* sürgü + yeniden yüklenen enerji tonu */
+  pump(id) { const W = wsnd(id), p = W ? W.p : 1; nz(0.07, 0.5, 0, "bandpass", 900 * p, 500 * p, 1.2); clack(1500 * p, 0.4, 0.045, 0.02); nz(0.07, 0.5, 0.14, "bandpass", 1300 * p, 700 * p, 1.2); clack(1900 * p, 0.45, 0.19, 0.02); if (W) tone("sine", W.z[2] * 1.4, W.z[1] * 0.35, 0.12, 0.06, 0.2); },
+  swap(id) { const W = wsnd(id), p = W ? W.p : 1; nz(0.13, 0.45, 0, "bandpass", 600 * p, 1500 * p, 0.8); clack(1700 * p, 0.7, 0.11); if (W) tone(W.z[0], W.z[2] * 1.1, W.z[1] * 0.55, 0.12, 0.06, 0.13); },   /* silah değişir: yeni silahın enerji tonu "hazır" der */
   hit() { tone("square", 1500, 1100, 0.035, 0.22); nz(0.02, 0.2, 0, "highpass", 5000); },
   head() { tone("sine", 1760, 1760, 0.12, 0.3); tone("sine", 2640, 2640, 0.16, 0.2, 0.02); nz(0.03, 0.25, 0, "highpass", 6000); },
   kill() { tone("sine", 660, 660, 0.09, 0.26); tone("sine", 990, 990, 0.12, 0.26, 0.08); tone("sine", 1320, 1320, 0.2, 0.24, 0.16); },
@@ -2870,11 +2963,11 @@ const SFX = {
   coin() { ring([3350, 4980, 6610], 0.14, 0.32); nzx(0.012, 0.3, 0, "highpass", 6000, 5000, 1); },
   pick() { nz(0.05, 0.4, 0, "bandpass", 1200, 2600, 0.9); ring([1320, 1980], 0.09, 0.2, 0.02); },
   pickup() { nz(0.09, 0.3, 0, "bandpass", 700, 1500, 0.8); clack(1900, 0.8, 0.05); clack(2600, 0.6, 0.1); tone("sine", 150, 95, 0.05, 0.16, 0.1); },
-  equip() { nzx(0.07, 0.8, 0, "bandpass", 1100, 520, 1.4); tone("sine", 140, 90, 0.05, 0.25, 0.01); clack(2400, 0.8, 0.2, 0.02); nzx(0.08, 0.5, 0.215, "bandpass", 1500, 900, 1.2); clack(2000, 0.9, 0.33, 0.018); },
+  equip(id) { const W = wsnd(id), p = W ? W.p : 1; nzx(0.07, 0.8, 0, "bandpass", 1100 * p, 520 * p, 1.4); tone("sine", 140 * p, 90 * p, 0.05, 0.25, 0.01); clack(2400 * p, 0.8, 0.2, 0.02); nzx(0.08, 0.5, 0.215, "bandpass", 1500 * p, 900 * p, 1.2); clack(2000 * p, 0.9, 0.33, 0.018); if (W) tone(W.z[0], W.z[2] * 1.2, W.z[1] * 0.6, 0.2, 0.07, 0.36); },
   whoosh() { nz(0.24, 0.9, 0, "bandpass", 500, 2200, 0.9); nz(0.18, 0.5, 0.04, "bandpass", 1800, 700, 0.8); },
   wave() { tone("sine", 392, 392, 0.14, 0.22); tone("sine", 523, 523, 0.14, 0.22, 0.15); tone("sine", 659, 659, 0.3, 0.22, 0.3); }
 };
-function sfx(n, a) { if (!SND.out) return; const t = nowS(); if (t - (SND.last[n] || 0) < 0.03) return; SND.last[n] = t; try { SFX[n] && SFX[n](a); } catch (e) { } }
+function sfx(n, a) { if (!SND.out || !sndOn()) return; const t = nowS(); if (t - (SND.last[n] || 0) < 0.03) return; SND.last[n] = t; try { SFX[n] && SFX[n](a); } catch (e) { } }
 /* müzik: iki kipte basit sentez döngüsü ("menu" sakin, "savas" gergin) */
 function music(mode) {
   if (!SND.out) return; if (SND.mus && SND.mus.mode === mode) return; if (SND.mus) { clearInterval(SND.mus.iv); SND.mus = null; }
@@ -2882,7 +2975,7 @@ function music(mode) {
   const M = { mode, step: 0, next: c.currentTime + 0.1 }, bpm = mode === "savas" ? 124 : 84, sp = 60 / bpm / 2;
   const bass = mode === "savas" ? [55, 55, 65.4, 55, 49, 49, 58.3, 61.7] : [55, 55, 49, 49, 43.7, 43.7, 49, 49];
   const lead = mode === "savas" ? [0, 3, 7, 10, 7, 3, 12, 10] : [0, 7, 12, 7, 3, 10, 7, 5];
-  M.iv = setInterval(() => { if (SV.set.mus <= 0.01) { M.next = c.currentTime + 0.1; return; }
+  M.iv = setInterval(() => { if (SV.set.mus <= 0.01 || !sndOn()) { M.next = c.currentTime + 0.1; return; }
     while (M.next < c.currentTime + 0.25) { const s = M.step++, at = M.next - c.currentTime, bar = Math.floor(s / 8) % 8, bf = bass[bar];
       if (mode === "savas") { if (s % 4 === 0) { tone("sine", 120, 42, 0.16, 0.5, at, SND.musG); } if (s % 4 === 2) nz(0.07, 0.2, at, "highpass", 4500, 4500, 0.5, SND.musG); if (s % 2 === 1) nz(0.02, 0.07, at, "highpass", 8000, 8000, 0.5, SND.musG);
         tone("sawtooth", bf * 2, bf * 2, sp * 0.9, 0.07, at, SND.musG); if (s % 8 === 3 || s % 8 === 6) tone("square", bf * 4 * Math.pow(2, lead[(s >> 1) % 8] / 12), bf * 4 * Math.pow(2, lead[(s >> 1) % 8] / 12), sp * 1.5, 0.035, at, SND.musG); }
@@ -3985,17 +4078,29 @@ function vmSet(id, build, fid, sus) {
   const Lh = VM.hands.userData.L; if (Lh) { const f = VM.U.und ? VM.U.und[0] : 0.2; Lh.position.set(-0.005, (VM.U.und ? VM.U.und[1] : -0.02) - 0.012, -f); Lh.rotation.z = 0.9; }
   const st = wstats(id, build); VM.las.visible = !!st.las; if (st.las && VM.U.lasP) { VM.las.material.color.setHex(st.las); VM.las.position.set(VM.U.lasP[2], VM.U.lasP[1], -VM.U.lasP[0]); VM.las.scale.set(0.0012, 0.0012, 9); } else VM.las.visible = false;
   if (VM.U.fx) VM.U.fx.m.screen.map = VM.scrTex; VM.scrN = -1; VM.cls = st.fx; VM.spin = VM.spinT = VM.spinV = 0; VM.fire = 0; VM.pwr = 0.2;                         /* ele alınınca ışıklar kısa sürede açılır */
-  VM.swap = 1; VM.rel = -1; VM.cyc = 0; VM.vz = VM.vr = VM.vy = 0;
+  VM.swap = 1; VM.rel = -1; VM.cyc = 0; VM.vz = VM.vr = VM.vy = 0; VM.rdyQ = 1; VM.rdy = 0; VM.relP = -1;
 }
 const _dq = new THREE.Quaternion(), _e = new THREE.Euler(), _m = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _vc = new THREE.Color();
 function vmMuzzle(out) { const U = VM.U; out.set(0, U.muzzle[1], -U.muzzle[0]); return VM.gun.localToWorld(out); }
 /* yaylı geri tepme: itki hıza eklenir, yay silahı yumuşakça yerine getirir (seri atışta birikip savrulmaz) */
 function vmSpring(x, v, k, c, dt) { const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n; for (let i = 0; i < n; i++) { v += (-k * x - c * v) * h; x += v * h; } return [x, v]; }
 /* st: {ads: 0|1 hedef, adsT, relK: -1 ya da 0..1, md} */
+/* v.16: her silahın kendi animasyon karakteri (yalnız eldeki modelin hareketi).
+   k: geri tepme itkisi çarpanı [geri, yukarı, yan] · s: yay sertliği (dönüş hızı; büyükse çabuk döner) · d: sönüm oranı (büyükse ağır ve titreşimsiz oturur)
+   r: "hazır" parlaması [güç, süre sn] — dolum bitince ve silah kuşanılınca enerji ışıkları kısa süre parlar.
+   Hafif silahlar canlı ve çabuk, ağır silahlar büyük tepip ağır döner. Sönüm oranı hiçbir silahta 0,73'ün altına inmez: sallanma / zıplama olmaz. */
+const ANW0 = { k: [1, 1, 1], s: 1, d: 1, r: [0.6, 0.4] }, ANW = {
+  meltem: { k: [0.9, 1, 1], s: 1.15, d: 1, r: [0.5, 0.35] }, ayaz: { k: [1, 0.9, 0.8], s: 1, d: 1.1, r: [0.6, 0.4] }, cisenti: { k: [0.7, 0.8, 1.2], s: 1.3, d: 0.9, r: [0.4, 0.3] }, kiragi: { k: [1.35, 1.3, 0.8], s: 0.8, d: 1.15, r: [0.9, 0.55] },
+  poyraz: { k: [0.9, 0.92, 1], s: 1.1, d: 1, r: [0.5, 0.35] }, esinti: { k: [0.75, 0.8, 1.25], s: 1.25, d: 0.88, r: [0.4, 0.3] }, hortum: { k: [0.95, 0.85, 1.3], s: 1.05, d: 1.05, r: [0.6, 0.4] },
+  lodos: { k: [1, 1, 1], s: 1, d: 1, r: [0.6, 0.42] }, karayel: { k: [1.15, 1.1, 0.9], s: 0.9, d: 1.1, r: [0.7, 0.45] }, bora: { k: [0.95, 1.05, 0.9], s: 1.12, d: 1.05, r: [0.6, 0.38] }, tipi: { k: [1.02, 0.95, 1], s: 1.05, d: 0.97, r: [0.6, 0.4] }, yildiz: { k: [1.2, 1.15, 0.8], s: 0.85, d: 1.15, r: [0.9, 0.55] },
+  dolu: { k: [1.2, 1.2, 0.9], s: 0.85, d: 1.1, r: [0.7, 0.45] }, saganak: { k: [1.05, 1.1, 1.1], s: 0.95, d: 1.05, r: [0.6, 0.4] }, cifte: { k: [1.4, 1.35, 0.8], s: 0.75, d: 1.2, r: [0.8, 0.5] },
+  simsek: { k: [1.22, 1.25, 0.7], s: 0.8, d: 1.2, r: [0.9, 0.6] }, tayfun: { k: [1.45, 1.4, 0.6], s: 0.7, d: 1.25, r: [1, 0.7] }, tufan: { k: [0.85, 0.8, 1.15], s: 0.98, d: 1.15, r: [0.7, 0.5] }, cig: { k: [1.3, 1.2, 0.7], s: 0.72, d: 1.3, r: [1, 0.7] } };
 function vmTick(dt, st) {
   if (!VM.gun) return; const U = VM.U, left = SV.set.left ? -1 : 1; VM.t += dt;
+  if (!!st.ads !== !!VM.adsW) { VM.adsW = !!st.ads; if (VM.t > 0.4 && !st.low) sfx(st.ads ? (U.scoped || st.opt ? "aimSc" : "aimIn") : "aimOut"); }   /* v.15: nişan alma / bırakma sesi (dürbünlüde ayrı) */
   VM.ads = clamp(VM.ads + (st.ads ? 1 : -1) * dt / Math.max(0.08, st.adsT || 0.22), 0, 1); const a = VM.ads * VM.ads * (3 - 2 * VM.ads);
-  let s = vmSpring(VM.kz, VM.vz, 520, 40, dt); VM.kz = s[0]; VM.vz = s[1]; s = vmSpring(VM.kr, VM.vr, 430, 36, dt); VM.kr = s[0]; VM.vr = s[1]; s = vmSpring(VM.ky, VM.vy, 380, 34, dt); VM.ky = s[0]; VM.vy = s[1];
+  const A8 = ANW[VM.wid] || ANW0, q8 = Math.sqrt(A8.s) * A8.d;                                                           /* v.16: yay sertliği ve sönümü silaha göre */
+  let s = vmSpring(VM.kz, VM.vz, 520 * A8.s, 40 * q8, dt); VM.kz = s[0]; VM.vz = s[1]; s = vmSpring(VM.kr, VM.vr, 430 * A8.s, 36 * q8, dt); VM.kr = s[0]; VM.vr = s[1]; s = vmSpring(VM.ky, VM.vy, 380 * A8.s, 34 * q8, dt); VM.ky = s[0]; VM.vy = s[1];
   VM.swap = damp(VM.swap, 0, 9, dt); VM.low = damp(VM.low, st.low ? 1 : 0, 10, dt); VM.slide = damp(VM.slide, 0, 22, dt); VM.fire = damp(VM.fire, 0, 16, dt);
   /* telefonun dönüşünden doğan gecikme (silah bakışın ardından gelir) */
   _dq.copy(VM.lastQ).invert().multiply(ORI.q); VM.lastQ.copy(ORI.q); _e.setFromQuaternion(_dq, "YXZ"); VM.sx = damp(VM.sx, clamp(_e.y / Math.max(dt, 0.008) * 0.012, -0.05, 0.05), 9, dt); VM.sy = damp(VM.sy, clamp(_e.x / Math.max(dt, 0.008) * 0.012, -0.04, 0.04), 9, dt);
@@ -4006,13 +4111,16 @@ function vmTick(dt, st) {
   const P = U.parts; let magOff = 0, pwrT = 1;
   if (st.relK >= 0) { /* enerji hücresi değişimi: silah yana yatar, hücre aşağı çıkar, yenisi girer, kilitlenir ve ışıklar yeniden açılır */
     const k = st.relK, tilt = Math.sin(clamp(k / 0.9, 0, 1) * Math.PI), sm = q => q * q * (3 - 2 * q); rz += tilt * 0.4 * left; rx += tilt * 0.2; py -= tilt * 0.028; px -= tilt * 0.02 * left;
-    magOff = k < 0.16 ? 0 : k < 0.4 ? sm((k - 0.16) / 0.24) : k < 0.58 ? 1 : k < 0.8 ? 1 - sm((k - 0.58) / 0.22) : 0; pwrT = k < 0.14 ? 1 : k < 0.82 ? 0.06 : 1;
+    magOff = k < 0.16 ? 0 : k < 0.4 ? sm((k - 0.16) / 0.24) : k < 0.58 ? 1 : k < 0.8 ? 1 - sm((k - 0.58) / 0.22) : 0; pwrT = k < 0.14 ? 1 : k < 0.58 ? 0.06 : 0.06 + 0.94 * sm(clamp((k - 0.58) / 0.36, 0, 1));                                   /* v.16: yeni hücre girerken ışıklar basamak değil, dolarak açılır */
     if (k > 0.8 && k < 0.9) { const b = Math.sin((k - 0.8) / 0.1 * Math.PI); py += b * 0.004; rx -= b * 0.02; }                                                                      /* kilitlenme vuruşu */
     if (k > 0.86 && P.bolt) VM.slide = Math.max(VM.slide, Math.sin((k - 0.86) / 0.14 * Math.PI)); if (P.spin && !U.muzzleSpin) VM.spinT += dt * 9 * tilt; }
   VM.pwr = damp(VM.pwr, pwrT, pwrT > VM.pwr ? 7 : 16, dt);
+  if (st.relK >= 0) VM.relP = st.relK; else { if (VM.relP > 0.8) VM.rdy = A8.r[0]; VM.relP = -1; }                           /* v.16: dolum tamamlandı → "hazır" parlaması */
+  if (VM.rdyQ && VM.swap < 0.2) { VM.rdy = A8.r[0]; VM.rdyQ = 0; } VM.rdy = damp(VM.rdy || 0, 0, 3 / A8.r[1], dt);          /* silah kuşanıldı → "hazır" parlaması; süresi silaha göre */
   if (P.mag) { P.mag.position.set(VM.magP.x, VM.magP.y - magOff * 0.24, VM.magP.z + magOff * 0.02); P.mag.visible = magOff < 0.98 && !(st.empty && st.relK < 0.6); }   /* fırlatıcı: atılan yük, yenisi takılana kadar görünmez */
   /* kurma kovanı / kurma kolu çevrimi */
-  if (VM.cyc > 0) { VM.cyc = Math.max(0, VM.cyc - dt / (st.md === "bolt" ? 0.75 : 0.42)); const c = 1 - VM.cyc, sn = Math.sin(clamp(c, 0, 1) * Math.PI); if (P.pump) P.pump.position.z = sn * 0.075; if (st.md === "bolt" && P.bolt) { P.bolt.position.z = sn * 0.06; rz += sn * 0.08 * left; rx += sn * 0.04; } }
+  if (VM.cyc > 0) { const c0 = VM.cyc; VM.cyc = Math.max(0, VM.cyc - dt / (st.md === "bolt" ? 0.75 : 0.42)); if (c0 > 0.8 && VM.cyc <= 0.8) sfx(st.md === "bolt" ? "bolt" : "pump", VM.wid);   /* v.15: sürgü / pompa sesi animasyonla birlikte */
+    const c = 1 - VM.cyc, sn = Math.sin(clamp(c, 0, 1) * Math.PI); if (P.pump) P.pump.position.z = sn * 0.075; if (st.md === "bolt" && P.bolt) { P.bolt.position.z = sn * 0.06; rz += sn * 0.08 * left; rx += sn * 0.04; } }
   else { if (P.bolt) P.bolt.position.z = VM.slide * (U.two ? 0.03 : 0.026); if (P.pump && st.md !== "pump") P.pump.position.z = VM.slide * 0.006; }
   /* dönen parçalar: Tufan'ın namlu takımı ateş ettikçe hızlanır; Kırağı'nın tamburu her atışta bir hücre döner */
   if (P.spin) { if (VM.cls === "mg") { VM.spinV = damp(VM.spinV, 0, 1.6, dt); VM.spin += VM.spinV * dt; } else VM.spin = damp(VM.spin, VM.spinT, 16, dt); P.spin.rotation.z = VM.spin; }
@@ -4022,7 +4130,7 @@ function vmTick(dt, st) {
   /* ışıklar ve ekran: renk = İz Rengi; yayıcı atışta parlar, ızgara ısındıkça kızarır, hücre boşaldıkça söner */
   if (VM.heat > 0) VM.heat = Math.max(0, VM.heat - dt * 0.32);
   const w = typeof G !== "undefined" && G.wp ? G.wp[G.cur] : null, n = w ? w.ammo : 0, mx = w && w.st ? w.st.mag : 1; VM.hex = energyHex(VM.t);
-  if (U.fx) { weaponFx(VM.gun, { hex: VM.hex, fire: VM.fire, heat: VM.heat / 1.1, lvl: mx > 0 ? n / mx : 1, pwr: VM.pwr, t: VM.t });
+  if (U.fx) { weaponFx(VM.gun, { hex: VM.hex, fire: VM.fire, heat: VM.heat / 1.1, lvl: mx > 0 ? n / mx : 1, pwr: VM.pwr * (1 + (VM.rdy || 0) * 0.7), t: VM.t });
     const shown = st.relK >= 0 ? (st.relK > 0.82 ? Math.round(mx * clamp((st.relK - 0.82) / 0.16, 0, 1)) : st.relK > 0.14 ? 0 : n) : n, lowA = mx > 2 ? shown <= Math.max(1, mx * 0.2) : shown < 1, key = shown * 4 + (lowA ? 1 : 0) + (VM.hex & 0xffff) * 4096;
     if (key !== VM.scrN) { VM.scrN = key; screenDraw(VM.scrX, shown, mx, "#" + VM.hex.toString(16).padStart(6, "0"), lowA); VM.scrTex.needsUpdate = true; } }
   if (VM.hands.userData.glow) VM.hands.userData.glow.setHex(VM.hex, THREE.SRGBColorSpace).multiplyScalar(0.3 * VM.pwr + 0.06);
@@ -4056,7 +4164,8 @@ function vmShell() { }                                                          
 function vmFire(st, aim, col) {
   if (!VM.gun) return; const F = FXW[st.fx] || FXW.tufek, k = Math.min(st.rec, 6) / 2.2, U = VM.U, hip = 1 - VM.ads * 0.4;
   /* geri tepme: hıza itki; üst sınır seri atışta savrulmayı önler. Yana oynama rastgele değil, atıştan atışa sırayla ve küçük */
-  VM.shotN++; VM.vz = Math.min(VM.vz + (0.55 + k * 0.5) * F.kick[0], 1.9); VM.vr = Math.min(VM.vr + (0.75 + k * 0.85) * F.kick[1] * hip, 3.0); VM.vy += (VM.shotN % 2 ? 1 : -1) * 0.14 * k * hip; VM.slide = 1; VM.fire = 1;
+  const A8 = ANW[VM.wid] || ANW0;                                                                                         /* v.16: itki silaha göre; üst sınırlar aynı (taşma / zıplama olmaz) */
+  VM.shotN++; VM.vz = Math.min(VM.vz + (0.55 + k * 0.5) * F.kick[0] * A8.k[0], 1.9); VM.vr = Math.min(VM.vr + (0.75 + k * 0.85) * F.kick[1] * hip * A8.k[1], 3.0); VM.vy = clamp(VM.vy + (VM.shotN % 2 ? 1 : -1) * 0.14 * k * hip * A8.k[2], -1.2, 1.2); VM.slide = 1; VM.fire = 1;
   if (st.md === "pump" || st.md === "bolt") VM.cyc = 1;
   if (U.parts.spin) { if (st.fx === "mg") VM.spinV = Math.min(VM.spinV + 9, 30); else VM.spinT += 1.0472; }
   const B = FXB[VM.wid] || FXB0, lite = (GFX.q || 1) < 0.8, spN = lite ? Math.ceil(F.sp / 2) : F.sp;                     /* v.11: silaha özgü ışın biçimi; zayıf cihazda (kalite otomatiği çözünürlüğü düşürdüyse) efekt yoğunluğu yarıya iner */
@@ -4136,7 +4245,7 @@ function boom(p, size = 1, col = 0xffa040) {
 }
 function smoke(p, size = 1, life = 5, col = 0xcfd6dd) { ptInit(); const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: PT.stex, color: col, transparent: true, opacity: 0, depthWrite: false })); m.position.copy(p); m.scale.setScalar(size); GFX.world.add(m); PT.smoke.push({ m, t: 0, life, s: size, v: new THREE.Vector3(rand(-0.1, 0.1), rand(0.05, 0.2), rand(-0.1, 0.1)) }); }
 function ptTick(dt) {
-  if (!PT.pts) return; let any = false;
+  envTick(dt); if (!PT.pts) return; let any = false;
   for (let i = 0; i < PT.n; i++) if (PT.life[i] > 0) { PT.life[i] -= dt; const v = PT.vel[i]; v.y -= 4 * dt; PT.pos[i * 3] += v.x * dt; PT.pos[i * 3 + 1] += v.y * dt; PT.pos[i * 3 + 2] += v.z * dt; if (PT.life[i] <= 0) PT.pos[i * 3 + 1] = -999; else if (PT.life[i] < 0.2) { PT.col[i * 3] *= 0.9; PT.col[i * 3 + 1] *= 0.9; PT.col[i * 3 + 2] *= 0.9; } any = true; }
   if (any) { PT.pts.geometry.attributes.position.needsUpdate = true; PT.pts.geometry.attributes.color.needsUpdate = true; }
   for (let i = PT.booms.length - 1; i >= 0; i--) { const b = PT.booms[i]; b.t += dt; const k = b.t / 0.35; b.m.scale.setScalar(b.s * (0.3 + k * 1.6)); b.m.material.opacity = Math.max(0, 0.9 * (1 - k)); if (k >= 1) { GFX.world.remove(b.m); b.m.geometry.dispose(); b.m.material.dispose(); PT.booms.splice(i, 1); } }
@@ -4200,6 +4309,52 @@ function mkNade(kind) {
     add(new THREE.CylinderGeometry(0.014, 0.018, 0.024, 10), S({ color: 0x8a939c, metalness: 0.85, roughness: 0.3 }), 0, 0.062, 0); add(new THREE.BoxGeometry(0.012, 0.075, 0.004), S({ color: 0x9aa3ab, metalness: 0.85, roughness: 0.3 }), 0, 0.03, 0.04).rotation.x = -0.35; add(new THREE.TorusGeometry(0.011, 0.002, 5, 12), S({ color: 0xc9ced3, metalness: 0.9, roughness: 0.25 }), 0.022, 0.066, 0); }
   return g;
 }
+
+/* ================= v.14: AR GERÇEKÇİLİĞİ VE BELLEK TEMİZLİĞİ =================
+   ORTAM IŞIĞINA UYUM: görüntünün ortalama parlaklığı ve rengi okunur (kişi algılamanın zaten aldığı küçük görüntüden; o kapalıysa 2,4 saniyede
+   bir 8×8 piksellik kendi örneğiyle); sanal nesnelerin
+   (dronlar, ganimetler, bombalar, eldeki silah) ışığı buna yaklaştırılır. Karanlık odada sanal nesneler parlak kalıp "yapıştırılmış"
+   görünmez; sıcak ışıkta sıcak, soğuk ışıkta soğuk tonlanır. Yalnız görüntüyü OKUR: kameranın açılmasına, kişi algılamaya, renk
+   tanıtmaya ve gerçek görüntünün kendisine dokunmaz. Ayarlardan kapatılabilir (SV.set.env). */
+const ENV = { t: 0, k: 1, rgb: [1, 1, 1], tl: null, tc: [1, 1, 1], raw: null, n: 0, cv: null, cx: null, base: null };
+function envSample() {
+  /* 1) kişi algılama çalışıyorsa onun zaten belleğe aldığı küçültülmüş görüntü kullanılır: kameraya ek erişim yok, ek bekleme yok */
+  const im = DET.img, N = DET.N; if (im && N && DET.run && !DET.off && nowS() - DET.t < 2 && im.length >= N * N * 4) { let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < im.length; i += 164) { r += im[i]; g += im[i + 1]; b += im[i + 2]; n++; } const k = n * 255 * (CAM.bright || 1); ENV.raw = [r / k, g / k, b / k]; ENV.n++; ENV.src = "algi"; return true; }
+  /* 2) algılama kapalıysa (tek kişilik modlar) görüntüden 8×8 piksellik kendi örneği alınır; seyrek: 2,4 saniyede bir */
+  if (nowS() - (ENV.own || -9) < 2.4) return false; ENV.own = nowS(); ENV.src = "kamera";
+  const v = CAM.video; if (!v || !CAM.on || v.readyState < 2) return false;
+  try { if (!ENV.cv) { ENV.cv = document.createElement("canvas"); ENV.cv.width = ENV.cv.height = 8; ENV.cx = ENV.cv.getContext("2d", { willReadFrequently: true }); }
+    ENV.cx.drawImage(v, 0, 0, 8, 8); const d = ENV.cx.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const n = d.length / 4 * 255; ENV.raw = [r / n, g / n, b / n]; ENV.n++; return true; } catch (e) { return false; }
+}
+/* raw: kameranın ortalama rengi [k, y, m] 0–1 → hedef ışık çarpanı (0,35–1,15) ve hafif renk tonu (±%14) */
+function envApply(raw) { const lum = raw[0] * 0.3 + raw[1] * 0.59 + raw[2] * 0.11, m = Math.max(0.04, (raw[0] + raw[1] + raw[2]) / 3);
+  ENV.tl = clamp(0.3 + lum * 1.45, 0.35, 1.15); ENV.tc = [clamp(raw[0] / m, 0.86, 1.14), clamp(raw[1] / m, 0.9, 1.1), clamp(raw[2] / m, 0.86, 1.14)]; }
+function envSet() { if (!ENV.base) return; GFX.world.environmentIntensity = ENV.k; GFX.vm.environmentIntensity = 1 + (ENV.k - 1) * 0.45;   /* yansıma ışığı da aynı oranda */
+  for (let j = 0; j < ENV.base.length; j++) { const B = ENV.base[j], vm = j >= 3, k = vm ? 1 + (ENV.k - 1) * 0.45 : ENV.k, t = vm ? 0.4 : 1;   /* eldeki silah daha az etkilenir: her ışıkta okunur kalmalı */
+    B.L.intensity = B.i * k; B.L.color.setRGB(B.c.r * (1 + (ENV.rgb[0] - 1) * t), B.c.g * (1 + (ENV.rgb[1] - 1) * t), B.c.b * (1 + (ENV.rgb[2] - 1) * t)); } }
+function envTick(dt) {
+  if (!GFX.amb) return; if (!ENV.base) ENV.base = [GFX.amb, GFX.sun, GFX.fill, GFX.vamb, GFX.vsun, GFX.vfill].map(L => ({ L, i: L.intensity, c: L.color.clone() }));
+  const on = SV.set.env !== false; ENV.t -= dt; if (ENV.t <= 0) { ENV.t = 0.6; if (!on) { ENV.tl = 1; ENV.tc = [1, 1, 1]; } else if (envSample()) envApply(ENV.raw); }
+  if (ENV.tl == null) return; const a = Math.min(1, dt * 2.2); ENV.k += (ENV.tl - ENV.k) * a; for (let i = 0; i < 3; i++) ENV.rgb[i] += (ENV.tc[i] - ENV.rgb[i]) * a; envSet();
+}
+/* oyundan çıkınca ışıklar ilk değerine döner (menüdeki silah vitrini ortam ışığından etkilenmez) */
+function envReset() { ENV.k = 1; ENV.rgb = [1, 1, 1]; ENV.tl = null; ENV.t = 0; envSet(); }
+/* BELLEK TEMİZLİĞİ: dron, patron, yük, ganimet ve bomba modelleri her seferinde yeni geometriyle kurulur. Sahneden kaldırıldıklarında
+   geometrileri ve kendilerine ait malzemeleri GPU belleğinden bırakılır. Ortak malzemeler (dron gövde seti, silah malzemeleri, el) ve
+   bütün dokular korunur. Kaldırma hangi işlevden yapılırsa yapılsın çalışır: sahne kökünün "remove"u sarılır, oyun kurallarına dokunulmaz. */
+function gfxKeep() { const keep = new Set(), add = v => { if (!v) return; if (v.isMaterial) keep.add(v); else if (typeof v === "object" && !v.isTexture) for (const j in v) if (v[j] && v[j].isMaterial) keep.add(v[j]); };
+  for (const k in HANDM) add(HANDM[k]); for (const k in DM) add(DM[k]); for (const k in MATC) add(MATC[k]); return keep; }
+function gfxFree(obj) { if (!obj || !obj.traverse) return 0; const keep = gfxKeep(), done = new Set(); let n = 0; const mat = m => { if (m && m.isMaterial && !keep.has(m) && !done.has(m)) { done.add(m); m.dispose(); } };
+  obj.traverse(o => { if (o.geometry && !o.isSprite) { o.geometry.dispose(); n++; } if (Array.isArray(o.material)) o.material.forEach(mat); else mat(o.material); }); GFX.freed = (GFX.freed || 0) + n; return n; }
+function gfxOwnWrap() { if (GFX.ownW || !GFX.world || !GFX.vm) return; GFX.ownW = 1;
+  for (const R of [GFX.world, GFX.vm]) { const rm = R.remove; R.remove = function () { for (let i = 0; i < arguments.length; i++) { const o = arguments[i]; if (o && o.userData && o.userData.own && o.parent === this) gfxFree(o); } return rm.apply(this, arguments); }; } }
+function gfxOwn(g) { if (g && g.userData) g.userData.own = 1; gfxOwnWrap(); return g; }
+{ const wrap = f => function () { return gfxOwn(f.apply(this, arguments)); };
+  mkDrone = wrap(mkDrone); mkBoss = wrap(mkBoss); mkOrb = wrap(mkOrb); mkMissile = wrap(mkMissile); mkNade = wrap(mkNade);
+  /* ganimet: kolay bulunsun diye üstünde ince bir ışık sütunu (çocuklar için de okunur); model ve toplama kuralı aynı */
+  const pk0 = mkPickup; mkPickup = function (kind) { const g = pk0.apply(this, arguments), col = kind === "can" ? 0x4dff88 : 0xffc23a;
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.02, 0.9, 6, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); b.position.y = 0.52; g.add(b); g.userData.beacon = b; return gfxOwn(g); }; }
 
 /* =====================================================================
    OSEA ARENA — AĞ: 1 kurucu + 5 misafire kadar.
@@ -4557,7 +4712,7 @@ function nadeTargets(n) {
 function nadeTell2(n) { if (G.mode !== "ffa" && G.mode !== "takim") return; const ids = nadeTargets(n); if (!ids.length) return; n.told.push(...ids); const m = { t: "nd", mid: G.mid, sid: G.myId, nid: n.nid, k: n.k, fuse: Math.max(0.2, n.fuse - n.t), to: ids }; if (NET.isHost) hostNade(G.myId, m); else netToHost(m); }
 function nadeTick(dt) {
   for (let i = G.nades.length - 1; i >= 0; i--) { const n = G.nades[i]; n.t += dt;
-    if (n.rk) { const k = clamp(n.t / n.fuse, 0, 1), d = lerp(0.8, n.d1, k * (0.55 + 0.45 * k)); n.rk.position.copy(n.dir).multiplyScalar(d); n.rk.lookAt(_a.copy(n.dir).multiplyScalar(d + 2)); n.trT -= dt; if (n.trT <= 0) { n.trT = 0.022; fxSprite(PT.dtex, n.rk.position, { c0: 0xf0f0f0, c1: 0x8a8a8a, s0: 0.1, s1: 0.5 + rand(0.25), life: 0.8 + rand(0.5), in: 0.08, out: 1.2, op: 0.55, ease: 2.2, v: new THREE.Vector3(rand(-0.1, 0.1), rand(0.03, 0.18), rand(-0.1, 0.1)) }); if (SV.set.flash) fxSprite(PT.tex, n.rk.position, { c0: 0xffc061, c1: 0xff5a14, s0: 0.3, s1: 0.08, life: 0.09, in: 0.2, op: 0.9, add: 1 }); } }
+    if (n.rk) { const k = clamp(n.t / n.fuse, 0, 1), d = lerp(0.8, n.d1, k * (0.55 + 0.45 * k)); n.rk.position.copy(n.dir).multiplyScalar(d); n.rk.lookAt(_a.copy(n.dir).multiplyScalar(d + 2)); n.trT -= dt; if (n.trT <= 0) { n.trT = (GFX.q || 1) < 0.8 ? 0.05 : 0.022;   /* v.19: düşük kalitede yükün duman izi seyrek (yalnız görsel; uçuş süresi ve patlama aynı) */ fxSprite(PT.dtex, n.rk.position, { c0: 0xf0f0f0, c1: 0x8a8a8a, s0: 0.1, s1: 0.5 + rand(0.25), life: 0.8 + rand(0.5), in: 0.08, out: 1.2, op: 0.55, ease: 2.2, v: new THREE.Vector3(rand(-0.1, 0.1), rand(0.03, 0.18), rand(-0.1, 0.1)) }); if (SV.set.flash) fxSprite(PT.tex, n.rk.position, { c0: 0xffc061, c1: 0xff5a14, s0: 0.3, s1: 0.08, life: 0.09, in: 0.2, op: 0.9, add: 1 }); } }
     if (n.told && n.t < n.fuse - 0.5) { n.tellT += dt; if (n.tellT > 0.35) { n.tellT = 0; nadeTell2(n); } }
     if (n.m) { const k = clamp(n.t / n.fly, 0, 1); aimRay(dirToAim(n.dir) || [0, -GFX.h], _fw).multiplyScalar(lerp(0.4, 5, k)); n.m.position.set(lerp(0.12, _fw.x, k), lerp(-0.12, _fw.y, k) + Math.sin(k * Math.PI) * 0.25, lerp(-0.3, _fw.z, k)); n.m.scale.setScalar(lerp(1, 0.25, k)); n.m.rotation.x += dt * 11; n.m.rotation.z += dt * 4; if (k >= 1) { GFX.vm.remove(n.m); n.m = null; if (G.mode !== "solo" && n.k !== "roket") smoke(_a.copy(n.dir).multiplyScalar(4), 0.25, 0.4, 0x888888); } }
     if (n.t >= n.fuse) { G.nades.splice(i, 1); if (n.m) GFX.vm.remove(n.m); if (n.rk) GFX.world.remove(n.rk); nadeBlow(n); } }
@@ -4624,8 +4779,28 @@ function alanTick(dt) { }
 const TEAM = [{ n: "TURUNCU", c: "#ff8a1e" }, { n: "MAVİ", c: "#3ea6ff" }];
 /* renk tanıtımı 6 saat geçerli: üstünü değiştirmiş birinin eski rengiyle "vurulamaz" kalmaması için */
 function sigFresh() { return !!(SV.sig && SV.sigT && Date.now() - SV.sigT < 6 * 3600e3); }
-function myCard() { const r = rankOf(SV.xp); return { name: (SV.name || "Oyuncu").slice(0, 12), lv: r.lv, kart: SV.kart, amb: SV.amblem, sig: sigFresh() ? SV.sig : null }; }
+/* sekme belirteci: sayfa yenilense de aynı sekmede aynı kalır (sessionStorage); başka sekmede farklıdır */
+function tabId() { if (G.tid) return G.tid; let t = ""; try { t = sessionStorage.getItem("osea_tab") || ""; if (!/^[A-Z0-9]{6}$/.test(t)) { t = rid(6, 1); sessionStorage.setItem("osea_tab", t); } } catch (e) { t = rid(6, 1); } return G.tid = t; }
+function myCard() { const r = rankOf(SV.xp); if (!SV.cid) { SV.cid = rid(10, 1); persist(); }   /* v.12 cihaz belirteci: rastgele, kişisel bilgi içermez; yeniden katılınca kurucunun eski kaydı tanıyıp kaldırması için */
+  return { name: (SV.name || "Oyuncu").slice(0, 12), lv: r.lv, kart: SV.kart, amb: SV.amblem, sig: sigFresh() ? SV.sig : null, cid: SV.cid, tid: tabId() }; }
 function plNew(id, c) { return { id, name: c.name || "Oyuncu", lv: c.lv || 0, kart: c.kart || "celik", amb: c.amb || "nisan", sig: c.sig || null, team: 0, ready: false, hp: HP_MAX, ar: 0, lives: 0, alive: false, k: 0, d: 0, sh: 0, resp: 0, out: false }; }
+/* v.12 lobi (yalnız kurucu, yalnız lobide): oyuncuyu takıma al / takımları dengele. Takımı değişen misafirin "hazır"ı sıfırlanır ki maç yanlış takımla başlamasın */
+function lobbyOpen() { return NET.isHost && (G.state === "lobi" || G.state === "end"); }
+function lobbyTeamSet(id, team) { if (!lobbyOpen() || G.mode !== "takim" || (team !== 0 && team !== 1)) return false; const p = G.PL[id]; if (!p || p.team === team) return false; p.team = team; if (id !== G.myId) p.ready = false; lobbySync(); return true; }
+function lobbyBalance() { if (!lobbyOpen() || G.mode !== "takim") return false; let ch = false; G.order.forEach((id, i) => { const p = G.PL[id], t = i % 2; if (p && p.team !== t) { p.team = t; if (id !== G.myId) p.ready = false; ch = true; } }); if (ch) lobbySync(); return ch; }
+/* v.12 lobi bekçisi (kurucuda, ileti işlenmeden ÖNCE çalışır; kurucunun hasar doğrulamalarına dokunmaz, onların önünde durur):
+   1) maç sürerken lobi değişikliği (takım, hazır, ad, renk) kabul edilmez   2) aynı cihaz yeniden katılırsa eski kaydı kaldırılır: oyuncu listede iki kez görünmez */
+function lobbyGuard(from, o) {
+  if (!o || typeof o !== "object") return false;
+  if (o.t === "upd" && G.state !== "lobi" && G.state !== "end") { G.lobRej = (G.lobRej || 0) + 1; return false; }
+  if (o.t === "hi" && (G.state === "lobi" || G.state === "end")) { const C = G.cids || (G.cids = {}); for (const k in C) if (!G.PL[k]) delete C[k];
+    if (typeof o.cid === "string" && o.cid.length >= 6 && o.cid.length <= 24) { const tid = typeof o.tid === "string" && o.tid.length === 6 ? o.tid : "";
+      for (const id of G.order.slice()) { const c = C[id]; if (id === from || id === G.myId || !c || c.c !== o.cid) continue; const L = NET.links.get(id), quiet = !L || !L.open || (typeof L.seen === "number" && nowS() - L.seen > 6.5);   /* son ileti zamanı bilinmiyorsa "sessiz" sayma */
+        if (!(tid && c.t === tid) && !quiet) continue;                                                              /* aynı cihazın başka bir sekmesi ve bağlantısı canlı: ayrı oyuncu say */
+        const p = G.PL[id]; if (L) linkDrop(L, true); delete G.PL[id]; delete C[id]; G.order = G.order.filter(x => x !== id); if (p) feed(p.name + " yeniden bağlandı"); }
+      C[from] = { c: o.cid, t: tid }; } }
+  return true;
+}
 function teamBalance() { let a = 0, b = 0; for (const id of G.order) { const p = G.PL[id]; if (p.team === 0) a++; else b++; } return a <= b ? 0 : 1; }
 function lobbyPack() { return { t: "lobby", v: PROTO, mode: G.mode, rules: G.rules, order: G.order, pl: G.order.map(id => { const p = G.PL[id]; return [id, p.name, p.lv, p.kart, p.amb, p.sig, p.team, p.ready ? 1 : 0]; }), state: G.state, score: G.score, round: G.round }; }
 function lobbySync() { if (NET.isHost) netBroadcast(lobbyPack()); recSetup(); uiLobby && uiLobby(); }
@@ -4636,11 +4811,39 @@ function recSimilar() { const out = [], C = REC.cands; for (let i = 0; i < C.len
 async function roomHost(mode) { G.mode = mode; G.PL = {}; G.order = []; G.score = [0, 0]; G.round = 0; const code = await netHost(); SV.room = code; persist(); G.myId = NET.myId; const p = plNew(G.myId, myCard()); G.PL[G.myId] = p; G.order.push(G.myId); p.ready = true; G.state = "lobi"; netHooks(); recSetup(); return code; }
 async function roomJoin(code) { await netJoin(code); G.myId = NET.myId; G.PL = {}; G.order = []; netHooks(); G.state = "lobi"; netToHost(Object.assign({ t: "hi", v: PROTO }, myCard())); }
 function roomLeave() { netClose(); G.state = "menu"; G.mode = "menu"; G.PL = {}; G.order = []; REC.on = false; }
+/* ================= v.17: İLETİ DENETİMİ =================
+   Ağdan gelen her ileti, oyun kurallarına ulaşmadan önce buradan geçer. Reddedilen ileti hiçbir işleve verilmez; nedeni NET.bad sayacına yazılır.
+   tur     : o yönde beklenmeyen ileti türü (ör. misafirin kurucuya "end" ya da "start" yollaması; kurucunun misafire "hit" yollaması)
+   gonderen: misafire kurucudan başka bir kimlikten gelen ileti
+   bicim   : nesne olmayan ileti, çok derin / çok büyük yapı, sonlu olmayan sayı, aşırı uzun metin ya da anahtar
+   boyut   : türüne göre beklenenden büyük ileti
+   alan    : zorunlu alanın türü yanlış (renk imzası sayı dizisi değil, hasar sayı değil, ad metin değil…)
+   hiz     : bir oyuncudan saniyede 45'ten çok ileti (kısa süreli 90'a kadar patlamaya izin verilir; en hızlı silah saniyede 15 atış yapar)
+   SINIR: bu denetim bozuk ve taşkın iletileri durdurur. İletiyi kimin yolladığını KANITLAMAZ: oyunun bağımsız sunucusu yoktur, iletiler imzasızdır;
+   oda kodunu bilen ve iletileri elle üreten biri kurucu ya da başka oyuncu adına ileti yollayabilir. Hasarın geçerliliği yine kurucudaki
+   v.9 denetimlerinden (maç kimliği, hedef, takım, yineleme, hız, hasar üst sınırı) geçer; onlar burada değişmedi. */
+const MSG_MAX = { host: { hi: 6000, upd: 6000, hit: 700, fx: 700, heal: 400, arm: 400, nd: 900, ndb: 500 },
+  cli: { lobby: 60000, start: 16000, st: 16000, ev: 3000, fx: 900, rend: 900, end: 6000, ndin: 900, ndx: 500, ndok: 400, ndno: 400, no: 900 } };
+function msgShape(v, depth, B) { if (v == null) return true; const t = typeof v; if (t === "number") return isFinite(v); if (t === "string") return v.length <= 600; if (t === "boolean") return true; if (t !== "object" || depth > 6) return false;
+  if (Array.isArray(v)) { if (v.length > 600) return false; for (let i = 0; i < v.length; i++) if (--B.n < 0 || !msgShape(v[i], depth + 1, B)) return false; return true; }
+  let n = 0; for (const k in v) if (++n > 80 || k.length > 32 || --B.n < 0 || !msgShape(v[k], depth + 1, B)) return false; return true; }
+function msgGuard(from, o, host) {
+  const B = NET.bad || (NET.bad = {}), bad = why => { B[why] = (B[why] || 0) + 1; B.son = why + ":" + (o && typeof o.t === "string" ? o.t.slice(0, 8) : "?"); return false; };
+  if (!o || typeof o !== "object" || Array.isArray(o)) return bad("bicim"); if (typeof o.t !== "string" || o.t.length > 8) return bad("tur");
+  const lim = (host ? MSG_MAX.host : MSG_MAX.cli)[o.t]; if (!lim) return bad("tur"); if (!host && from !== NET.hostId) return bad("gonderen");
+  if (!msgShape(o, 0, { n: 4000 })) return bad("bicim"); let size = 0; try { size = JSON.stringify(o).length; } catch (e) { return bad("bicim"); } if (size > lim) return bad("boyut");
+  if (host) { const R = NET.rate || (NET.rate = {}), now = nowS(), r = R[from] || (R[from] = { n: 90, t: now }); r.n = Math.min(90, r.n + Math.max(0, now - r.t) * 45); r.t = now; if (r.n < 1) return bad("hiz"); r.n -= 1;
+    const str = (x, m) => x === undefined || x === null || (typeof x === "string" && x.length <= m), num = x => typeof x === "number";
+    const cur = o.t !== "hi" || o.v === PROTO;                                                                    /* başka sürümün katılma isteği: alan denetimi yapılmaz, kurucu "sürümler farklı" yanıtını verir */
+    if (cur && (o.t === "hi" || o.t === "upd")) { if (o.sig !== undefined && o.sig !== null && !(Array.isArray(o.sig) && o.sig.length <= 128 && o.sig.every(x => typeof x === "number" && x >= 0 && x <= 1.001))) return bad("alan"); if (!str(o.name, 40) || !str(o.kart, 24) || !str(o.amb, 24) || !str(o.cid, 24) || !str(o.tid, 12)) return bad("alan"); if (o.team !== undefined && o.team !== 0 && o.team !== 1) return bad("alan"); }
+    if (o.t === "hit" && !(typeof o.mid === "string" && typeof o.to === "string" && typeof o.shot === "string" && typeof o.w === "string" && num(o.d) && o.d >= 0 && o.d <= 1000 && o.mid.length <= 24 && o.to.length <= 64 && o.shot.length <= 40 && o.w.length <= 24)) return bad("alan"); }
+  return true;
+}
 function netHooks() {
-  NET.onMsg = (from, o) => { try { NET.isHost ? hostMsg(from, o) : cliMsg(o); } catch (e) { console.warn("ileti", e); } };
+  NET.onMsg = (from, o) => { try { if (!msgGuard(from, o, NET.isHost)) return; if (NET.isHost) { if (lobbyGuard(from, o)) hostMsg(from, o); } else cliMsg(o); } catch (e) { const B = NET.bad || (NET.bad = {}); B.hata = (B.hata || 0) + 1; console.warn("ileti", e); } };   /* v.17: önce ileti denetimi; işlenirken hata veren ileti de sayılır, oyun durmaz */
   NET.onJoin = id => { };
-  NET.onLeave = id => { if (!NET.isHost) return; const p = G.PL[id]; if (!p) return; delete G.PL[id]; G.order = G.order.filter(x => x !== id); feed(p.name + " ayrıldı"); netBroadcast({ t: "ev", k: "left", n: p.name }); lobbySync(); if (G.state === "play" || G.state === "count") { hostState(); hostCheckEnd(); } };
-  NET.onLost = () => { toast("Kurucuyla bağlantı koptu"); matchAbort(); };
+  NET.onLeave = id => { if (!NET.isHost) return; const p = G.PL[id]; if (!p) return; delete G.PL[id]; G.order = G.order.filter(x => x !== id); feed(p.name + " ayrıldı"); toast(p.name + " odadan ayrıldı ya da bağlantısı koptu", 2600); netBroadcast({ t: "ev", k: "left", n: p.name }); lobbySync(); if (G.state === "play" || G.state === "count") { hostState(); hostCheckEnd(); } };
+  NET.onLost = () => { const st = G.state, code = NET.code, md = G.mode; toast("Kurucuyla bağlantı koptu"); matchAbort(); if (typeof uiLost === "function") uiLost(st, code, md); };   /* v.12: açık uyarı penceresi; kurucu devri yapılmaz */
 }
 function hostMsg(from, o) {
   if (o.t === "hi") { if (G.PL[from]) return; if (o.v !== PROTO) { netSendTo(from, { t: "no", why: "Sürümler farklı. Herkes sayfayı yenileyip aynı sürümü (" + VER + ") açmalı." }); return; } const lim = G.mode === "ffa" ? 4 : 6; if (G.order.length >= lim || (G.state !== "lobi" && G.state !== "end")) { netSendTo(from, { t: "no", why: G.order.length >= lim ? "Oda dolu (en fazla " + lim + " oyuncu)" : "Maç sürüyor; bitince yeniden dene" }); return; } const p = plNew(from, o); p.team = teamBalance(); G.PL[from] = p; G.order.push(from); feed(p.name + " katıldı"); lobbySync(); return; }
@@ -4794,10 +4997,17 @@ function cliState(o) {
 function cliEv(o) { if (o.k === "kill") { const a = G.PL[o.by], b = G.PL[o.to]; const wn = WBY[o.w] ? WBY[o.w].n : GBY[o.w] ? GBY[o.w].n : o.w === "dron" ? "Yardımcı Dron" : ""; feed((a ? a.name : "?") + "  ▸  " + (b ? b.name : "?") + (o.h ? "  (baş)" : "") + (wn ? "  · " + wn : ""), o.by === G.myId ? "#ffcf3a" : o.to === G.myId ? "#ff6b5e" : "#e9eef5"); if (o.by === G.myId) { sfx("kill"); SV.st.k++; G.killT = G.t; G.killN = b ? b.name : ""; } } else if (o.k === "left") feed(o.n + " ayrıldı"); }
 function cliRoundEnd(o) { G.score = o.score; G.state = "rend"; G.rendTeam = o.team; if (!NET.isHost) G.tEnd = G.t + 5; G.fire = false; G.adsBtn = false; sfx(o.team === (G.PL[G.myId] || {}).team ? "win" : "lose"); music(null); }
 function cliEnd(o) {
+  if (!o || !o.mid || o.mid !== G.mid || G.endMid === o.mid) { G.endRej = (G.endRej || 0) + 1; return; }            /* v.13: yalnız içinde bulunulan maçın bitişi işlenir, o da bir kez; başka / eski maç kimliği ya da yinelenen bitiş iletisi yok sayılır */
+  G.endMid = o.mid;
   G.state = "end"; G.fire = false; G.adsBtn = false; music(null); const me = G.PL[G.myId] || {}; const won = G.mode === "ffa" ? o.win === G.myId : o.team === me.team, draw = G.mode === "takim" && o.team < 0; sfx(won ? "win" : "lose");
-  const m = G.me || meNew(), xp = 60 + m.k * 25 + m.hs * 10 + (won ? 90 : draw ? 40 : 0), coins = 40 + m.k * 12 + (won ? 70 : draw ? 30 : 0);
-  SV.st.m++; if (won) SV.st.w++; SV.coins += coins; const cr = earnCrate(), ups = addXP(xp); SV.hist.unshift({ d: dayKey(), mode: G.mode, won: won ? 1 : draw ? 2 : 0, k: m.k, dth: m.d, n: G.order.length }); SV.hist.length = Math.min(SV.hist.length, 20); persist();
-  G.endInfo = { won, draw, win: o.win, team: o.team, score: o.score, tab: o.tab, xp, coins, crate: cr, ups, acc: m.shots ? Math.min(1, m.hits / m.shots) : 0, hs: m.hs, dmg: m.dmg }; uiMatchEnd && uiMatchEnd();
+  const m = G.me || meNew(), fresh = rewOnce(o && o.mid);                                                             /* her maçın ödülü bir kez: maç kimliği kayıtta varsa ödül ve istatistik işlenmez */
+  const hsV = Math.min(m.hs || 0, m.vbas || 0);                                                                         /* baş vuruşu payı: kurucunun onayladığı sayıyı aşamaz */
+  const xp = fresh ? 60 + m.k * 25 + hsV * 10 + (won ? 90 : draw ? 40 : 0) : 0, coins = fresh ? 40 + m.k * 12 + (won ? 70 : draw ? 30 : 0) : 0; let cr = -2, ups = [], pg = null;
+  if (fresh) { SV.st.m++; if (won) SV.st.w++; SV.coins += coins; cr = earnCrate(); ups = addXP(xp); SV.hist.unshift({ d: dayKey(), mode: G.mode, won: won ? 1 : draw ? 2 : 0, k: m.k, dth: m.d, n: G.order.length }); SV.hist.length = Math.min(SV.hist.length, 20);
+    /* görev ve başarım ilerlemesi yalnız burada, kurucunun bildirdiği sonuçtan ve kurucu onaylı isabetlerden işlenir */
+    pg = progApply({ pvp: 1, mac: 1, galip: won ? 1 : 0, takim: G.mode === "takim" ? 1 : 0, hit: m.vhit || 0, bas: m.vbas || 0, silah: Object.keys(m.vw || {}) }); ups = ups.concat(pg.ups); }
+  persist();
+  G.endInfo = { won, draw, win: o.win, team: o.team, score: o.score, tab: o.tab, xp, coins, crate: cr, ups, prog: pg, acc: m.shots ? Math.min(1, (m.vhit || 0) / m.shots) : 0, hs: hsV, dmg: m.dmg, vhit: m.vhit || 0, miss: Math.max(0, m.shots - (m.vhit || 0)), again: !fresh }; uiMatchEnd && uiMatchEnd();
 }
 function matchAbort() { netClose(); camStop(); detRun(false); SOLO.train = null; UI.tryW = null; music("menu"); G.state = "menu"; G.mode = "menu"; G.PL = {}; G.order = []; REC.on = false; soloClear && soloClear(); uiMenu && uiMenu(); }
 
@@ -4831,7 +5041,7 @@ function camYaw() { _sf.set(0, 0, -1).applyQuaternion(ORI.q); return Math.atan2(
 function soloBanner(s, t = 2.6) { SOLO.banner = s; SOLO.bannerT = t; }
 function soloClear() { for (const e of SOLO.ents) GFX.world.remove(e.g); for (const s of SOLO.shots) GFX.world.remove(s.g); for (const p of SOLO.picks) GFX.world.remove(p.g); if (SOLO.beam) SOLO.beam.visible = false; SOLO.ents.length = SOLO.shots.length = SOLO.picks.length = SOLO.queue.length = 0; ptClear(); }
 function soloStart(dif) {
-  G.mode = "solo"; SOLO.train = null; SOLO.dif = DIFS[dif] ? dif : DIFS[SV.set.dif] ? SV.set.dif : "normal"; G.me = meNew(); G.stats = { t0: nowS() }; loadoutApply(); soloClear(); Object.assign(SOLO, { wave: 0, kills: 0, coins: 0, blind: 0, breakT: 3.2, spawnT: 0, t: 0, bossN: 0, over: false, twinT: 0, yaw0: camYaw() });
+  G.mode = "solo"; SOLO.train = null; SOLO.dif = DIFS[dif] ? dif : DIFS[SV.set.dif] ? SV.set.dif : "normal"; G.me = meNew(); G.stats = { t0: nowS() }; loadoutApply(); soloClear(); Object.assign(SOLO, { wave: 0, kills: 0, coins: 0, blind: 0, breakT: 3.2, spawnT: 0, t: 0, bossN: 0, over: false, twinT: 0, yaw0: camYaw(), kind: null });
   G.state = "play"; G.feed.length = 0; G.endInfo = null; G.fx.flash = G.fx.fog = G.fx.stun = G.fx.regen = 0; soloBanner("HAZIR OL", 3); music("savas");
   if (!SOLO.beam) { const g = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true); g.rotateX(Math.PI / 2); g.translate(0, 0, 0.5); SOLO.beam = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xff3020, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); SOLO.beam.frustumCulled = false; SOLO.beam.visible = false; GFX.world.add(SOLO.beam); }
 }
@@ -4897,6 +5107,7 @@ function soloTick(dt) {
   if (SOLO.over) return; SOLO.t += dt; if (SOLO.bannerT > 0) SOLO.bannerT -= dt; if (SOLO.blind > 0) SOLO.blind -= dt; const n = SOLO.wave, me = G.me;
   /* dalga akışı */
   if (SOLO.train) trainTick(dt);
+  else if (SOLO.kind) kindTick(dt);                                                                                   /* v.13: Hayatta Kalma / Zamanlı Mücadele kendi akışını yürütür (dalga ve patron yok) */
   else if (SOLO.breakT > 0) { SOLO.breakT -= dt; if (SOLO.breakT <= 0) waveStart(n + 1); }
   else if (SOLO.queue.length) { SOLO.spawnT -= dt; const maxC = Math.min(3 + Math.floor(n / 2), 8); if (SOLO.spawnT <= 0 && SOLO.ents.filter(e => e.alive).length < maxC) { const q = SOLO.queue.shift(), arc = Math.min(Math.PI, 0.7 + n * 0.22); entNew(q.t, camYaw() + rand(-arc, arc), false, q.hpK); SOLO.spawnT = rand(0.7, 1.6) * Math.max(0.45, 1 - n * 0.03); } }
   else if (n > 0 && !SOLO.ents.some(e => e.alive)) { SOLO.breakT = 4; me.hp = Math.min(HP_MAX, me.hp + Math.round((n % 5 === 0 ? 40 : 20) * DK().heal)); soloBestD()[SOLO.dif] = Math.max(soloBestD()[SOLO.dif] || 0, n); gearRefill(true); for (const w of G.wp) if (w.relT < 0) w.ammo = w.st.mag; soloBanner("DALGA " + n + " TAMAM", 2.4); sfx("pick"); SV.st.soloBest = Math.max(SV.st.soloBest, n); }
@@ -4923,10 +5134,10 @@ function soloTick(dt) {
     if (s.pos.length() < 0.5) { shotKill(s, false); if (s.dodged) soloDodged(s.g.position); else { sparks(s.pos, 12, 0xff5030, 2, 0.3); playerHit(s.dmg, s.pos, s.web); } if (SOLO.over) return; } }
   /* ganimet */
   for (let i = SOLO.picks.length - 1; i >= 0; i--) { const p = SOLO.picks[i]; p.t += dt; p.g.rotation.y += dt * 3; if (p.t > 0.7) { const d = p.pos.length(); p.pos.multiplyScalar(Math.max(0, d - (3 + p.t * 6) * dt) / d); p.g.position.copy(p.pos); if (d < 0.6) { GFX.world.remove(p.g); SOLO.picks.splice(i, 1); if (p.kind === "can") { me.hp = Math.min(HP_MAX, me.hp + p.v); sfx("heal"); feed("+" + p.v + " can", "#7dffa8"); } else { SOLO.coins += p.v; sfx("coin"); } } } }
-  if (me.hp <= 0) soloEnd();
+  if (me.hp <= 0) { if (SOLO.kind) kindEnd(); else soloEnd(); }
 }
 function droneAct(e, D, dt) {
-  if (D.atk === "ram") return; if (SOLO.train && !SOLO.train.fire) return;                    /* antrenmanda "dronlar ateş etmesin" seçiliyse yalnız hedef olurlar */
+  if (D.atk === "ram") return; if (SOLO.train && !SOLO.train.fire) return; if (SOLO.kind === "zaman") return;       /* Zamanlı Mücadele'de dronlar yalnız hedeftir */                    /* antrenmanda "dronlar ateş etmesin" seçiliyse yalnız hedef olurlar */
   const n = SOLO.wave;
   if (e.chg > 0) { e.chg -= dt; if (e.atkK === "beam") { corePos(e, _sc); if (e.U.tip) e.U.tip.getWorldPosition(_sc); const b = SOLO.beam; b.visible = true; b.position.copy(_sc); b.lookAt(0, -0.15, 0); const w = 0.006 + 0.02 * (1 - e.chg / D.chg); b.scale.set(w, w, _sc.length()); b.material.opacity = 0.35 + 0.5 * (1 - e.chg / D.chg); }
     if (e.chg <= 0) { if (D.atk === "orb") { corePos(e, _sc); orbFire(_sc, D.dmg + Math.floor(n / 4), { sp: (4 + n * 0.05) * DK().sp }); sfx("zap"); } else if (D.atk === "burst") { e.b = 3; e.a = 0; } else if (D.atk === "beam") { SOLO.beam.visible = false; sfx("zap"); if (soloMoved(0.8)) soloDodged(e.pos, "IŞINDAN KAÇTIN"); else playerHit(D.dmg + Math.floor(n / 3), e.pos); }
@@ -4963,7 +5174,37 @@ function soloEnd() {
   if (SOLO.over) return; SOLO.over = true; G.state = "end"; G.fire = false; G.adsBtn = false; if (SOLO.beam) SOLO.beam.visible = false; music(null); sfx("lose"); const n = Math.max(0, SOLO.wave - 1), me = G.me;
   const rw = DK().rw, xp = Math.round((n * 22 + SOLO.kills * 4) * rw), coins = Math.round((SOLO.coins + n * 8) * rw); SV.st.soloBest = Math.max(SV.st.soloBest, n); soloBestD()[SOLO.dif] = Math.max(soloBestD()[SOLO.dif] || 0, n); SV.coins += coins; const cr = n >= 4 ? earnCrate() : -2, ups = addXP(xp);
   SV.hist.unshift({ d: dayKey(), mode: "solo", won: 0, k: SOLO.kills, dth: 0, n: SOLO.wave }); SV.hist.length = Math.min(SV.hist.length, 20); persist();
-  G.endInfo = { solo: true, dif: SOLO.dif, wave: SOLO.wave, done: n, kills: SOLO.kills, best: soloBestD()[SOLO.dif] || 0, xp, coins, crate: cr, ups, acc: me.shots ? me.hits / me.shots : 0, hs: me.hs }; uiMatchEnd && uiMatchEnd();
+  const pg = progApply({ mac: n >= 1 ? 1 : 0, hit: me.hits, bas: me.hs, dron: SOLO.kills, silah: Object.keys(me.vw || {}) });   /* v.13: en az bir dalga tamamlanmışsa "görev tamamlandı" sayılır */
+  G.endInfo = { solo: true, dif: SOLO.dif, wave: SOLO.wave, done: n, kills: SOLO.kills, best: soloBestD()[SOLO.dif] || 0, xp, coins, crate: cr, ups: ups.concat(pg.ups), prog: pg, hits: me.hits, miss: Math.max(0, me.shots - me.hits), acc: me.shots ? Math.min(1, me.hits / me.shots) : 0, hs: me.hs }; uiMatchEnd && uiMatchEnd();
+}
+/* ---------------- v.13: HAYATTA KALMA ve ZAMANLI MÜCADELE ----------------
+   İkisi de Tek Başına düzeneğini kullanır (dronlar, mermilerden kaçma, ganimet); dalga ve patron yoktur.
+   HAYATTA KALMA: süre dolana kadar hayatta kal. Dronlar durmadan gelir; zorluk 20 saniyede bir artar. Süre bitince kazanırsın, başarıya ödül ve sandık verilir.
+   ZAMANLI MÜCADELE: süre içinde olabildiğince çok geçerli hedef vur. Hedef dronlar ateş etmez. Puan: isabet +10, çekirdek vuruşu +20, indirme +25, ıska −2.
+   En iyi sonuçlar kayıtta tutulur (SV.st.hayBest: en uzun dayanma sn, SV.st.zamBest: en yüksek puan). */
+const KINDS = { hayatta: { n: "Hayatta Kalma", t: [120, 180, 300], d: 180 }, zaman: { n: "Zamanlı Mücadele", t: [60, 90], d: 60 } };
+function kindStart(kind, secs, dif) { if (!KINDS[kind]) kind = "hayatta"; const K = KINDS[kind]; secs = K.t.indexOf(+secs) >= 0 ? +secs : K.d; soloStart(kind === "zaman" ? "normal" : dif);
+  Object.assign(SOLO, { kind, kDur: secs, kT: secs, kWin: false, breakT: 0, wave: 1, spawnT: 1.6 }); soloBanner(kind === "zaman" ? "HEDEFLERİ VUR" : "HAYATTA KAL", 2.6); }
+function kindScore() { const me = G.me; if (!me) return 0; return Math.max(0, me.hits * 10 + me.hs * 10 + SOLO.kills * 25 - Math.max(0, me.shots - me.hits) * 2); }
+function kindTick(dt) {
+  const K = SOLO.kind; SOLO.kT -= dt; const el = SOLO.kDur - SOLO.kT, alive = SOLO.ents.filter(e => e.alive).length; SOLO.spawnT -= dt;
+  if (K === "hayatta") { const n = SOLO.wave = 1 + Math.floor(el / 20), maxC = Math.min(2 + Math.floor(n / 2), 7);                /* dron canı, hızı ve saldırı sıklığı bu sayıdan türetilir: zorluk zamanla artar */
+    if (SOLO.spawnT <= 0 && alive < maxC) { const pool = ["sinek"]; if (n >= 2) pool.push("ari"); if (n >= 3) pool.push("kalkan"); if (n >= 4) pool.push("topcu"); if (n >= 7) pool.push("ana"); let t = pick(pool); if (t === "ana" && SOLO.ents.some(e => e.alive && e.type === "ana")) t = "kalkan";
+      const arc = Math.min(Math.PI, 0.7 + n * 0.2); entNew(t, camYaw() + rand(-arc, arc), false, (1 + 0.05 * (n - 1)) * DK().hp); SOLO.spawnT = rand(1.4, 2.6) * Math.max(0.5, 1 - n * 0.04) / DK().bud; }
+    if (SOLO.kT <= 0) { SOLO.kT = 0; SOLO.kWin = true; kindEnd(); } }
+  else { if (SOLO.spawnT <= 0 && alive < 4) { const e = entNew(pick(["sinek", "sinek", "topcu"]), camYaw() + rand(-1.1, 1.1), false, 0.6); e.tDist = rand(5, 9); SOLO.spawnT = rand(0.45, 0.95); }
+    if (SOLO.kT <= 0) { SOLO.kT = 0; kindEnd(); } }
+}
+function kindEnd() {
+  if (SOLO.over) return; SOLO.over = true; G.state = "end"; G.fire = false; G.adsBtn = false; if (SOLO.beam) SOLO.beam.visible = false; music(null);
+  const me = G.me, K = SOLO.kind, el = Math.max(0, Math.round(SOLO.kDur - Math.max(0, SOLO.kT))), miss = Math.max(0, me.shots - me.hits), rw = K === "zaman" ? 1 : DK().rw; let xp = 0, coins = 0, score = 0, best = 0, done = false;
+  if (K === "zaman") { score = kindScore(); done = true; xp = Math.min(400, Math.round(score * 0.5)); coins = Math.min(300, Math.round(score * 0.35)) + SOLO.coins; best = SV.st.zamBest = Math.max(SV.st.zamBest || 0, score); sfx(score >= 150 ? "win" : "pick"); }
+  else { done = SOLO.kWin; const k = SOLO.kDur / 180; xp = Math.round(((done ? 260 * k : 0) + el * 0.7 + SOLO.kills * 3) * rw); coins = Math.round(((done ? 180 * k : 0) + el * 0.4) * rw) + SOLO.coins; best = SV.st.hayBest = Math.max(SV.st.hayBest || 0, el); sfx(done ? "win" : "lose"); }
+  SV.coins += coins; const cr = K === "hayatta" && done ? earnCrate() : -2, ups = addXP(xp);
+  SV.hist.unshift({ d: dayKey(), mode: K, won: done ? 1 : 0, k: SOLO.kills, dth: 0, n: K === "zaman" ? score : el }); SV.hist.length = Math.min(SV.hist.length, 20);
+  const counted = K === "zaman" || done || el >= 60;                                                                 /* hemen yenilip çıkmak "tamamlanan görev" sayılmaz */
+  const pg = progApply({ mac: counted ? 1 : 0, hit: me.hits, bas: me.hs, dron: SOLO.kills, silah: Object.keys(me.vw || {}), zaman: K === "zaman" ? score : 0, hayat: K === "hayatta" && done ? 1 : 0, hayS: K === "hayatta" ? el : 0 });
+  G.endInfo = { solo: true, kind: K, dif: SOLO.dif, dur: SOLO.kDur, el, won: done, score, best, kills: SOLO.kills, hits: me.hits, miss, xp, coins, crate: cr, ups: ups.concat(pg.ups), prog: pg, acc: me.shots ? Math.min(1, me.hits / me.shots) : 0, hs: me.hs }; persist(); uiMatchEnd && uiMatchEnd();
 }
 /* ---------------- ANTRENMAN ----------------
    Tek Başına düzeneğini kullanır (G.mode "solo", SOLO.train dolu): dalga yok, yenilgi yok, ödül yok; bütün silahlar denenebilir.
@@ -4987,12 +5228,100 @@ function trainCycle(d) { const ids = WEAPONS.map(w => w.id), cur = G.wp[0] ? G.w
 function trainFire(on) { const T = SOLO.train; if (!T) return; T.fire = !!on; if (!T.fire) { for (const e of SOLO.ents) { e.chg = 0; e.b = 0; } if (SOLO.beam) SOLO.beam.visible = false; for (const s of SOLO.shots.slice()) shotKill(s); for (const e of SOLO.ents.slice()) if (e.alive && e.type === "ari") { e.alive = false; GFX.world.remove(e.g); } SOLO.ents = SOLO.ents.filter(e => e.alive); } SV.set.trFire = T.fire; persist(); trainHud(); }
 function trainHud() { const T = SOLO.train; if (!T || !$("trn")) return; $("trnS").innerHTML = T.done ? "<b style='color:#37d67a'>Hazırsın.</b> İstediğin kadar çalış; çıkmak için ❚❚" : "<b class='am'>Adım " + (T.step + 1) + "/" + TRAIN_STEPS.length + "</b> · " + TRAIN_STEPS[T.step]; $("trnW").textContent = G.wp[0] ? WBY[G.wp[0].id].n : ""; const f = $("trnF"); f.textContent = "DRON ATEŞİ: " + (T.fire ? "AÇIK" : "KAPALI"); f.style.color = T.fire ? "#ff6b5e" : "#37d67a"; }
 
+/* ================= İLERLEME: GÖREVLER, BAŞARIMLAR, ÖDÜL GÜVENLİĞİ (v.13) =================
+   Bütün ilerleme bu cihazda, oyuncunun kendi kaydında tutulur (oyunun sunucusu yoktur). Görev ve başarım ilerlemesi YALNIZ maç / görev
+   sonunda, doğrulanmış sonuçlardan işlenir: çok oyunculuda kurucunun bildirdiği maç sonucu ve kurucu onaylı isabetler; tek kişilikte oyunun
+   kendi sayaçları. Yarım bırakılan maç işlenmez. Her maçın ödülü yalnız bir kez verilir (maç kimliği kayda geçer).
+   Eski kayıtlar bozulmaz: yeni alanlar (SV.q, SV.pr, SV.ach, SV.rew) yoksa eklenir, var olan hiçbir alan silinmez ya da sıfırlanmaz.
+   XP ile oyun parası (★) ayrıdır: görev ve başarım ikisini ayrı ayrı verir; gerçek para ya da ücretli içerik yoktur. */
+/* k: hangi olayı sayar → mac (tamamlanan maç/görev) · galip (çok oyunculu galibiyet) · takim (tamamlanan takım maçı) · hit (geçerli isabet)
+   · bas (baş / çekirdek vuruşu) · dron (indirilen dron) · silah (geçerli isabet yapılan farklı silah) · zaman (Zamanlı Mücadele puanı, en iyisi) · hayat (tamamlanan Hayatta Kalma) */
+const QUESTS = {
+  d: [{ id: "d_mac", n: "Bir maç ya da görev tamamla", k: "mac", need: 1, coins: 100, xp: 50 },
+    { id: "d_isabet", n: "30 geçerli isabet yap", k: "hit", need: 30, coins: 120, xp: 60 },
+    { id: "d_dron", n: "15 dron indir", k: "dron", need: 15, coins: 100, xp: 50 },
+    { id: "d_bas", n: "5 baş ya da çekirdek vuruşu yap", k: "bas", need: 5, coins: 110, xp: 55 },
+    { id: "d_takim", n: "Bir takım maçına katıl", k: "takim", need: 1, coins: 140, xp: 70 },
+    { id: "d_galip", n: "Bir maç kazan", k: "galip", need: 1, coins: 160, xp: 80 },
+    { id: "d_zaman", n: "Zamanlı Mücadele'de 150 puan yap", k: "zaman", need: 150, coins: 120, xp: 60 }],
+  w: [{ id: "w_mac", n: "5 maç ya da görev tamamla", k: "mac", need: 5, coins: 400, xp: 200 },
+    { id: "w_galip", n: "3 maç kazan", k: "galip", need: 3, coins: 500, xp: 250 },
+    { id: "w_silah", n: "4 farklı silahla isabet yap", k: "silah", need: 4, coins: 350, xp: 180 },
+    { id: "w_takim", n: "3 takım maçı tamamla", k: "takim", need: 3, coins: 450, xp: 220 },
+    { id: "w_dron", n: "60 dron indir", k: "dron", need: 60, coins: 350, xp: 180 },
+    { id: "w_hayat", n: "Hayatta Kalma'yı tamamla", k: "hayat", need: 1, coins: 450, xp: 220 }]
+};
+/* başarımlar (rozetler). pr(p, q) → [şimdiki, gereken]; p: kalıcı sayaçlar (SV.pr), q: görev durumu (SV.q). Koşullar açık ve ölçülebilirdir */
+const ACHS = [
+  { id: "ilk_mac", n: "İlk Maç", ic: "🎯", ds: "Bir maçı ya da görevi sonuna kadar oyna.", coins: 100, xp: 50, pr: p => [p.mac, 1] },
+  { id: "ilk_gal", n: "İlk Galibiyet", ic: "🏆", ds: "Çok oyunculu bir maç kazan.", coins: 200, xp: 100, pr: p => [p.galip, 1] },
+  { id: "keskin", n: "Keskin Nişancı", ic: "🎖️", ds: "Toplam 25 baş ya da çekirdek vuruşu yap.", coins: 250, xp: 120, pr: p => [p.bas, 25] },
+  { id: "takim5", n: "Takım Oyuncusu", ic: "🤝", ds: "5 takım maçı tamamla.", coins: 250, xp: 120, pr: p => [p.takim, 5] },
+  { id: "seri3", n: "Seri Galibiyet", ic: "🔥", ds: "Üst üste 3 çok oyunculu maç kazan.", coins: 300, xp: 150, pr: p => [p.seriBest, 3] },
+  { id: "gorev15", n: "Görev Ustası", ic: "📋", ds: "15 günlük ya da haftalık görev tamamla.", coins: 300, xp: 150, pr: (p, q) => [q.n, 15] },
+  { id: "hayatta", n: "Hayatta Kalan", ic: "🛡️", ds: "Hayatta Kalma'yı süre bitene kadar tamamla.", coins: 300, xp: 150, pr: p => [p.hayat, 1] },
+  { id: "dron100", n: "Dron Avcısı", ic: "🛸", ds: "Toplam 100 dron indir.", coins: 250, xp: 120, pr: p => [p.dron, 100] },
+  { id: "silah8", n: "Cephaneci", ic: "🧰", ds: "8 farklı silahla geçerli isabet yap.", coins: 300, xp: 150, pr: p => [Object.keys(p.silah).length, 8] },
+  { id: "zaman300", n: "Zaman Ustası", ic: "⏱️", ds: "Zamanlı Mücadele'de tek seferde 300 puan yap.", coins: 300, xp: 150, pr: p => [p.zamBest, 300] },
+  { id: "mac25", n: "Gazi", ic: "⭐", ds: "25 maç ya da görev tamamla.", coins: 400, xp: 200, pr: p => [p.mac, 25] },
+  { id: "gal10", n: "Şampiyon", ic: "👑", ds: "10 çok oyunculu maç kazan.", coins: 500, xp: 250, pr: p => [p.galip, 10] }
+];
+/* haftanın anahtarı (ISO hafta: pazartesi başlar) → "2026-W52" */
+function weekKey(d) { const t = d ? new Date(d.getTime()) : new Date(); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7)); const y = t.getFullYear(), w1 = new Date(y, 0, 4); const n = 1 + Math.round(((t - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7); return y + "-W" + String(n).padStart(2, "0"); }
+/* kayıt alanlarını hazırla (yoksa ekle; var olanı silme) ve gün / hafta değiştiyse yalnız o dönemin görev ilerlemesini yenile */
+function progState() {
+  if (!SV.q || typeof SV.q !== "object") SV.q = {}; const q = SV.q; for (const k of ["d", "w", "dOk", "wOk", "ws"]) if (!q[k] || typeof q[k] !== "object") q[k] = {}; q.n = +q.n || 0;
+  if (!SV.pr || typeof SV.pr !== "object") SV.pr = {}; const p = SV.pr; for (const k of ["mac", "galip", "takim", "seri", "seriBest", "hayat", "zamBest", "hayBest", "dron", "bas", "hit"]) p[k] = +p[k] || 0; if (!p.silah || typeof p.silah !== "object") p.silah = {};
+  if (!SV.ach || typeof SV.ach !== "object") SV.ach = {}; if (!Array.isArray(SV.rew)) SV.rew = [];
+  const dk = dayKey(), wk = weekKey(); if (q.dk !== dk) { q.dk = dk; q.d = {}; q.dOk = {}; } if (q.wk !== wk) { q.wk = wk; q.w = {}; q.wOk = {}; q.ws = {}; } return q;
+}
+function progHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function progPick(L, n, seed) { const a = L.slice(); let s = seed || 1; const R = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a.slice(0, n); }
+/* bugünün üç günlük, bu haftanın üç haftalık görevi. Seçim güne / haftaya göre sabittir (herkeste aynı gün aynı görevler); "bir maç tamamla" her gün vardır */
+function questsActive() { const q = progState(); return { d: [QUESTS.d[0]].concat(progPick(QUESTS.d.slice(1), 2, progHash("gun" + q.dk))), w: progPick(QUESTS.w, 3, progHash("hafta" + q.wk)) }; }
+function questRows() { const q = progState(), A = questsActive(), row = (Q, per) => ({ id: Q.id, n: Q.n, per, need: Q.need, cur: Math.min(Q.need, (per === "d" ? q.d : q.w)[Q.id] || 0), ok: !!(per === "d" ? q.dOk : q.wOk)[Q.id], coins: Q.coins, xp: Q.xp }); return { d: A.d.map(Q => row(Q, "d")), w: A.w.map(Q => row(Q, "w")) }; }
+function achRows() { const q = progState(), p = SV.pr; return ACHS.map(a => { const r = a.pr(p, q); return { id: a.id, n: a.n, ic: a.ic, ds: a.ds, cur: Math.min(r[0], r[1]), need: r[1], ok: !!SV.ach[a.id], day: SV.ach[a.id] || "", coins: a.coins, xp: a.xp }; }); }
+/* bir maçın ödülü yalnız bir kez: maç kimliği kayıtta varsa false döner */
+function rewOnce(mid) { progState(); if (!mid) return true; if (SV.rew.indexOf(mid) >= 0) return false; SV.rew.unshift(mid); if (SV.rew.length > 12) SV.rew.length = 12; return true; }
+/* maç / görev sonu: doğrulanmış sonuçları işle. ev: { pvp, mac, galip, takim, hit, bas, dron, silah: [kimlikler], zaman, hayat }
+   Dönen: { quests: [tamamlanan görevler], achs: [açılan başarımlar], coins, xp, ups: [rütbe atlamaları] } */
+function progApply(ev) {
+  const q = progState(), p = SV.pr, A = questsActive(), out = { quests: [], achs: [], coins: 0, xp: 0, ups: [] }, N = k => Math.max(0, Math.floor(+ev[k] || 0));
+  p.mac += N("mac"); p.takim += N("takim"); p.dron += N("dron"); p.bas += N("bas"); p.hit += N("hit"); p.hayat += N("hayat");
+  if (N("galip")) { p.galip++; p.seri++; p.seriBest = Math.max(p.seriBest, p.seri); } else if (ev.pvp && N("mac")) p.seri = 0;          /* seri yalnız çok oyunculu maçlarda sayılır; kazanılmayan maç seriyi bitirir */
+  if (N("zaman")) p.zamBest = Math.max(p.zamBest, N("zaman")); if (ev.hayS) p.hayBest = Math.max(p.hayBest, Math.floor(+ev.hayS || 0));
+  for (const w of ev.silah || []) if (typeof w === "string" && WBY[w]) { p.silah[w] = 1; q.ws[w] = 1; }
+  const step = (list, prog, ok, per) => { for (const Q of list) { if (ok[Q.id]) continue; let v = prog[Q.id] || 0; if (Q.k === "zaman") v = Math.max(v, N("zaman")); else if (Q.k === "silah") v = Object.keys(q.ws).length; else v += N(Q.k); prog[Q.id] = Math.min(v, Q.need);
+      if (v >= Q.need) { ok[Q.id] = 1; q.n++; SV.coins += Q.coins; out.coins += Q.coins; out.xp += Q.xp; out.quests.push({ id: Q.id, n: Q.n, per, coins: Q.coins, xp: Q.xp }); } } };
+  step(A.d, q.d, q.dOk, "günlük"); step(A.w, q.w, q.wOk, "haftalık");
+  for (const a of ACHS) { if (SV.ach[a.id]) continue; const r = a.pr(p, q); if (r[0] >= r[1]) { SV.ach[a.id] = dayKey(); SV.coins += a.coins; out.coins += a.coins; out.xp += a.xp; out.achs.push({ id: a.id, n: a.n, ic: a.ic, coins: a.coins, xp: a.xp }); } }
+  if (out.xp) out.ups = addXP(out.xp); persist(); return out;
+}
+
 /* =====================================================================
    OSEA ARENA — ARAYÜZ 1: menüler, cephanelik, atölye, teçhizat, kozmetik,
    sandıklar, profil, ayarlar, güvenlik, oda/lobi, maç sonu
    ===================================================================== */
 const UI = { scr: "", show: null, sel: "poyraz", slot: "opt", ctab: "fin", thumbs: {}, thQ: [], daily: false, joinCode: "", scan: false, t: 0 };
-function scr(id) { UI.scr = id || ""; const dc = $("deco"); if (dc) { dc.style.display = "none"; dc.dataset.k = ""; }   /* vitrin zemini: gereken ekranda showRender yeniden yerleştirir */ for (const e of document.querySelectorAll(".scr")) e.classList.toggle("on", e.id === id); $("hud").classList.toggle("on", id === "hud"); $("app").classList.toggle("ingame", id === "hud"); $("bgm").style.display = CAM.on ? "none" : "block"; }
+/* v.18: yeni oyuncular için kısa açıklamalar. Her sayfanın başlığındaki "?" düğmesi o sayfayı iki üç cümleyle anlatır;
+   sayfaya İLK girişte aynı açıklamanın ilk cümlesi bir kez kısa bildirim olarak görünür (SV.st.seen'e yazılır, yeniden çıkmaz). */
+const HELPS = {
+  arm: ["Cephanelik", "Sahip olduğun silahlar burada. Birini seçip “Kuşan” dersen maça o silahla başlarsın.", "“Dene” ile bir silahı satın almadan atış alanında deneyebilirsin. “Atölye”de parça takarsın."],
+  store: ["Mağaza", "Maçlarda kazandığın ★ yıldızlarla yeni silah ve paket alırsın.", "Oyunda gerçek para yoktur; her şey oynayarak kazanılan yıldızla alınır."],
+  gear: ["Teçhizat", "Maça götüreceğin yardımcı eşyalar: bomba, flaş, sis, kalkan, can paketi.", "Her yuvaya bir eşya seçersin; maçta ekrandaki yuvarlak düğmelerle kullanırsın."],
+  crate: ["Destek Sandıkları", "Maç bitince ve rütbe atlayınca sandık kazanırsın.", "Sandığı açınca içinden yıldız, kaplama ya da süs çıkar. Günde en çok belli sayıda sandık kazanılır."],
+  cos: ["Kozmetik", "Silah kaplaması, süs, oyuncu kartı ve amblem.", "Yalnız görünüşü değiştirir; silahı güçlendirmez."],
+  prof: ["Profil", "Adın, rütben, XP'in, rozetlerin ve son maçların burada.", "Maç ve görev tamamladıkça XP kazanır, rütbe atlarsın. Bilgiler yalnız bu cihazda saklanır."],
+  quest: ["Görevler ve Rozetler", "Her gün 3, her hafta 3 görev gelir; tamamlayınca ★ ve XP kendiliğinden verilir.", "Rozetler kalıcıdır. İlerleme yalnız sonuna kadar oynanan maç ve görevlerden sayılır."],
+  mod: ["Mod seç", "Tek başına dronlara karşı ya da arkadaşlarınla aynı odada oynarsın.", "Kartın köşesindeki “i” o modun oyuncu sayısını, süresini ve nasıl kazanıldığını anlatır."]
+};
+const HINT_AUTO = { arm: 1, store: 1, gear: 1, crate: 1, cos: 1, prof: 1, quest: 1 };
+function helpShow(id) { const H = HELPS[id]; if (!H) return; msg(H[0], "<p>" + esc(H[1]) + "</p><p class='mu'>" + esc(H[2]) + "</p>", [{ t: "Anladım" }]); }
+function hintOnce(id) { if (!HINT_AUTO[id] || !HELPS[id] || (TEST && !/[?&]ipucu=1/.test(QS))) return; const S = SV.st.seen || (SV.st.seen = {}); if (S[id]) return; S[id] = 1; persist(); setTimeout(() => { if (UI.scr === id) toast(HELPS[id][1], 4200); }, 450); }
+const HELP_LOBBY = ["Lobi", "Oda kodunu arkadaşlarına söyle ya da kare kodu okut. Herkes “Rengimi tanıt” ile üst giysisinin rengini tanıtır, sonra “Hazırım” der; kurucu başlatır.", "Yeşil nokta bağlantının iyi olduğunu gösterir. Takım modunda kurucu, bir oyuncunun takım etiketine dokunarak onu öteki takıma alabilir; “Dengele” takımları eşitler."];
+function helpBind() { if ($("lHelp")) $("lHelp").onclick = () => { sfx("click"); msg(HELP_LOBBY[0], "<p>" + esc(HELP_LOBBY[1]) + "</p><p class='mu'>" + esc(HELP_LOBBY[2]) + "</p>", [{ t: "Anladım" }]); };
+  for (const id in HELPS) { const pg = $(id), hd = pg && pg.querySelector(".hd"), h2 = hd && hd.querySelector("h2"); if (!h2 || hd.querySelector(".hq")) continue; const b = document.createElement("button"); b.className = "b g sm hq"; b.textContent = "?"; b.setAttribute("aria-label", HELPS[id][0] + " nedir?"); b.onclick = () => { sfx("click"); helpShow(id); }; h2.after(b); } }
+function scr(id) { UI.scr = id || ""; hintOnce(id); const dc = $("deco"); if (dc) { dc.style.display = "none"; dc.dataset.k = ""; }   /* vitrin zemini: gereken ekranda showRender yeniden yerleştirir */ for (const e of document.querySelectorAll(".scr")) e.classList.toggle("on", e.id === id); $("hud").classList.toggle("on", id === "hud"); $("app").classList.toggle("ingame", id === "hud"); $("bgm").style.display = CAM.on ? "none" : "block"; }
 function ov(id, on) { $(id).classList.toggle("on", !!on); }
 function msg(title, html, btns) { $("oMsgT").textContent = title; $("oMsgB").innerHTML = html; const r = $("oMsgR"); r.innerHTML = ""; for (const b of btns || [{ t: "Tamam" }]) { const e = document.createElement("button"); e.className = "b " + (b.c || ""); e.textContent = b.t; e.onclick = () => { sfx("click"); if (!b.keep) ov("oMsg", false); b.fn && b.fn(); }; r.appendChild(e); } ov("oMsg", true); }
 function rarC(r) { return RAR[r] ? RAR[r].c : "#888"; }
@@ -5035,7 +5364,7 @@ function rtShot(piv, W, H, pad = 0.54) {
 function thumbKey(id, fin) { return fin && fin !== "mat" ? id + "~" + fin : id; }
 function thumbMake(key) {
   if (!gfxInit()) return null; const [id, fin] = key.split("~"), g = buildWeapon(id, {}, fin || "mat"), piv = new THREE.Group(), c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); g.position.sub(c); piv.add(g); piv.rotation.set(0.1, -Math.PI / 2 + 0.3, 0);
-  const cv = rtShot(piv, 480, 160, 0.52); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return cv;
+  const cv = rtShot(piv, 480, 160, 0.52); vmFree(g); return cv;
 }
 function thEl(key) { return "<canvas data-w='" + key + "' width='480' height='160'></canvas>"; }
 function thumbFill() { if (UI.thIz !== SV.iz) { UI.thIz = SV.iz; UI.thumbs = {}; UI.thQ.length = 0; for (const c of document.querySelectorAll("canvas[data-w]")) { delete c.dataset.ok; c.getContext("2d").clearRect(0, 0, c.width, c.height); } }   /* v.10: İz Rengi değişince küçük resimler yeni ışık rengiyle yeniden çizilir */
@@ -5044,8 +5373,9 @@ function thumbTick() { if (!UI.thQ.length) return; const key = UI.thQ.shift(); t
 /* ---------------- ANA MENÜ ---------------- */
 function coinsUp() { for (const id of ["mCoin", "aCoin", "gCoin", "cCoin", "kCoin", "tCoin", "sCoin"]) if ($(id)) $(id).textContent = fmt(SV.coins); }
 function uiMenu() {
-  scr("menu"); wakeOff(); const r = rankOf(SV.xp); cardDraw($("mcard"), myCard(), r.k); coinsUp(); $("mRank").innerHTML = "<b style='color:var(--tx)'>" + esc(RANKS[r.lv]) + "</b><br>" + (r.lv < RANKS.length - 1 ? "sonraki rütbeye " + fmt(r.next - SV.xp) + " XP" : "en yüksek rütbe"); $("ver").textContent = "OSEA ARENA · Sürüm " + VER;
+  scr("menu"); wakeOff(); envReset(); const r = rankOf(SV.xp); cardDraw($("mcard"), myCard(), r.k); coinsUp(); $("mRank").innerHTML = "<b style='color:var(--tx)'>" + esc(RANKS[r.lv]) + "</b><br>" + (r.lv < RANKS.length - 1 ? "sonraki rütbeye " + fmt(r.next - SV.xp) + " XP" : "en yüksek rütbe"); $("ver").textContent = "OSEA ARENA · Sürüm " + VER;
   const n = SV.crates.length; $("crB").style.display = n ? "block" : "none"; $("crB").textContent = n; menuShow(); music("menu");
+  { const R = questRows(), left = R.d.filter(q => !q.ok).length, e = $("qB"); e.style.display = "block"; e.textContent = left ? left : "✓"; e.classList.toggle("ok", !left); e.title = left ? left + " günlük görev kaldı" : "bugünkü görevler tamam"; }                     /* v.13: bugünkü görevlerden kaçı tamam */
   if (SV.refund > 0) { const r = SV.refund; SV.refund = 0; persist(true); setTimeout(() => toast("Silahlar yenilendi: kaldırılan silahların için ★ " + fmt(r) + " iade edildi", 6000), 900); }
   let dailyNow = false;
   if (!UI.daily) { UI.daily = true; const d = dailyCheck(); if (d) { dailyNow = true; coinsUp(); setTimeout(() => { sfx("buy"); msg("Günlük Giriş · " + d.day + ". gün", "<p>Bugünkü ödülün: <b class='am'>★ " + d.coins + " yıldız</b>" + (d.crate >= 0 ? " ve bir <b style='color:" + rarC(d.crate) + "'>" + RAR[d.crate].n + "</b> destek sandığı" : "") + ".</p><p class='mu'>Art arda 7 gün girersen 7. gün en az Nadir bir sandık gelir.</p>", [{ t: "Al", fn: uiMenu }]); }, 500); } }
@@ -5088,9 +5418,9 @@ function modeArt(kind, cv) {
   } else if (kind === "ffa") {                              /* gün batımı sıradağları; dört köşeden ortaya çevrilmiş dört silah */
     sky(["#140822", "#4a1140", "#b23a3c", "#f3a551"]); stars(40, H * 0.26); glow(W * 0.5, H * 0.63, 200, "rgba(255,214,140,.55)"); x.fillStyle = "#ffe6a8"; x.beginPath(); x.arc(W * 0.5, H * 0.64, 46, 0, 7); x.fill();
     ridge(H * 0.68, 74, "#7a2147", 4, 1); ridge(H * 0.76, 56, "#4c1338", 5, 1); ridge(H * 0.85, 34, "#2a0b24", 7); ridge(H * 0.94, 22, "#14050f", 8);
-    const W3 = id => { const g = buildWeapon(id, {}, "mat"), p = new THREE.Group(), c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); g.position.sub(c); p.add(g); p.rotation.set(0.12, -Math.PI / 2 + 0.22, 0); const im = shot(p, 440, 190, 0.52); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return im; };
+    const W3 = id => { const g = buildWeapon(id, {}, "mat"), p = new THREE.Group(), c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3()); g.position.sub(c); p.add(g); p.rotation.set(0.12, -Math.PI / 2 + 0.22, 0); const im = shot(p, 440, 190, 0.52); vmFree(g); return im; };
     const cx = W * 0.5, cy = H * 0.35; glow(cx, cy, 130, "rgba(255,255,255,.3)");
-    put(W3("lodos"), cx - 82, cy - 82, 196, 0.52, 1, "#ffb020"); put(W3("saganak"), cx + 82, cy - 82, 196, -0.52, -1, "#36c5f0"); put(W3("poyraz"), cx - 80, cy + 82, 172, -0.52, 1, "#c58bff"); put(W3("deprem"), cx + 70, cy + 76, 104, 0.52, -1, "#5dff9a");
+    put(W3("lodos"), cx - 82, cy - 82, 196, 0.52, 1, "#ffb020"); put(W3("saganak"), cx + 82, cy - 82, 196, -0.52, -1, "#36c5f0"); put(W3("poyraz"), cx - 80, cy + 82, 172, -0.52, 1, "#c58bff"); put(W3("kiragi"), cx + 70, cy + 76, 104, 0.52, -1, "#5dff9a");
     x.save(); x.translate(cx, cy); x.fillStyle = "#fff"; x.shadowColor = "#ffd27a"; x.shadowBlur = 26; x.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, r = i % 2 ? 6 : i % 4 ? 18 : 32; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.restore();
   } else {                                                  /* iki takım karşı karşıya: telefonlarını doğrultmuş turuncu ve mavi oyuncular */
     const half = (pts, st) => { x.save(); x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.clip(); sky(st); x.restore(); };
@@ -5133,7 +5463,7 @@ function armDet() {
   D.innerHTML = h + "</div>";
   $("aTry").onclick = () => { sfx("click"); tryWeapon(w.id); }; $("aAtl").onclick = () => { sfx("click"); uiAtl(w.id); };
   if ($("aBuy")) $("aBuy").onclick = () => { if (SV.coins < w.pr) return sfx("deny"); SV.coins -= w.pr; SV.weapons[w.id] = 1; persist(); sfx("buy"); toast(w.n + " artık senin"); uiArm(); };
-  if ($("aEq")) $("aEq").onclick = () => { SV.load[w.sl] = w.id; persist(); sfx("equip"); uiArm(); };
+  if ($("aEq")) $("aEq").onclick = () => { SV.load[w.sl] = w.id; persist(); sfx("equip", w.id); uiArm(); };
 }
 /* atölye: yuvalar ve parçalar solda; silah ve sekiz satırlık güç tablosu sağda, hep görünür */
 function uiAtl(id) {
@@ -5193,17 +5523,26 @@ function uiCrate() {
 }
 /* ---------------- PROFİL ---------------- */
 function uiProf() {
-  scr("prof"); UI.show = null; const r = rankOf(SV.xp), s = SV.st, acc = s.sh ? Math.round(s.hit / s.sh * 100) : 0;
-  let h = "<div class='rw' style='align-items:flex-start;flex-wrap:wrap'><canvas id='pCard' width='640' height='200' style='width:min(320px,100%);border-radius:10px'></canvas><div class='gr' style='min-width:200px'><div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.1em'>OYUNCU ADI</div><div class='rw'><input type='text' id='pName' maxlength='12' value='" + esc(SV.name) + "' placeholder='Adını yaz'><button class='b sm' id='pSave'>Kaydet</button></div><div style='font-size:12.5px;margin-top:6px'>" + RANKS[r.lv] + " · " + fmt(SV.xp) + " XP" + (r.lv < RANKS.length - 1 ? " · sonraki rütbeye " + fmt(r.next - SV.xp) + " XP" : "") + "</div></div></div>";
-  h += "<div class='grid' style='grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:8px'>" + [["Maç", s.m], ["Galibiyet", s.w], ["İndirilen rakip", s.k], ["Vurulma", s.d], ["İsabet", "%" + acc], ["Baş vuruşu", s.hs], ["En iyi dalga", s.soloBest], ["İndirilen dron", s.soloKills], ["İndirilen patron", s.boss]].map(a => "<div class='cd' style='min-height:0'><small>" + a[0] + "</small><b style='font-size:18px'>" + a[1] + "</b></div>").join("") + "</div>";
-  h += "<div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.12em;margin-top:8px'>SON MAÇLAR</div>" + (SV.hist.length ? SV.hist.slice(0, 8).map(m => "<div class='rw' style='font-size:12.5px;padding:3px 0;border-bottom:1px solid #1e2732'><span class='mu' style='width:84px'>" + m.d + "</span><b style='width:92px'>" + (m.mode === "solo" ? "Tek Başına" : m.mode === "ffa" ? "Herkes Tek" : "Takım") + "</b><span style='width:86px;color:" + (m.mode === "solo" ? "#8fd3ff" : m.won === 1 ? "#37d67a" : m.won === 2 ? "#ffb020" : "#ff6b5e") + "'>" + (m.mode === "solo" ? "Dalga " + m.n : m.won === 1 ? "Kazandın" : m.won === 2 ? "Berabere" : "Kaybettin") + "</span><span class='mu'>" + m.k + " indirme" + (m.mode === "solo" ? "" : " · " + m.dth + " vurulma") + "</span></div>").join("") : "<p class='mu' style='font-size:12.5px'>Henüz maç yok.</p>");
-  $("pBody").innerHTML = h; cardDraw($("pCard"), myCard(), r.k); $("pSave").onclick = () => { SV.name = $("pName").value.trim().slice(0, 12); persist(true); sfx("buy"); toast("Kaydedildi"); uiProf(); };
+  scr("prof"); UI.show = null; progState(); const r = rankOf(SV.xp), s = SV.st, acc = s.sh ? Math.round(s.hit / s.sh * 100) : 0, top = r.lv >= RANKS.length - 1, cnt = o => Object.keys(o || {}).filter(k => o[k]).length;
+  const sec = t => "<div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.12em'>" + t + "</div>";
+  /* v.18: ad, rütbe, seviye, toplam XP ve sonraki rütbeye ilerleme çubuğu */
+  let h = "<div class='rw' style='align-items:flex-start;flex-wrap:wrap'><canvas id='pCard' width='640' height='200' style='width:min(320px,100%);border-radius:10px'></canvas><div class='gr' style='min-width:200px'><div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.1em'>OYUNCU ADI</div><div class='rw'><input type='text' id='pName' maxlength='12' value='" + esc(SV.name) + "' placeholder='Adını yaz'><button class='b sm' id='pSave'>Kaydet</button></div>" +
+    "<div style='font-size:13px;margin-top:6px' id='pRank'><b>" + esc(RANKS[r.lv]) + "</b> · Seviye " + (r.lv + 1) + " / " + RANKS.length + " · " + fmt(SV.xp) + " XP</div><div class='pb' id='pBar' style='height:9px;margin-top:4px'><i style='width:" + Math.round(r.k * 100) + "%'></i></div><div class='mu' style='font-size:11.5px;margin-top:2px' id='pNext'>" + (top ? "En yüksek rütbedesin." : "Sonraki rütbe: <b style='color:var(--tx)'>" + esc(RANKS[r.lv + 1]) + "</b> · " + fmt(r.next - SV.xp) + " XP kaldı") + "</div></div></div>";
+  h += "<div class='grid' id='pStats' style='grid-template-columns:repeat(auto-fill,minmax(112px,1fr));margin-top:8px'>" + [["Maç", s.m], ["Galibiyet", s.w], ["İndirilen rakip", s.k], ["Vurulma", s.d], ["İsabet", "%" + acc], ["Baş vuruşu", s.hs], ["En iyi dalga", s.soloBest], ["İndirilen dron", s.soloKills], ["İndirilen patron", s.boss], ["Zamanlı en iyi", (s.zamBest || 0) + " puan"], ["En uzun dayanma", mmss(s.hayBest || 0)], ["Biten görev", (SV.q && SV.q.n) || 0]].map(a => "<div class='cd' style='min-height:0'><small>" + a[0] + "</small><b style='font-size:18px'>" + a[1] + "</b></div>").join("") + "</div>";
+  { const A = achRows(), got = A.filter(a => a.ok); h += "<div class='rw' style='margin-top:9px;flex-wrap:wrap'>" + sec("ROZETLER · " + got.length + " / " + A.length) + "<span style='font-size:20px;letter-spacing:2px'>" + (got.length ? got.map(a => "<span title='" + esc(a.n) + "'>" + a.ic + "</span>").join("") : "<span class='mu' style='font-size:12.5px;letter-spacing:0'>henüz rozet yok</span>") + "</span><span class='gr'></span><button class='b g sm' id='pAch'>Tümünü gör</button></div>"; }
+  { const R = questRows(), dn = R.d.filter(q => q.ok).length, wn = R.w.filter(q => q.ok).length; h += "<div class='rw' style='margin-top:7px;flex-wrap:wrap' id='pQuest'>" + sec("GÖREVLER") + "<span style='font-size:12.5px'>bugün <b>" + dn + " / " + R.d.length + "</b> · bu hafta <b>" + wn + " / " + R.w.length + "</b></span><span class='gr'></span><button class='b g sm' id='pQ'>Görevlere git</button></div>"; }
+  { const own = WEAPONS.filter(w => SV.weapons[w.id]), C = SV.cos || {}, chip = t => "<span class='chip' style='pointer-events:none'>" + t + "</span>";
+    h += "<div style='margin-top:8px' id='pOwn'>" + sec("SAHİP OLDUKLARIN") + "<div class='rw' style='flex-wrap:wrap;gap:5px;margin-top:4px'>" + chip("Silah " + own.length + " / " + WEAPONS.length) + chip("Teçhizat " + cnt(SV.gear) + " / " + GEAR.length) + chip("Kaplama " + cnt(C.fin)) + chip("Süs " + cnt(C.sus)) + chip("Kart " + cnt(C.kart)) + chip("Amblem " + cnt(C.amblem)) + chip("Açılmamış sandık " + SV.crates.length) + chip("★ " + fmt(SV.coins)) + "</div><div style='font-size:12px;line-height:1.55;margin-top:4px'>" + own.map(w => "<span style='color:" + rarC(w.r) + "'>" + esc(w.n) + "</span>").join(" · ") + "</div></div>"; }
+  h += "<div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.12em;margin-top:9px'>SON MAÇLAR</div>" + (SV.hist.length ? SV.hist.slice(0, 8).map(m => "<div class='rw' style='font-size:12.5px;padding:3px 0;border-bottom:1px solid #1e2732'><span class='mu' style='width:84px'>" + m.d + "</span><b style='width:92px'>" + (m.mode === "solo" ? "Tek Başına" : m.mode === "hayatta" ? "Hayatta Kalma" : m.mode === "zaman" ? "Zamanlı" : m.mode === "ffa" ? "Herkes Tek" : "Takım") + "</b><span style='width:86px;color:" + (m.mode === "solo" || m.mode === "zaman" || (m.mode === "hayatta" && !m.won) ? "#8fd3ff" : m.won === 1 ? "#37d67a" : m.won === 2 ? "#ffb020" : "#ff6b5e") + "'>" + (m.mode === "solo" ? "Dalga " + m.n : m.mode === "zaman" ? m.n + " puan" : m.mode === "hayatta" ? (m.won ? "Tamamlandı" : mmss(m.n) + " dayandı") : m.won === 1 ? "Kazandın" : m.won === 2 ? "Berabere" : "Kaybettin") + "</span><span class='mu'>" + m.k + " indirme" + (m.mode === "ffa" || m.mode === "takim" ? " · " + m.dth + " vurulma" : "") + "</span></div>").join("") : "<p class='mu' style='font-size:12.5px'>Henüz maç yok.</p>");
+  $("pBody").innerHTML = h; if ($("pAch")) $("pAch").onclick = () => { sfx("click"); uiQuest("r"); }; if ($("pQ")) $("pQ").onclick = () => { sfx("click"); uiQuest("g"); }; cardDraw($("pCard"), myCard(), r.k); $("pSave").onclick = () => { SV.name = $("pName").value.trim().slice(0, 12); persist(true); sfx("buy"); toast("Kaydedildi"); uiProf(); };
 }
 /* ---------------- AYARLAR, NASIL OYNANIR, GÜVENLİK ---------------- */
 function uiSet(inGame) {
-  const S = SV.set, tg = (k, n, d) => "<div><b>" + n + "</b>" + (d ? "<div class='mu' style='font-size:11.5px'>" + d + "</div>" : "") + "</div><button class='tg" + (S[k] ? " on" : "") + "' data-k='" + k + "'></button>", rg = (k, n, a, b, st, d) => "<div><b>" + n + "</b>" + (d ? "<div class='mu' style='font-size:11.5px'>" + d + "</div>" : "") + "</div><input type='range' data-k='" + k + "' min='" + a + "' max='" + b + "' step='" + st + "' value='" + S[k] + "' style='width:130px'>";
-  msg("Ayarlar", "<div class='set'>" + rg("vol", "Ses", 0, 1, 0.05) + rg("mus", "Müzik", 0, 1, 0.05) + tg("hap", "Titreşim", "Android'de çalışır; iPhone tarayıcıda titreşim vermez.") + tg("flash", "Işık çakmalarını göster", "Kapatırsan namlu alevi, patlama parlaması ve flaş bombasının beyazı gösterilmez; ekran yumuşakça kararır.") + tg("frame", "Rakip çerçevesi", "Algılanan kişilerin çevresine köşe işareti çizer.") + tg("aimToggle", "Nişan düğmesi aç-kapa", "Kapalıyken basılı tutarak nişan alırsın.") + tg("left", "Solak düzen", "Ateş solda, nişan sağda.") + rg("fov", "Kamera açısı", 50, 80, 1, "Sanal hedefler gerçek görüntüyle birlikte kaymıyorsa ayarla (çoğu telefonda 62–70).") + rg("sens", "Sürükleyerek bakış hızı", 0.5, 2, 0.1, "Hareket sensörü olmayan cihazda ekranı (ya da fareyi) sürükleyerek bakarken.") + tg("hi", "Yüksek çözünürlük", "Daha keskin, daha çok pil. Yeniden açınca geçerli olur.") + "</div>" + (inGame ? "" : "<div class='rw' style='margin-top:10px;flex-wrap:wrap'><button class='b g sm' id='sNet'>Bağlantı testi</button><span class='gr'></span><button class='b g sm' id='sReset'>Bütün ilerlemeyi sil</button></div>") + "<p class='mu' id='sVer' style='text-align:center;font-size:11.5px;margin:14px 0 2px'>OSEA ARENA · Sürüm " + VER + "</p>", [{ t: "Kapat", fn: () => { persist(true); if (inGame) uiPause(); else if (UI.scr === "menu") uiMenu(); } }]);
-  for (const b of $("oMsgB").querySelectorAll(".tg")) b.onclick = () => { S[b.dataset.k] = !S[b.dataset.k]; b.classList.toggle("on", S[b.dataset.k]); sfx("click"); document.documentElement.classList.toggle("lh", !!S.left); persist(); };
+  const S = SV.set; if (S.env == null) S.env = true; if (S.snd == null) S.snd = true; if (S.fxv == null) S.fxv = 1;   /* v.15: eski kayıtlarda yoktur; ses açık, efektler tam sayılır */                                   /* v.14: eski kayıtlarda yoktur → açık */
+  const tg = (k, n, d) => "<div><b>" + n + "</b>" + (d ? "<div class='mu' style='font-size:11.5px'>" + d + "</div>" : "") + "</div><button class='tg" + (S[k] ? " on" : "") + "' data-k='" + k + "'></button>", rg = (k, n, a, b, st, d) => "<div><b>" + n + "</b>" + (d ? "<div class='mu' style='font-size:11.5px'>" + d + "</div>" : "") + "</div><input type='range' data-k='" + k + "' min='" + a + "' max='" + b + "' step='" + st + "' value='" + S[k] + "' style='width:130px'>";
+  msg("Ayarlar", "<div class='set'>" + tg("snd", "Ses açık", "Kapatırsan bütün sesler ve müzik susar.") + rg("vol", "Genel ses düzeyi", 0, 1, 0.05) + rg("fxv", "Efekt sesleri", 0, 1, 0.05, "Silah, isabet, patlama ve bildirim sesleri.") + rg("mus", "Müzik", 0, 1, 0.05) + tg("hap", "Titreşim", "Android'de çalışır; iPhone tarayıcıda titreşim vermez.") + tg("flash", "Işık çakmalarını göster", "Kapatırsan namlu alevi, patlama parlaması ve flaş bombasının beyazı gösterilmez; ekran yumuşakça kararır.") + tg("frame", "Rakip çerçevesi", "Algılanan kişilerin çevresine köşe işareti çizer.") + tg("env", "Ortam ışığına uyum", "Dronlar, ganimetler ve silahın ışığı odanın aydınlığına ve rengine göre ayarlanır.") + tg("aimToggle", "Nişan düğmesi aç-kapa", "Kapalıyken basılı tutarak nişan alırsın.") + tg("left", "Solak düzen", "Ateş solda, nişan sağda.") + rg("fov", "Kamera açısı", 50, 80, 1, "Sanal hedefler gerçek görüntüyle birlikte kaymıyorsa ayarla (çoğu telefonda 62–70).") + rg("sens", "Sürükleyerek bakış hızı", 0.5, 2, 0.1, "Hareket sensörü olmayan cihazda ekranı (ya da fareyi) sürükleyerek bakarken.") + "<div><b>Görüntü kalitesi</b><div class='mu' style='font-size:11.5px'>Otomatik: oyun yavaşlarsa çözünürlük kendiliğinden düşer. Kalite yalnız görüntüyü değiştirir; isabet ve hasar herkes için aynıdır.</div></div><div class='chips' id='sGq'>" + [["oto", "Otomatik"], ["dusuk", "Düşük"], ["orta", "Orta"], ["yuksek", "Yüksek"]].map(a => "<button class='chip" + ((S.gq || "oto") === a[0] ? " sel" : "") + "' data-gq='" + a[0] + "'>" + a[1] + "</button>").join("") + "</div>" + tg("hi", "Yüksek çözünürlük", "Daha keskin, daha çok pil. Yeniden açınca geçerli olur.") + "</div>" + (inGame ? "" : "<div class='rw' style='margin-top:10px;flex-wrap:wrap'><button class='b g sm' id='sNet'>Bağlantı testi</button><span class='gr'></span><button class='b g sm' id='sReset'>Bütün ilerlemeyi sil</button></div>") + "<p class='mu' id='sVer' style='text-align:center;font-size:11.5px;margin:14px 0 2px'>OSEA ARENA · Sürüm " + VER + "</p>", [{ t: "Kapat", fn: () => { persist(true); if (inGame) uiPause(); else if (UI.scr === "menu") uiMenu(); } }]);
+  for (const b of $("oMsgB").querySelectorAll(".tg")) b.onclick = () => { S[b.dataset.k] = !S[b.dataset.k]; b.classList.toggle("on", S[b.dataset.k]); sndVol(); sfx("click"); document.documentElement.classList.toggle("lh", !!S.left); persist(); };
+  for (const b of $("oMsgB").querySelectorAll("[data-gq]")) b.onclick = () => { S.gq = b.dataset.gq; if (S.gq === "oto") { AQ.n = 0; AQ.hold = 0; if (GFX.ok && GFX.q !== 1) { GFX.q = 1; gfxResize(); } } gqApply(); for (const c of $("sGq").children) c.classList.toggle("sel", c === b); sfx("tab"); persist(); };   /* v.19 */
   for (const b of $("oMsgB").querySelectorAll("input[type=range]")) b.oninput = () => { S[b.dataset.k] = +b.value; sndVol(); if (b.dataset.k === "fov") camLayout(); persist(); };
   if ($("sNet")) $("sNet").onclick = () => { sfx("click"); persist(true); uiNetTest(); };
   if ($("sReset")) $("sReset").onclick = () => msg("Emin misin?", "<p>Bütün silahların, parçaların, yıldızların ve rütben silinir. Bu geri alınamaz.</p>", [{ t: "Vazgeç", c: "g", fn: () => uiSet() }, { t: "Sil", c: "r", fn: () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } SV = SV_DEF(); persist(true); toast("Sıfırlandı"); uiMenu(); } }]);
@@ -5211,7 +5550,13 @@ function uiSet(inGame) {
 const SAFETY = "<ul><li><b>Yalnız özel ve kapalı bir alanda</b> (ev, kapalı bahçe) ve ev sahibinin izniyle oyna. Sokakta, parkta, okulda, mağazada oynama.</li><li><b>Yerinde dur, olduğun yerde dön.</b> Yürüme, koşma, zıplama. Yer değiştireceksen oyunu duraklat.</li><li>Oyun alanından kablo, halı kenarı, cam eşya, merdiven ve evcil hayvanları uzak tut.</li><li>Telefonu <b>oyunda olmayan kimseye</b> doğrultma.</li><li>Ekranda ışık çakmaları olur. Işığa duyarlıysan Ayarlar'dan “Işık çakmalarını göster”i kapat; baş dönmesi ya da göz yorgunluğu olursa bırak.</li><li>Çocuklar yalnız bir yetişkinin yanında ve gözetiminde oynasın.</li><li>Kamera görüntüsü telefonundan çıkmaz; kaydedilmez, gönderilmez.</li></ul>";
 function uiSafety(then) { msg("Önce güvenlik", SAFETY, [{ t: "Vazgeç", c: "g" }, { t: "Anladım, kurallara uyacağım", fn: () => { SV.safetyOk = true; persist(true); then && then(); } }]); }
 function uiHow() {
-  msg("Nasıl oynanır", "<p><b>Telefonun silahın.</b> Arka kamera ekranda görünür; telefon, görüntüdeki insanları kendi içinde algılar. Nişan ortadayken <b>ATEŞ</b>'e basarsan vuruş sayılır; başa vuruş daha çok hasar verir.</p><ul><li><b>NİŞAN:</b> basılı tutunca silahı göze alır, görüntü yakınlaşır, sapma azalır.</li><li><b>⟳</b> şarjör değiştirir (boşalınca kendiliğinden de dolar). <b>⇄</b> öteki silaha geçer.</li><li>Sol alttaki küçük düğmeler: bomba, taktik teçhizat ve destek.</li><li><b>Tek Başına:</b> dronlar çevrende uçar; telefonu çevirerek ara. Parlayan çekirdeğe vurursan iki kat hasar. Saldırı yükleyen düşmanı çekirdeğinden vurursan saldırısı bozulur.</li><li><b>Herkes Tek / Takım:</b> herkes aynı odada, aynı oda koduyla. Maç, lobide herkes “Rengimi tanıt” ile üst giysisinin rengini okutunca başlar; oyun kimin vurulduğunu bu renkle doğrular. Hasar yalnız kimliği doğrulanan oyuncuya işler: aynadaki yansıman, oyunda olmayan kişiler ve “TANINMADI / BELİRSİZ” yazanlar sayılmaz. Renkler birbirinden belirgin biçimde farklı olmalı; tanıtım 6 saat geçerlidir, üstünü değiştirirsen yeniden tanıt.</li><li>Odalar internet üzerinden kurulur; lobide kaç bağlantı sunucusunun açık olduğu yazar (biri yeter). Bağlanamazsan <b>Ayarlar → Bağlantı testi</b>'ne bak. Oda kodu her kuruluşta değişir.</li><li><b>Vurulunca</b> ekranın o kenarından kırmızı izler gelir, canın azaldıkça ekran kızarır. Çok oyunculuda 6 saniye vurulmadan kalırsan canın yavaşça dolar. Iskaladığın atışlar vurduğu yerde bir iki saniye iz bırakır.</li><li><b>Nereden vurduğun önemli:</b> bacak en az, kol az, gövde orta, baş en çok can götürür. Hiçbir silah tek atışta indiremez: en güçlüsüyle bile başa iki, gövdeye üç isabet gerekir.</li><li><b>Bomba gelirse</b> ekranda ne olduğunu, kimin attığını ve kalan süreyi görürsün. Patlamadan <b>TUT · GERİ AT</b>'a dokunursan bomba atana geri gider (en çok üç kez el değiştirir; yapışkan patlayıcı geri atılamaz). Yetişemiyorsan uzaklaş.</li><li><b>Dronlardan kaç:</b> dron ateş edince yana bir adım at ya da çekil; mermi solar ve yanından geçer. Işın ve dalış da aynı biçimde ıskalar. Yerinde durursan vurulursun.</li><li><b>Yıldız (★):</b> maç sonunda, rütbe atlayınca, günlük girişte ve sandıklardan kazanılır. Silahlar, parçalar, kaplamalar ve Mağaza paketleri yalnız yıldızla alınır; oyunda gerçek para yoktur.</li><li>Cephanelik'teki <b>▶ Dene</b> ile bir silahı almadan önce atış alanında deneyebilirsin.</li><li><b>Antrenman</b> (OYNA → Antrenman): bütün silahları denersin, altı adımda düğmeleri öğrenirsin; dronların ateş edip etmeyeceğini sen seçersin. <b>Tek Başına</b>'da Kolay, Normal ve Zor seçilir; Zor'da ödül 1,5 kattır.</li><li>İyi aydınlatılmış yerde oyna; karanlıkta algılama zayıflar. Aynalardan uzak dur.</li></ul>", [{ t: "Güvenlik kuralları", c: "g", fn: () => msg("Güvenlik", SAFETY) }, { t: "Tamam" }]);
+  msg("Nasıl oynanır", "<p><b>Telefonun silahın.</b> Arka kamera ekranda görünür; telefon, görüntüdeki insanları kendi içinde algılar. Nişan ortadayken <b>ATEŞ</b>'e basarsan vuruş sayılır; başa vuruş daha çok hasar verir.</p><ul><li><b>NİŞAN:</b> basılı tutunca silahı göze alır, görüntü yakınlaşır, sapma azalır.</li><li><b>⟳</b> şarjör değiştirir (boşalınca kendiliğinden de dolar). <b>⇄</b> öteki silaha geçer.</li><li>Sol alttaki küçük düğmeler: bomba, taktik teçhizat ve destek.</li><li><b>Tek Başına:</b> dronlar çevrende uçar; telefonu çevirerek ara. Parlayan çekirdeğe vurursan iki kat hasar. Saldırı yükleyen düşmanı çekirdeğinden vurursan saldırısı bozulur.</li><li><b>Herkes Tek / Takım:</b> herkes aynı odada, aynı oda koduyla. Maç, lobide herkes “Rengimi tanıt” ile üst giysisinin rengini okutunca başlar; oyun kimin vurulduğunu bu renkle doğrular. Hasar yalnız kimliği doğrulanan oyuncuya işler: aynadaki yansıman, oyunda olmayan kişiler ve “TANINMADI / BELİRSİZ” yazanlar sayılmaz. Renkler birbirinden belirgin biçimde farklı olmalı; tanıtım 6 saat geçerlidir, üstünü değiştirirsen yeniden tanıt.</li><li>Odalar internet üzerinden kurulur; lobide kaç bağlantı sunucusunun açık olduğu yazar (biri yeter). Bağlanamazsan <b>Ayarlar → Bağlantı testi</b>'ne bak. Oda kodu her kuruluşta değişir.</li><li><b>Vurulunca</b> ekranın o kenarından kırmızı izler gelir, canın azaldıkça ekran kızarır. Çok oyunculuda 6 saniye vurulmadan kalırsan canın yavaşça dolar. Iskaladığın atışlar vurduğu yerde bir iki saniye iz bırakır.</li><li><b>Nereden vurduğun önemli:</b> bacak en az, kol az, gövde orta, baş en çok can götürür. Hiçbir silah tek atışta indiremez: en güçlüsüyle bile başa iki, gövdeye üç isabet gerekir.</li><li><b>Bomba gelirse</b> ekranda ne olduğunu, kimin attığını ve kalan süreyi görürsün. Patlamadan <b>TUT · GERİ AT</b>'a dokunursan bomba atana geri gider (en çok üç kez el değiştirir; yapışkan patlayıcı geri atılamaz). Yetişemiyorsan uzaklaş.</li><li><b>Dronlardan kaç:</b> dron ateş edince yana bir adım at ya da çekil; mermi solar ve yanından geçer. Işın ve dalış da aynı biçimde ıskalar. Yerinde durursan vurulursun.</li><li><b>Yıldız (★):</b> maç sonunda, rütbe atlayınca, günlük girişte ve sandıklardan kazanılır. Silahlar, parçalar, kaplamalar ve Mağaza paketleri yalnız yıldızla alınır; oyunda gerçek para yoktur.</li><li>Cephanelik'teki <b>▶ Dene</b> ile bir silahı almadan önce atış alanında deneyebilirsin.</li><li><b>Antrenman</b> (OYNA → Antrenman): bütün silahları denersin, altı adımda düğmeleri öğrenirsin; dronların ateş edip etmeyeceğini sen seçersin. <b>Tek Başına</b>'da Kolay, Normal ve Zor seçilir; Zor'da ödül 1,5 kattır.</li><li>İyi aydınlatılmış yerde oyna; karanlıkta algılama zayıflar. Aynalardan uzak dur.</li>" +
+    "<li><b>Nişangâhın rengi:</b> kırmızı = doğrulanmış rakip · mavi = takım arkadaşın ya da korumalı oyuncu · gri “?” = kimliği belirsiz kişi (hasar işlemez).</li>" +
+    "<li><b>Hasar sayısı</b> önce soluk çıkar; kurucu onaylayınca netleşir. Soluk kalıp silinen sayı hasar vermemiştir.</li>" +
+    "<li><b>Hayatta Kalma:</b> süre dolana kadar dayan; zorluk 20 saniyede bir artar. <b>Zamanlı Mücadele:</b> süre içinde en çok hedefi vur; boşa atış puan götürür.</li>" +
+    "<li><b>Görevler ve Rozetler:</b> her gün 3, her hafta 3 görev gelir; tamamlayınca ★ ve XP kendiliğinden verilir. Yarıda bırakılan maç sayılmaz.</li>" +
+    "<li><b>Lobi:</b> herkes “Hazırım” deyince kurucu başlatır. Kurucu, takım etiketine dokunarak oyuncuyu öteki takıma alabilir. Maçta “BAĞLANTI ZAYIF” yazarsa internetini denetle.</li>" +
+    "<li><b>Ayarlar:</b> ses, efekt ve müzik düzeyi; görüntü kalitesi (oyun yavaşsa Düşük seç); ortam ışığına uyum. Her sayfadaki “?” o sayfayı kısaca anlatır.</li></ul>", [{ t: "Güvenlik kuralları", c: "g", fn: () => msg("Güvenlik", SAFETY) }, { t: "Tamam" }]);
 }
 /* ---------------- oyuna giriş: izinler, kamera, model ---------------- */
 let prepCancel = false;
@@ -5238,11 +5583,48 @@ async function prep(det = true) {
 }
 async function launch(mode, arg) {
   UI.again = () => launch(mode, arg); if (!(await prep(mode === "alan"))) return;
-  if (mode === "solo") { soloStart(arg); uiMatchStart(); } else if (mode === "ant") { antStart(arg); uiMatchStart(); trainHud(); } else alanStart();
+  if (mode === "solo") { soloStart(arg); uiMatchStart(); } else if (mode === "ant") { antStart(arg); uiMatchStart(); trainHud(); } else if (KINDS[mode]) { kindStart(mode, arg && arg.t, arg && arg.dif); uiMatchStart(); } else alanStart();
 }
+/* v.13: mod bilgileri — her mod için ad, kısa açıklama, oyuncu sayısı, kazanma koşulu, süre, görev ve hedefler */
+const MODES = {
+  ant: { n: "Antrenman", pl: "1 oyuncu", ds: "Silahları ve düğmeleri altı kısa adımda öğren. Bütün silahlar denenebilir.", win: "Kazanma ya da yenilgi yok.", dur: "Süresiz", goal: "Altı adımı tamamla; nişan almayı, doldurmayı ve kaçmayı öğren." },
+  solo: { n: "Tek Başına", pl: "1 oyuncu", ds: "Dron dalgalarına karşı dayan. Her beşinci dalgada bir patron gelir.", win: "Bitiş çizgisi yok: ulaştığın dalga sonucundur; her zorlukta en iyin ayrı tutulur.", dur: "Canın bitene kadar", goal: "En iyi dalganı geç, patronları indir, mermilerden yer değiştirerek kaç." },
+  hayatta: { n: "Hayatta Kalma", pl: "1 oyuncu", ds: "Süre dolana kadar hayatta kal. Dronlar durmadan gelir, zorluk 20 saniyede bir artar.", win: "Süre bittiğinde hâlâ ayaktaysan kazanırsın.", dur: "2, 3 ya da 5 dakika", goal: "Canını koru: mermilerden kaç, can ganimetlerini topla. Başarırsan ödül ve sandık kazanırsın." },
+  zaman: { n: "Zamanlı Mücadele", pl: "1 oyuncu", ds: "Süre içinde olabildiğince çok hedef vur. Hedef dronlar ateş etmez.", win: "Rakip yok: puanın kendi en iyinle yarışır.", dur: "60 ya da 90 saniye", goal: "İsabet +10 · çekirdek vuruşu +20 · indirme +25 · ıska −2. Boşa atış puan götürür." },
+  ffa: { n: "Herkes Tek (Serbest Mücadele)", pl: "2–4 oyuncu, aynı odada", ds: "Herkes kendi adına oynar; her oyuncunun skoru ayrıdır.", win: "Son kalan kazanır. Süre biterse en çok rakip indiren kazanır.", dur: "3, 5 ya da 8 dakika (kurucu seçer)", goal: "Canlarını koru, rakipleri saf dışı bırak. Hasar yalnız kimliği doğrulanan oyuncuya işler." },
+  takim: { n: "Takım (Takım Mücadelesi)", pl: "2–6 oyuncu, aynı odada", ds: "Turuncu ve Mavi takımlar. Takım arkadaşına hasar verilmez; takım skorları ayrı tutulur.", win: "Rakip takımı saf dışı bırakan turu alır; turların çoğunu alan takım kazanır.", dur: "Tur başına 3 dakika · 1, 3 ya da 5 tur", goal: "Takımınla birlikte hareket et; son ayakta kalan takım ol." }
+};
+function modeInfo(mode) { const M = MODES[mode]; if (!M) return; msg(M.n, "<p>" + esc(M.ds) + "</p><div class='mt'><i>Oyuncu</i><span>" + esc(M.pl) + "</span><i>Kazanma</i><span>" + esc(M.win) + "</span><i>Süre</i><span>" + esc(M.dur) + "</span><i>Hedef</i><span>" + esc(M.goal) + "</span></div>", [{ t: "Kapat", c: "g" }, { t: "Oyna", fn: () => goPlay(mode) }]); }
+/* Hayatta Kalma / Zamanlı Mücadele: süre (ve Hayatta Kalma'da zorluk) seçimi; son seçim hatırlanır */
+function kindDialog(kind) {
+  const K = KINDS[kind], M = MODES[kind], KS = SV.set.kT || (SV.set.kT = {}); let t = K.t.indexOf(KS[kind]) >= 0 ? KS[kind] : K.d, dif = DIFS[SV.set.dif] ? SV.set.dif : "normal"; const col = { kolay: "#37d67a", normal: "#ffb020", zor: "#ff6b5e" }, lab = s2 => s2 >= 120 ? s2 / 60 + " dakika" : s2 + " saniye";
+  const best = kind === "zaman" ? "En iyi puanın: <b class='am'>" + (SV.st.zamBest || 0) + "</b>" : "En uzun dayanman: <b class='am'>" + mmss(SV.st.hayBest || 0) + "</b>";
+  msg(M.n, "<p>" + esc(M.ds) + "</p><div class='mt' style='margin-bottom:8px'><i>Kazanma</i><span>" + esc(M.win) + "</span><i>Hedef</i><span>" + esc(M.goal) + "</span></div><div class='sth' style='margin:4px 0'>SÜRE</div><div class='chips' id='kT'>" + K.t.map(s2 => "<button class='chip' data-t='" + s2 + "'>" + lab(s2) + "</button>").join("") + "</div>" +
+    (kind === "hayatta" ? "<div class='sth' style='margin:8px 0 4px'>ZORLUK</div><div class='chips' id='kD'>" + Object.keys(DIFS).map(k => "<button class='chip' data-d='" + k + "' style='color:" + col[k] + "'>" + DIFS[k].n + "</button>").join("") + "</div>" : "") + "<p class='mu' style='font-size:12.5px;margin-top:8px'>" + best + "</p>",
+    [{ t: "Vazgeç", c: "g" }, { t: "Başla", fn: () => { KS[kind] = t; if (kind === "hayatta") SV.set.dif = dif; persist(); launch(kind, { t, dif }); } }]);
+  const draw = () => { for (const b of $("kT").children) b.classList.toggle("sel", +b.dataset.t === t); if ($("kD")) for (const b of $("kD").children) b.classList.toggle("sel", b.dataset.d === dif); };
+  for (const b of $("kT").children) b.onclick = () => { sfx("tab"); t = +b.dataset.t; draw(); }; if ($("kD")) for (const b of $("kD").children) b.onclick = () => { sfx("tab"); dif = b.dataset.d; draw(); }; draw();
+}
+/* v.13: görevler (günlük, haftalık) ve rozetler. İlerleme maç / görev sonunda, doğrulanmış sonuçlardan işlenir; ödül kendiliğinden ve bir kez verilir */
+function questLeft() { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), h = (e - n) / 36e5; return h >= 1 ? Math.floor(h) + " saat" : Math.max(1, Math.round(h * 60)) + " dakika"; }
+function uiQuest(tab) {
+  scr("quest"); UI.show = null; UI.qTab = tab || UI.qTab || "g"; $("qCoin").textContent = fmt(SV.coins); const R = questRows(), A = achRows(), got = A.filter(a => a.ok).length;
+  $("qTabs").innerHTML = [["g", "Görevler"], ["r", "Rozetler " + got + "/" + A.length]].map(t => "<button class='chip" + (UI.qTab === t[0] ? " sel" : "") + "' data-q='" + t[0] + "'>" + t[1] + "</button>").join(""); for (const b of $("qTabs").children) b.onclick = () => { sfx("tab"); uiQuest(b.dataset.q); };
+  const row = q => "<div class='qr" + (q.ok ? " ok" : "") + "'><div class='qn'><b>" + esc(q.n) + "</b><small>" + (q.ok ? "Tamamlandı · ödül verildi" : q.cur + " / " + q.need) + "</small></div><div class='qp'><div class='pb'><i style='width:" + Math.round(q.cur / q.need * 100) + "%'></i></div></div><div class='qw'>" + (q.ok ? "✓" : "★ " + q.coins + " · " + q.xp + " XP") + "</div></div>";
+  let h = "";
+  if (UI.qTab === "g") { const wd = (new Date().getDay() + 6) % 7, wl = 7 - wd;
+    h += "<div class='sth'>GÜNLÜK GÖREVLER · yenilenmesine " + questLeft() + "</div>" + R.d.map(row).join("") + "<div class='sth' style='margin-top:6px'>HAFTALIK GÖREVLER · yenilenmesine " + wl + " gün</div>" + R.w.map(row).join("") +
+      "<p class='mu' style='font-size:11.5px;line-height:1.4;margin-top:4px'>İlerleme maç ya da görev bittiğinde işlenir; yarıda bırakılan maç sayılmaz. Çok oyunculuda yalnız kurucunun onayladığı isabetler ve maç sonucu sayılır. Antrenman ve Atış Alanı görevlere dahil değildir. Tamamlanan görevin ★ ve XP ödülü kendiliğinden, bir kez verilir.</p>"; }
+  else h += "<div class='sth'>ROZETLER · " + got + " / " + A.length + " kazanıldı</div><div class='ach'>" + A.map(a => "<div class='ac" + (a.ok ? " ok" : "") + "'><span class='ic'>" + a.ic + "</span><b>" + esc(a.n) + "</b><small>" + esc(a.ds) + "</small>" + (a.ok ? "<small style='color:#37d67a;font-weight:800'>Kazanıldı · " + esc(a.day) + "</small>" : "<div class='pb'><i style='width:" + Math.round(a.cur / a.need * 100) + "%'></i></div><small>" + a.cur + " / " + a.need + " · ödül ★ " + a.coins + " · " + a.xp + " XP</small>") + "</div>").join("") + "</div>";
+  $("qBody").innerHTML = h;
+}
+/* maç sonu penceresine eklenen bölüm: tamamlanan görevler ve açılan rozetler */
+function xpBarHtml(E) { const gain = (E.xp || 0) + (E.prog ? E.prog.xp : 0); if (!gain || E.again) return ""; const r1 = rankOf(SV.xp), r0 = rankOf(Math.max(0, SV.xp - gain)), up = r1.lv > r0.lv, a = up ? 0 : r0.k, top = r1.lv >= RANKS.length - 1;   /* v.16: rütbe çubuğu, kazanılan XP ile eski yerinden yeni yerine dolar */
+  return "<div class='xpw" + (up ? " up" : "") + "' data-a='" + (a * 100).toFixed(1) + "' data-b='" + (r1.k * 100).toFixed(1) + "'><div class='rw' style='font-size:12px'><b>" + esc(RANKS[r1.lv]) + "</b><span class='gr'></span><span class='mu'>" + (top ? "en yüksek rütbe" : fmt(SV.xp - r1.cur) + " / " + fmt(r1.next - r1.cur) + " XP") + "</span></div><div class='xpb'><i style='--a:" + (a * 100).toFixed(1) + "%;--b:" + (r1.k * 100).toFixed(1) + "%'></i></div></div>"; }
+function progHtml(pg) { if (!pg || (!pg.quests.length && !pg.achs.length)) return ""; let ri = 1; return "<div class='pn' style='padding:8px 10px;border-radius:10px;margin-top:6px'>" + pg.quests.map(q => "<div class='rwi' style='--i:" + (ri++) + ";font-size:13px'>✓ <b>Görev tamamlandı</b> (" + q.per + "): " + esc(q.n) + " <b class='am'>★ +" + q.coins + " · +" + q.xp + " XP</b></div>").join("") + pg.achs.map(a => "<div class='rwi' style='--i:" + (ri++) + ";font-size:13px'>" + a.ic + " <b>Rozet kazandın: " + esc(a.n) + "</b> <b class='am'>★ +" + a.coins + " · +" + a.xp + " XP</b></div>").join("") + "</div>"; }
 function goPlay(mode) {
   const run = () => {
-    if (mode === "ffa" || mode === "takim") roomDialog(mode); else if (mode === "ant") antDialog();
+    if (mode === "ffa" || mode === "takim") roomDialog(mode); else if (mode === "ant") antDialog(); else if (KINDS[mode]) kindDialog(mode);
     else if (mode === "solo" && !(TEST && !/[?&]dif=1/.test(QS))) difDialog(); else launch(mode);
   };
   if (!SV.safetyOk) uiSafety(run); else run();
@@ -5303,28 +5685,48 @@ function qrDraw(cv, text) { try { const q = qrcode(0, "M"); q.addData(text); q.m
 function lobbyNet() { const e = $("lobNet"); if (!e) return; if (NET.mode === "solo" || NET.local === 2 || !NET.sig) { e.textContent = ""; return; } const ok = !!NET.sig.open, bad = "<span style='color:#ff6b5e'>○ Sunucularla bağ koptu; yeniden bağlanılıyor…</span>";
   const k = NET.sig.mq ? " (" + NET.sig.okN + "/" + NET.sig.total + " sunucu)" : ""; e.innerHTML = NET.isHost ? (ok ? "<span style='color:#37d67a'>● Oda açık" + k + "</span> <span class='mu'>· arkadaşların katılana dek bu ekranda kal</span>" : bad) : ok ? "" : bad; }
 NET.onSig = () => { if (UI.scr === "lobby") lobbyNet(); };
+/* v.12 lobi: oda kodu + kopyala, oyuncu sayısı ve hazır özeti, takımlara göre gruplanmış liste (kurucu, hazır, SEN, bağlantı noktası),
+   kurucuya oyuncuyu takımlar arasında taşıma ve dengeleme, "başlamak için ne eksik" satırı. Oda kurma, katılma ve bağlantı mekanizması aynıdır. */
+/* bağlantı sağlığı: 0 iyi · 1 zayıf (son yanıt 6,5 sn'den eski) · 2 yanıt yok. Kurucu her misafiri, misafir yalnız kurucuyu görür; ağ katmanındaki "son görülme" okunur */
+function lobbyLink(id) { if (id === G.myId || NET.local === 2 || NET.mode === "solo") return 0; if (!NET.isHost && id !== NET.hostId) return -1; const L = NET.links.get(NET.isHost ? id : NET.hostId); if (!L || !L.open) return 2; if (typeof L.seen !== "number") return 0; const age = nowS() - L.seen; return age > 12 ? 2 : age > 6.5 ? 1 : 0; }
+function lobbyDots() { for (const e of document.querySelectorAll("#lobP [data-cn]")) { const k = lobbyLink(e.dataset.cn); e.className = "cn" + (k === 2 ? " b" : k === 1 ? " w" : ""); e.title = k === 2 ? "yanıt yok" : k === 1 ? "bağlantı zayıf" : "bağlı"; } }
+setInterval(() => { if (UI.scr === "lobby") lobbyDots(); }, 2000);
 function uiLobby() {
   if (G.state !== "lobi" && G.state !== "end") return; if (UI.scan) return; if (UI.scr !== "lobby" && G.state === "end") return;   /* maç sonu penceresi açıkken lobi arkada beklesin; "Lobiye dön" ile gelinir */
-  scr("lobby"); detRun(false); UI.show = null; wakeOn(); lobbyNet(); const host = NET.isHost, me = G.PL[G.myId], tk = G.mode === "takim";
+  scr("lobby"); detRun(false); UI.show = null; wakeOn(); lobbyNet(); const host = NET.isHost, me = G.PL[G.myId], tk = G.mode === "takim", lim = tk ? 6 : 4;
+  { const n = G.order.length, key = NET.code + ":" + G.mode; if (UI.lobK === key && UI.lobN != null && n !== UI.lobN) sfx(n > UI.lobN ? "join" : "leave"); if (UI.lobK === key && tk && me && UI.lobT != null && me.team !== UI.lobT) sfx("team"); UI.lobK = key; UI.lobN = n; UI.lobT = me ? me.team : null; }   /* v.15: katılma / ayrılma / takım değişimi sesi */
   $("lobM").textContent = (tk ? "TAKIM" : "HERKES TEK") + " · ODA KODU"; $("code").textContent = NET.code || "----"; if (UI.qr !== NET.code) { UI.qr = NET.code; qrDraw($("qr"), joinLink()); }
-  const P = $("lobP"); P.innerHTML = ""; const need = G.order.length >= 2, miss = G.order.filter(id => G.PL[id] && !G.PL[id].sig);
-  for (const id of G.order) { const p = G.PL[id]; if (!p) continue; const d = document.createElement("div"); d.className = "pl"; const cv = document.createElement("canvas"); cv.width = 132; cv.height = 102; cardMini(cv, p); d.appendChild(cv); d.insertAdjacentHTML("beforeend", "<span class='nm'><b>" + esc(p.name) + "</b><small>" + RANKS[p.lv || 0] + "</small></span>");
-    d.insertAdjacentHTML("beforeend", (tk ? "<span class='tm' style='background:" + TEAM[p.team].c + ";color:#111'>" + TEAM[p.team].n + "</span>" : "") + (p.sig ? "<span class='sw' style='background:" + sigColor(p.sig) + "'></span>" : "<span class='sw no'>?</span>") + "<small class='mu rk' style='font-size:11px'>" + (p.sig ? "renk tanıtıldı" : need ? "<b style='color:#ff6b5e'>renk yok</b>" : "renk yok") + "</small><span class='ok' style='color:" + (id === NET.hostId ? "#ffb020" : p.ready ? "#37d67a" : "#8b98a8") + "'>" + (id === NET.hostId ? "KURUCU" : p.ready ? "HAZIR" : "bekliyor") + (id === G.myId ? " · SEN" : "") + ((NET.isHost ? id !== G.myId && netKind(id) === "yedek" : id === NET.hostId && netKind(id) === "yedek") ? "<small class='mu' style='display:block;font-weight:600;font-size:10px'>yedek yol</small>" : "") + "</span>"); P.appendChild(d); }
+  const P = $("lobP"); P.innerHTML = ""; const need = G.order.length >= 2, miss = G.order.filter(id => G.PL[id] && !G.PL[id].sig), notR = G.order.filter(id => G.PL[id] && id !== NET.hostId && !G.PL[id].ready), sim = recSimilar();
+  $("lobN").textContent = G.order.length + " / " + lim + " oyuncu"; $("lobRd").textContent = G.order.length < 2 ? "arkadaşların bekleniyor" : notR.length ? (G.order.length - 1 - notR.length) + " hazır · " + notR.length + " bekliyor" : "herkes hazır";
+  const row = id => { const p = G.PL[id]; if (!p) return; const d = document.createElement("div"); d.className = "pl" + (id === G.myId ? " me" : ""); if (tk) d.style.borderLeft = "4px solid " + TEAM[p.team].c; const cv = document.createElement("canvas"); cv.width = 132; cv.height = 102; cardMini(cv, p); d.appendChild(cv);
+    const isH = id === NET.hostId, lk = lobbyLink(id);
+    d.insertAdjacentHTML("beforeend", "<span class='nm'><b>" + esc(p.name) + "</b><small>" + RANKS[p.lv || 0] + "</small></span>");
+    d.insertAdjacentHTML("beforeend", (tk ? "<span class='tm" + (host ? " mv" : "") + "'" + (host ? " data-tm='" + id + "' title='Takımını değiştir'" : "") + " style='background:" + TEAM[p.team].c + ";color:#111'>" + TEAM[p.team].n + (host ? " ⇄" : "") + "</span>" : "") + (p.sig ? "<span class='sw' style='background:" + sigColor(p.sig) + "'></span>" : "<span class='sw no'>?</span>") + "<small class='mu rk' style='font-size:11px'>" + (p.sig ? "renk tanıtıldı" : need ? "<b style='color:#ff6b5e'>renk yok</b>" : "renk yok") + "</small><span class='ok' style='color:" + (isH ? "#ffb020" : p.ready ? "#37d67a" : "#8b98a8") + "'>" + (isH ? "KURUCU" : p.ready ? "HAZIR" : "bekliyor") + (id === G.myId ? " · SEN" : "") + ((NET.isHost ? id !== G.myId && netKind(id) === "yedek" : isH && netKind(id) === "yedek") ? "<small class='mu' style='display:block;font-weight:600;font-size:10px'>yedek yol</small>" : "") + "</span>" + (lk >= 0 && id !== G.myId ? "<i class='cn" + (lk === 2 ? " b" : lk === 1 ? " w" : "") + "' data-cn='" + id + "' title='" + (lk === 2 ? "yanıt yok" : lk === 1 ? "bağlantı zayıf" : "bağlı") + "'></i>" : "")); P.appendChild(d); };
+  if (tk) for (const t of [0, 1]) { const ids = G.order.filter(id => G.PL[id] && G.PL[id].team === t); P.insertAdjacentHTML("beforeend", "<div class='tmh' style='color:" + TEAM[t].c + "'>" + TEAM[t].n + " TAKIM · " + ids.length + " oyuncu<i style='background:" + TEAM[t].c + "'></i></div>"); if (!ids.length) P.insertAdjacentHTML("beforeend", "<p class='mu' style='font-size:12px;margin:2px 4px 6px'>Bu takımda henüz kimse yok.</p>"); ids.forEach(row); }
+  else G.order.forEach(row);
   if (G.order.length < 2) P.insertAdjacentHTML("beforeend", "<p class='mu' style='font-size:12.5px;margin:6px 2px'>Arkadaşların bu kodu yazsın ya da QR'ı telefon kamerasıyla okutsun.</p>");
   if (G.order.length >= 2 && miss.length) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ffcf7a'>Maç, herkes “Rengimi tanıt”ı yapınca başlar: hasarın doğru oyuncuya işlemesi için hedefin kimliği renkle doğrulanır. Eksik: <b>" + esc(miss.map(id => G.PL[id].name).join(", ")) + "</b>.</p>");
-  for (const pr of recSimilar()) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ff9a8a'><b>" + esc(pr[0]) + "</b> ile <b>" + esc(pr[1]) + "</b> çok benzer renkte: oyun ikisini ayırt edemez, bu yüzden maç başlamaz. Biri üstünü değiştirip ya da üstüne farklı renkte bir şey giyip yeniden tanıtsın.</p>");
+  for (const pr of sim) P.insertAdjacentHTML("beforeend", "<p style='font-size:12px;margin:6px 2px;color:#ff9a8a'><b>" + esc(pr[0]) + "</b> ile <b>" + esc(pr[1]) + "</b> çok benzer renkte: oyun ikisini ayırt edemez, bu yüzden maç başlamaz. Biri üstünü değiştirip ya da üstüne farklı renkte bir şey giyip yeniden tanıtsın.</p>");
   /* kurallar */ const R = G.rules, opt = (k, vals, lab) => "<div style='margin-bottom:8px'><div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:3px'>" + lab + "</div><div class='chips'>" + vals.map(v => host ? "<button class='chip" + (R[k] === v[0] ? " sel" : "") + "' data-k='" + k + "' data-v='" + JSON.stringify(v[0]) + "'>" + v[1] + "</button>" : (R[k] === v[0] ? "<span class='chip sel'>" + v[1] + "</span>" : "")).join("") + "</div></div>";
   $("lobRules").innerHTML = (tk ? opt("rounds", [[1, "Tek tur"], [3, "3 turun 2'si"], [5, "5 turun 3'ü"]], "TUR") + opt("rlives", [[1, "1 can"], [2, "2 can"]], "TUR BAŞI CAN") : opt("lives", [[1, "1"], [3, "3"], [5, "5"]], "CAN") + opt("time", [[3, "3 dk"], [5, "5 dk"], [8, "8 dk"]], "SÜRE")) + opt("even", [[false, "Parçalar sayılır"], [true, "Herkes eşit"]], "CEPHANELİK KURALI") + "<div style='margin-bottom:8px'><div class='mu' style='font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:3px'>OYUNCU TANIMA</div><div class='chips'><span class='chip sel'>Renkle tanı · zorunlu</span></div></div><div class='mu' style='font-size:11.5px;line-height:1.35'>Hasar yalnızca kimliği renkle doğrulanan oyuncuya işler. Aynadaki yansıman, takım arkadaşın, oyunda olmayan kişiler ve kimliği belirsiz kalanlar vuruş sayılmaz.</div>";
   if (host) for (const b of $("lobRules").querySelectorAll("[data-k]")) b.onclick = () => { G.rules[b.dataset.k] = JSON.parse(b.dataset.v); sfx("tab"); lobbySync(); };
-  $("lTeam").style.display = tk ? "" : "none"; const go = $("lGo"); go.textContent = host ? (G.state === "end" ? "Yeni maç" : "Başlat") : me && me.ready ? "Hazır değilim" : "Hazırım"; go.disabled = host && G.order.length < 2;
+  $("lTeam").style.display = tk ? "" : "none"; $("lBal").style.display = tk && host ? "" : "none"; const go = $("lGo"); go.textContent = host ? (G.state === "end" ? "Yeni maç" : "Başlat") : me && me.ready ? "Hazır değilim" : "Hazırım"; go.disabled = host && G.order.length < 2;
+  /* başlamak için ne eksik (kurucuya) / ne yapmalı (misafire). Düğme tıklanabilir kalır: eksik varken basılırsa nedeni ayrıntılı pencerede de gösterilir */
+  const why = []; if (G.order.length < 2) why.push("en az 2 oyuncu"); else { if (tk) { const a = G.order.filter(id => G.PL[id] && G.PL[id].team === 0).length; if (a === 0 || a === G.order.length) why.push("iki takımda da en az bir oyuncu"); } if (notR.length) why.push("hazır olmayan: " + notR.map(id => G.PL[id].name).join(", ")); if (miss.length) why.push("rengini tanıtmayan: " + miss.map(id => G.PL[id].name).join(", ")); if (sim.length) why.push("çok benzer renkler"); }
+  $("lobWhy").innerHTML = host ? (why.length ? "Başlamak için eksik → " + esc(why.join(" · ")) : "<span style='color:#37d67a'>Herkes hazır. Başlatabilirsin.</span>") : me && !me.sig ? "Önce “Rengimi tanıt”, sonra “Hazırım”." : me && me.ready ? "<span style='color:#37d67a'>Hazırsın. Kurucunun başlatması bekleniyor.</span>" : "Hazır olunca “Hazırım”a bas.";
+  go.classList.toggle("wait", host && why.length > 0); go.classList.toggle("g", !host && !!(me && me.ready));
 }
 function lobbyBind() {
-  $("lGo").onclick = () => { sfx("click"); if (NET.isHost) { const nr = G.order.filter(id => id !== G.myId && !G.PL[id].ready); if (nr.length) { toast(nr.map(id => G.PL[id].name).join(", ") + " hazır değil"); return; } const start = () => { G.state = "lobi"; hostStart(); }, miss = G.order.filter(id => !G.PL[id].sig), sim = recSimilar();
+  $("lGo").onclick = () => { const me0 = G.PL[G.myId]; sfx(NET.isHost || !me0 || me0.ready ? "click" : "ready"); if (NET.isHost) { const nr = G.order.filter(id => id !== G.myId && !G.PL[id].ready); if (nr.length) { toast(nr.map(id => G.PL[id].name).join(", ") + " hazır değil"); return; } const start = () => { G.state = "lobi"; hostStart(); }, miss = G.order.filter(id => !G.PL[id].sig), sim = recSimilar();
       /* v.9: kimlik doğrulanamayacaksa maç başlamaz ("Tanımasız başlat" kaldırıldı: yanlış oyuncunun canını düşüren yol buydu) */
       if (miss.length) { msg("Rengini tanıtmayan var", "<p><b>" + esc(miss.map(id => G.PL[id].name).join(", ")) + "</b> rengini tanıtmadı.</p><p class='mu'>Hasarın doğru oyuncuya işlemesi için hedefin kimliği renkle doğrulanır; bu yüzden herkes “Rengimi tanıt”ı yapmadan maç başlamaz.</p>", [{ t: "Tamam", c: "g" }]); return; }
       if (sim.length) { msg("Çok benzer renkler", "<p>" + sim.map(pr => "<b>" + esc(pr[0]) + "</b> ile <b>" + esc(pr[1]) + "</b>").join(", ") + " çok benzer renkte.</p><p class='mu'>Oyun ikisini ayırt edemez ve yanlış oyuncunun canı düşebilir; bu yüzden maç başlamaz. Biri üstünü değiştirip ya da üstüne farklı renkte bir şey giyip yeniden tanıtsın.</p>", [{ t: "Tamam", c: "g" }]); return; }
       start(); } else { const me = G.PL[G.myId]; if (me) netToHost({ t: "upd", ready: !me.ready }); } };
-  $("lLeave").onclick = () => { sfx("click"); matchAbort(); }; $("lTeam").onclick = () => { const me = G.PL[G.myId]; if (!me) return; sfx("tab"); if (NET.isHost) { me.team = 1 - me.team; lobbySync(); } else netToHost({ t: "upd", team: 1 - me.team }); };
+  $("lLeave").onclick = () => { sfx("click"); matchAbort(); }; $("lTeam").onclick = () => { const me = G.PL[G.myId]; if (!me) return; sfx("tab"); if (NET.isHost) lobbyTeamSet(G.myId, 1 - me.team); else netToHost({ t: "upd", team: 1 - me.team, ready: false }); };   /* v.12: takım değiştiren misafirin "hazır"ı sıfırlanır */
+  $("lCopy").onclick = async () => { sfx("click"); const c = NET.code || ""; let ok = false; try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(c); ok = true; } } catch (e) { }
+    if (!ok) { try { const t = document.createElement("textarea"); t.value = c; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); document.body.removeChild(t); } catch (e) { } } toast(ok ? "Oda kodu kopyalandı: " + c : "Kopyalanamadı. Kod: " + c); };
+  $("lBal").onclick = () => { sfx("tab"); if (lobbyBalance()) toast("Takımlar dengelendi"); else toast("Takımlar zaten dengeli"); };
+  $("lobP").onclick = e => { const el = e.target && e.target.closest ? e.target.closest("[data-tm]") : null; if (!el || !NET.isHost) return; const p = G.PL[el.dataset.tm]; if (!p) return; sfx("tab"); lobbyTeamSet(p.id, 1 - p.team); };                    /* kurucu: oyuncuyu öteki takıma taşı */
   $("lShare").onclick = async () => { const u = joinLink(), t = "OSEA ARENA odama katıl. Kod: " + NET.code; try { if (navigator.share) await navigator.share({ title: "OSEA ARENA", text: t, url: u }); else { await navigator.clipboard.writeText(t + " " + u); toast("Bağlantı kopyalandı"); } } catch (e) { } };
   $("lScan").onclick = () => scanStart(); $("scanX").onclick = () => { DET.scanStop = true; }; 
   $("ldX").onclick = () => { prepCancel = true; ov("oLoad", false); camStop(); }; $("qr").onclick = qrBig;
@@ -5336,34 +5738,57 @@ async function scanStart() {
   if (sig) { SV.sig = sig; SV.sigT = Date.now(); persist(true); sfx("buy"); toast("Rengin tanıtıldı"); if (NET.isHost) { G.PL[G.myId].sig = sig; lobbySync(); } else netToHost({ t: "upd", sig }); } else if (!DET.scanStop) toast("Renk okunamadı: ışığı aç, üst giysin kadrajda olsun, yeniden dene", 3500); scr("lobby"); uiLobby();
 }
 /* ---------------- maç başı / sonu ---------------- */
-function uiMatchStart() { ov("oMsg", false); scr("hud"); UI.show = null; hudSetup(); detRun(G.mode !== "solo"); }
+function uiMatchStart() { ov("oMsg", false); scr("hud"); UI.show = null; hudSetup(); detRun(G.mode !== "solo"); briefShow(); }
+/* v.12: maç başı bilgilendirme kartı — geri sayım boyunca görünür, maç başlayınca kendiliğinden kalkar. Kip, kural, oyuncular / takımlar, silahın, bağlantı */
+function briefShow() { const e = $("brief"); if (!e) return; if (G.mode !== "ffa" && G.mode !== "takim") { briefHide(); return; } sfx("brief"); const tk = G.mode === "takim", R = G.rules || {}, me = G.PL[G.myId] || {};
+  const nm = ids => ids.map(id => { const p = G.PL[id]; return "<span style='white-space:nowrap" + (id === G.myId ? ";font-weight:900;color:#fff" : "") + "'>" + esc(p ? p.name : "?") + (id === NET.hostId ? " ★" : "") + (id === G.myId ? " (sen)" : "") + "</span>"; }).join(" · ") || "<span class='mu'>—</span>";
+  const ln = (k, v) => "<div class='bl'><i>" + k + "</i><span>" + v + "</span></div>", lk = lobbyLink(NET.hostId);
+  let h = "<div class='bt'><b>" + (tk ? "TAKIM MAÇI" : "HERKES TEK") + "</b><span>" + (tk ? "Tur " + (G.round || 1) + (R.rounds > 1 ? " · " + R.rounds + " turun " + Math.ceil(R.rounds / 2) + "'" + (R.rounds === 3 ? "si" : "ü") + "nü alan kazanır" : " · tek tur") : G.order.length + " oyuncu") + "</span></div>";
+  h += ln("Kural", tk ? "Tur başı " + R.rlives + " can · tur süresi 3 dk · rakip takımı saf dışı bırak" : R.lives + " can · " + R.time + " dk · son kalan ya da en çok indiren kazanır");
+  if (tk) { for (const t of [0, 1]) h += ln("<b style='color:" + TEAM[t].c + "'>" + TEAM[t].n + "</b>", nm(G.order.filter(id => G.PL[id] && G.PL[id].team === t)) + (me.team === t ? " <span class='mu'>← takımın</span>" : "")); h += ln("Unutma", "Takım arkadaşına atış hasar vermez; nişanda <b style='color:#36c5f0'>DOST</b> yazar."); }
+  else h += ln("Oyuncular", nm(G.order));
+  h += ln("Silahın", G.wp.map(w => esc(WBY[w.id] ? WBY[w.id].n : w.id)).join(" + ") + (R.even ? " <span class='mu'>· herkes eşit (parçasız)</span>" : ""));
+  h += ln("Bağlantı", NET.isHost ? "Oda senin telefonunda (kurucu). Maç boyunca oyunu kapatma." : lk === 0 ? "<span style='color:#37d67a'>Kurucuyla bağlantı iyi</span>" : lk === 1 ? "<span style='color:#ffb020'>Kurucuyla bağlantı zayıf</span>" : "<span style='color:#ff6b5e'>Kurucudan yanıt yok</span>");
+  e.innerHTML = h; e.className = "on"; HUD.brief = true; $("hud").classList.add("brf"); }
+function briefHide() { const e = $("brief"); if (e) e.className = ""; HUD.brief = false; $("hud").classList.remove("brf"); }
+/* v.12: kurucuyla bağlantı kopunca açık uyarı. Oda kurucunun telefonunda yaşar; kurucu devri yapılmaz (güvenli değil), maç iptal olur ve menüye dönülür */
+function uiLost(st, code, mode) { sfx("lost"); const mid = st === "play" || st === "count" || st === "rend";
+  msg("Kurucuyla bağlantı koptu", "<p>Kurucunun telefonu kapanmış, uyumuş ya da interneti kesilmiş olabilir. Oda kurucunun telefonunda durur; o olmadan maç sürdürülemez.</p>" + (mid ? "<p class='mu'>Yarım kalan maç sayılmadı: ödül ve istatistik işlenmedi.</p>" : "") + "<p class='mu'>Kurucu odayı yeniden kurarsa yeni kodla katılabilirsin" + (code ? "; aynı oda hâlâ açıksa <b style='letter-spacing:.18em;color:#e9eef5'>" + esc(code) + "</b> koduyla yeniden deneyebilirsin" : "") + ".</p>",
+    [{ t: "Menü", c: "g", fn: uiMenu }].concat(code ? [{ t: "Yeniden katıl", fn: () => { uiMenu(); roomDialog(mode === "takim" ? "takim" : "ffa", code); } }] : [])); }
 /* çok oyunculu maç sonu: önce büyük KAZANDIN / KAYBETTİN yazısı, ardından sonuç penceresi */
 function vicShow(E) { const v = $("vic"), k = E.draw ? "d" : E.won ? "w" : "l"; v.className = "on " + k; v.innerHTML = "<small>" + (E.won && !E.draw ? "ZAFER" : "MAÇ BİTTİ") + "</small><b class='cnd'>" + (E.draw ? "BERABERE" : E.won ? "KAZANDIN" : "KAYBETTİN") + "</b>"; buzz(E.won ? [40, 60, 40, 60, 120] : [200]); }
 function uiMatchEnd() {
   const E = G.endInfo; if (!E) return; hudRelease();
+  /* v.16: tek kişilik modlarda da kısa bitiş yazısı (1,4 sn), sonra sonuç penceresi. Testte yalnız ?gecis=1 ile açılır */
+  if (E.solo && !(TEST && !/[?&]gecis=1/.test(QS))) { if (!E.splashT) { E.splashT = performance.now(); const v = $("vic"), big = E.kind === "zaman" ? "SÜRE DOLDU" : E.kind === "hayatta" && E.won ? "HAYATTA KALDIN" : "GÖREV BİTTİ", sm = E.kind === "zaman" ? E.score + " PUAN" : E.kind === "hayatta" ? mmss(E.el) + " DAYANDIN" : "DALGA " + E.wave;
+      v.className = "on " + (E.kind === "hayatta" && E.won ? "w" : E.kind === "zaman" ? "d" : "l"); v.innerHTML = "<small>" + sm + "</small><b class='cnd' style='font-size:clamp(32px,calc(var(--vw)*7.6),82px)'>" + big + "</b>"; $("hud").classList.add("brf"); setTimeout(() => { $("vic").className = ""; $("hud").classList.remove("brf"); if (G.endInfo === E) uiMatchEnd(); }, 1400); return; } if (performance.now() - E.splashT < 1300) return; }
   if (!E.solo) { if (!E.splashT) { E.splashT = performance.now(); vicShow(E); setTimeout(() => { $("vic").className = ""; if (G.endInfo === E) uiMatchEnd(); }, 2500); return; } if (performance.now() - E.splashT < 2400) return; }   /* yazı ekrandayken gelen öteki çağrılar pencereyi erken açmasın */
   let h = "";
-  if (E.solo) h += "<p class='mu' style='font-size:12.5px'>Zorluk: <b style='color:var(--tx)'>" + DIFS[E.dif].n + "</b> · ödül ×" + String(DIFS[E.dif].rw).replace(".", ",") + "</p><p style='font-size:16px'>Ulaştığın dalga: <b class='am'>" + E.wave + "</b> · tamamlanan: <b>" + E.done + "</b> · en iyin: <b>" + E.best + "</b></p><p>İndirilen dron: <b>" + E.kills + "</b> · isabet: <b>%" + Math.round(E.acc * 100) + "</b> · çekirdek vuruşu: <b>" + E.hs + "</b></p>";
-  else { const tab = E.tab.slice().sort((a, b) => b[1] - a[1]); h += (G.mode === "takim" ? "<p style='font-size:16px'><b style='color:" + TEAM[0].c + "'>" + TEAM[0].n + " " + E.score[0] + "</b> – <b style='color:" + TEAM[1].c + "'>" + E.score[1] + " " + TEAM[1].n + "</b></p>" : "") + "<div style='font-size:13px'>" + tab.map((a, i) => { const p = G.PL[a[0]]; return "<div class='rw' style='padding:2px 0'><b style='width:22px'>" + (i + 1) + ".</b><span class='gr' style='font-weight:" + (a[0] === G.myId ? 800 : 500) + ";color:" + (G.mode === "takim" && p ? TEAM[p.team].c : "inherit") + "'>" + esc(p ? p.name : "?") + (a[0] === E.win ? " 🏆" : "") + "</span><span>" + a[1] + " indirme · " + a[2] + " vurulma</span></div>"; }).join("") + "</div><p class='mu' style='font-size:12.5px'>İsabetin: %" + Math.round(E.acc * 100) + " · baş vuruşu: " + E.hs + "</p>"; }
-  h += "<div class='pn' style='padding:8px 10px;border-radius:10px'><b class='am'>+" + E.xp + " XP</b> · <b class='am'>★ +" + fmt(E.coins) + "</b>" + (E.crate >= 0 ? " · <b style='color:" + rarC(E.crate) + "'>" + RAR[E.crate].n + " sandık</b>" : E.crate === -1 ? " · <span class='mu'>bugünkü sandık sınırı doldu</span>" : "") + (E.ups.length ? "<div style='margin-top:4px'>" + E.ups.map(u => "⬆ Rütbe atladın: <b>" + u.n + "</b> (+★ " + u.coins + " ve bir sandık)").join("<br>") + "</div>" : "") + "</div>";
+  if (E.kind === "zaman") h += "<p style='font-size:17px'>Puanın: <b class='am'>" + E.score + "</b> · en iyin: <b>" + E.best + "</b>" + (E.score >= E.best && E.score > 0 ? " <b style='color:#37d67a'>· yeni rekor</b>" : "") + "</p><p>Geçerli isabet: <b>" + E.hits + "</b> · ıska: <b>" + E.miss + "</b> · indirilen hedef: <b>" + E.kills + "</b> · çekirdek vuruşu: <b>" + E.hs + "</b></p><p class='mu' style='font-size:12.5px'>Süre: " + E.dur + " sn · isabet oranı %" + Math.round(E.acc * 100) + "</p>";
+  else if (E.kind === "hayatta") h += "<p style='font-size:17px'>" + (E.won ? "<b style='color:#37d67a'>Süreyi tamamladın</b>" : "Dayandığın süre: <b class='am'>" + mmss(E.el) + "</b> / " + mmss(E.dur)) + " · en uzun dayanman: <b>" + mmss(E.best) + "</b></p><p>İndirilen dron: <b>" + E.kills + "</b> · geçerli isabet: <b>" + E.hits + "</b> · ıska: <b>" + E.miss + "</b> · çekirdek vuruşu: <b>" + E.hs + "</b></p><p class='mu' style='font-size:12.5px'>Zorluk: " + DIFS[E.dif].n + " · ödül ×" + String(DIFS[E.dif].rw).replace(".", ",") + "</p>";
+  else if (E.solo) h += "<p class='mu' style='font-size:12.5px'>Zorluk: <b style='color:var(--tx)'>" + DIFS[E.dif].n + "</b> · ödül ×" + String(DIFS[E.dif].rw).replace(".", ",") + "</p><p style='font-size:16px'>Ulaştığın dalga: <b class='am'>" + E.wave + "</b> · tamamlanan: <b>" + E.done + "</b> · en iyin: <b>" + E.best + "</b></p><p>İndirilen dron: <b>" + E.kills + "</b> · isabet: <b>%" + Math.round(E.acc * 100) + "</b> · çekirdek vuruşu: <b>" + E.hs + "</b>" + (E.miss != null ? " · ıska: <b>" + E.miss + "</b>" : "") + "</p>";
+  else { const tab = E.tab.slice().sort((a, b) => b[1] - a[1]); h += (G.mode === "takim" ? "<p style='font-size:16px'><b style='color:" + TEAM[0].c + "'>" + TEAM[0].n + " " + E.score[0] + "</b> – <b style='color:" + TEAM[1].c + "'>" + E.score[1] + " " + TEAM[1].n + "</b>" + (E.team >= 0 ? " · kazanan: <b style='color:" + TEAM[E.team].c + "'>" + TEAM[E.team].n + "</b>" : "") + "</p>" : "") + "<div style='font-size:13px'>" + tab.map((a, i) => { const p = G.PL[a[0]]; return "<div class='rw' style='padding:2px 0'><b style='width:22px'>" + (i + 1) + ".</b><span class='gr' style='font-weight:" + (a[0] === G.myId ? 800 : 500) + ";color:" + (G.mode === "takim" && p ? TEAM[p.team].c : "inherit") + "'>" + esc(p ? p.name : "?") + (a[0] === E.win ? " 🏆" : "") + "</span><span>" + a[1] + " indirme · " + a[2] + " vurulma</span></div>"; }).join("") + "</div><p class='mu' style='font-size:12.5px'>Onaylanan isabetin: " + (E.vhit || 0) + " · ıska: " + (E.miss || 0) + " · isabet oranın: %" + Math.round(E.acc * 100) + " · baş vuruşu: " + E.hs + "</p>"; }
+  h += E.again ? "<div class='pn' style='padding:8px 10px;border-radius:10px'><span class='mu'>Bu maçın ödülü daha önce işlendi.</span></div>" : "<div class='pn' style='padding:8px 10px;border-radius:10px'><b class='am'>+" + E.xp + " XP</b> · <b class='am'>★ +" + fmt(E.coins) + "</b>" + (E.crate >= 0 ? " · <b style='color:" + rarC(E.crate) + "'>" + RAR[E.crate].n + " sandık</b>" : E.crate === -1 ? " · <span class='mu'>bugünkü sandık sınırı doldu</span>" : "") + (E.ups.length ? "<div style='margin-top:4px'>" + E.ups.map(u => "⬆ Rütbe atladın: <b>" + u.n + "</b> (+★ " + u.coins + " ve bir sandık)").join("<br>") + "</div>" : "") + "</div>";
+  h += progHtml(E.prog) + xpBarHtml(E);
   if (E.ups.length) setTimeout(() => sfx("rank"), 700);
-  const title = E.solo ? "Görev bitti" : E.draw ? "Berabere" : E.won ? "KAZANDIN" : "Kaybettin";
-  msg(title, h, E.solo ? [{ t: "Menü", c: "g", fn: () => { matchAbort(); } }, { t: "Yeniden", fn: () => { soloStart(); uiMatchStart(); } }] : [{ t: "Ayrıl", c: "g", fn: () => matchAbort() }, { t: "Lobiye dön", fn: () => { scr("lobby"); hudRelease(); uiLobby(); } }]);
+  if (E.prog && E.prog.quests.length) setTimeout(() => sfx("quest"), 1150); if (E.prog && E.prog.achs.length) setTimeout(() => sfx("badge"), 1650);   /* v.15 */
+  const title = E.kind === "zaman" ? "Süre doldu" : E.kind === "hayatta" ? (E.won ? "HAYATTA KALDIN" : "Görev bitti") : E.solo ? "Görev bitti" : E.draw ? "Berabere" : E.won ? "KAZANDIN" : "Kaybettin";
+  msg(title, h, E.solo ? [{ t: "Menü", c: "g", fn: () => { matchAbort(); } }, { t: "Yeniden oyna", fn: () => { if (E.kind) kindStart(E.kind, E.dur, E.dif); else soloStart(); uiMatchStart(); } }] : [{ t: "Ayrıl", c: "g", fn: () => matchAbort() }, { t: "Lobiye dön", fn: () => { scr("lobby"); hudRelease(); uiLobby(); } }]);
 }
 function uiPause() {
   if (G.state !== "play" && G.state !== "count" && G.state !== "rend") return; const solo = G.mode === "solo" || G.mode === "alan"; if (solo) G.pauseOn = true; setFire(false); setAds(false);
   msg(solo ? "Duraklatıldı" : "Maç sürüyor", solo ? "<p>Yer değiştireceksen şimdi değiştir. Hazır olunca devam et.</p>" : "<p>Çok oyunculu maç duraklamaz. Yer değiştirmen gerekiyorsa telefonu indir ve dikkatli ol.</p>", [{ t: G.mode === "alan" ? "Çık" : SOLO.train ? "Antrenmandan çık" : solo ? "Bitir" : "Maçtan ayrıl", c: "r", fn: () => { G.pauseOn = false; if (G.mode === "solo" && SOLO.wave > 0) soloEnd(); else { hudRelease(); matchAbort(); } } }, { t: "Ayarlar", c: "g", keep: true, fn: () => uiSet(true) }, { t: "Devam", fn: () => { G.pauseOn = false; } }]);
 }
 function menuBind() {
-  for (const b of document.querySelectorAll("#modes .mode")) b.onclick = () => { sfx("click"); goPlay(b.dataset.m); };
-  const N = { arm: () => uiArm(UI.mid || SV.load.p), store: uiStore, gear: uiGear, crate: uiCrate, cos: () => uiCos(), prof: uiProf, how: uiHow, alan: () => { UI.tryW = null; goPlay("alan"); } };
+  for (const b of document.querySelectorAll("#modes .mode")) b.onclick = e => { sfx("click"); if (e && e.target && e.target.closest && e.target.closest("[data-info]")) { modeInfo(b.dataset.m); return; } goPlay(b.dataset.m); };   /* v.13: karttaki "i" → mod bilgisi */
+  const N = { arm: () => uiArm(UI.mid || SV.load.p), store: uiStore, gear: uiGear, crate: uiCrate, cos: () => uiCos(), prof: uiProf, how: uiHow, quest: () => uiQuest("g"), ach: () => uiQuest("r"), alan: () => { UI.tryW = null; goPlay("alan"); } };
   $("mGear").onclick = () => { sfx("click"); uiSet(); }; $("mPlay").onclick = () => { sfx("click"); uiMode(); }; $("mcard").onclick = () => { sfx("click"); uiProf(); };
   $("mShowW").onclick = e => { if (e.target.closest("#mSw")) return; sfx("click"); uiArm(UI.mid); };
   for (const b of $("mSw").children) b.onclick = () => { sfx("pickup"); UI.mw = b.dataset.s; menuShow(); };
   $("mTry").onclick = () => { sfx("click"); tryWeapon(UI.mid); }; $("mAtl").onclick = () => { sfx("click"); uiAtl(UI.mid); }; $("tBack").onclick = () => { sfx("click"); uiArm(UI.sel); };
   for (const b of document.querySelectorAll("#nav .b")) b.onclick = () => { sfx("click"); N[b.dataset.n](); };
   for (const b of document.querySelectorAll("[data-back]")) b.onclick = () => { sfx("click"); uiMenu(); };
-  lobbyBind();
+  lobbyBind(); helpBind();
   addEventListener("keydown", e => { if (!codeDlgOn(e)) return; if (e.key === "Backspace") { codeKey("<"); e.preventDefault(); } else if (e.key === "Enter") $("jGo").click(); else if (e.key && e.key.length === 1) { const c = codeClean(e.key); if (c) codeKey(c); } });
   addEventListener("paste", e => { if (!codeDlgOn(e)) return; const t = ((e.clipboardData && e.clipboardData.getData("text")) || "").trim(), m = /oda=([A-Za-z]{4})/.exec(t) || /(?:^|[\s:])([A-Za-zçğıöşüÇĞİÖŞÜ]{4})$/.exec(t), c = codeClean(m ? m[1] : t); if (c.length === 4) { $("jCode").value = c; codeDraw(); e.preventDefault(); } });
 }
@@ -5421,6 +5846,7 @@ function wakeOff() { try { if (HUD.lock) { HUD.lock.release().catch(() => { }); 
 function hudRelease() { setFire(false); setAds(false); HUD.aimOn = false; HUD.mFire = HUD.mAds = false; for (const b of document.querySelectorAll(".hb.dn")) b.classList.remove("dn"); try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) { } try { if (HUD.lock) { HUD.lock.release(); HUD.lock = null; } } catch (e) { } }
 /* ---------------- yazı / çubuk güncellemesi ---------------- */
 function hudDom(dt) {
+  if (HUD.brief && G.state !== "count") briefHide();                                                                 /* v.12: bilgilendirme kartı maç başlayınca kalkar */
   const me = G.me, w = G.wp[G.cur]; if (!me || !w) return; const pvp = G.mode === "ffa" || G.mode === "takim", fx = G.fx, mp = G.PL[G.myId];
   { const dh = HUD.hpP == null ? 0 : me.hp - HUD.hpP;   /* yalnız yavaş dolum: yeniden doğma, tur başı ve onarım kiti sayılmaz */ if (me.alive && HUD.hpP > 0 && dh > 0.01 && dh <= 10 && !(fx.regen > 0)) { HUD.rgT = 1.4; const mk = G.stats ? G.stats.t0 : 0; if (pvp && HUD.rgNote !== mk) { HUD.rgNote = mk;   /* maç başına bir kez */ feed("Çatışmadan uzaksın · canın doluyor", "#7dffa8"); } } HUD.hpP = me.hp; if (HUD.rgT > 0) HUD.rgT -= dt; const on = HUD.rgT > 0 && me.alive && me.hp < HP_MAX; if (on !== !!HUD.rgOn) { HUD.rgOn = on; $("hpB").classList.toggle("rg", on); } }
   { const on = !!(me.alive && G.state === "play" && incLive()); if (on !== !!HUD.nbkOn) { HUD.nbkOn = on; $("nbk").style.display = on ? "flex" : "none"; } }
@@ -5429,6 +5855,7 @@ function hudDom(dt) {
   let ti = "", ts = "";
   const trV = G.mode === "solo" && !!SOLO.train; if (HUD.trV !== trV) { HUD.trV = trV; $("trn").style.display = trV ? "flex" : "none"; }
   if (trV) { ti = "ANTRENMAN"; ts = "İndirilen " + SOLO.kills + "  ·  yenilgi yok"; }
+  else if (G.mode === "solo" && SOLO.kind) { const kt = Math.max(0, SOLO.kT || 0); ti = KINDS[SOLO.kind].n.toUpperCase() + " · " + mmss(kt); ts = SOLO.kind === "zaman" ? "Puan " + kindScore() + "  ·  isabet " + me.hits + "  ·  ıska " + Math.max(0, me.shots - me.hits) : "İndirilen " + SOLO.kills + "  ·  seviye " + SOLO.wave + (SOLO.dif !== "normal" ? "  ·  " + DIFS[SOLO.dif].n : ""); }
   else if (G.mode === "solo") { ti = SOLO.wave ? "DALGA " + SOLO.wave + (SOLO.dif !== "normal" ? " · " + DIFS[SOLO.dif].n.toUpperCase() : "") : "HAZIR OL"; ts = "İndirilen " + SOLO.kills + "  ·  ★ " + SOLO.coins; }
   else if (G.mode === "alan") { ti = "ATIŞ ALANI"; ts = DET.off ? "algılama kapalı" : !detFresh() || !DET.poses.length ? "kadrajda kimse yok" : DET.poses.length + " kişi algılandı · " + Math.round(DET.fps) + " kare/sn"; }
   else { const tl = G.tEnd - G.t - (G.state === "count" ? Math.max(0, G.count) : 0); if (G.mode === "takim") { ti = TEAM[0].n + " " + G.score[0] + " – " + G.score[1] + " " + TEAM[1].n; ts = "Tur " + G.round + "  ·  " + mmss(tl); } else { ti = mmss(tl); ts = "İndirme " + (me.k || 0) + "  ·  Vurulma " + (me.d || 0); } }
@@ -5453,6 +5880,8 @@ function hudDom(dt) {
   else if (G.fast > 0.7) wr = "YAVAŞLA · yerinde dur, olduğun yerde dön";
   else if (HUD.noDet > 2.5) wr = "Algılama bekleniyor…";
   else if (fx.stun > 0) { wr = "SERSEMLEDİN"; wc = "rgba(30,120,190,.9)"; }
+  /* v.17: maç içinde bağlantı uyarısı. 6,5 saniyedir haber gelmiyorsa (bağlantı 25 saniyede kopmuş sayılır) oyuncu önceden uyarılır */
+  else if (pvp && (G.state === "play" || G.state === "count" || G.state === "rend")) { const wk = NET.isHost ? G.order.filter(id => id !== G.myId && lobbyLink(id) >= 1).map(id => (G.PL[id] || {}).name).filter(Boolean) : lobbyLink(NET.hostId) >= 1 ? ["kurucu"] : []; if (wk.length) { wr = "BAĞLANTI ZAYIF · " + (NET.isHost ? wk.join(", ") + " yanıt vermiyor" : "kurucudan haber gelmiyor"); wc = "rgba(200,120,20,.92)"; } }
   setS("warn", "display", wr ? "block" : "none"); if (wr) { setT("warn", wr); setS("warn", "background", wc); }
   /* cephane */
   setH("amN", w.relT >= 0 ? "<small>DOLDURULUYOR</small>" : "<span style='color:" + (w.ammo <= Math.max(1, w.st.mag * 0.2) ? "#ff6b5e" : "#fff") + "'>" + w.ammo + "</span><small> / " + w.st.mag + "</small>");
@@ -5523,12 +5952,12 @@ function hitBurst(x, m, eh) {
    Hasar mantığına dokunmaz: yalnız ekrandaki sayının görünümüdür. Eşleme yaklaşıktır: hedefin canında, sayı belirdikten SONRA görülen düşüş aranır. */
 const HC = { tot: {}, al: {}, cum: {}, used: {}, all: 0, allUsed: 0 };
 function hitConfirm(pvp) {
-  if (!pvp) { for (const n of G.nums) if (n.hc == null) { n.hc = 1; n.hcT = -9; } return; }
-  for (const n of G.nums) if (n.hc == null) { n.hc = 0; n.tgt = n.col === "#ffb35a" ? null : (G.shot ? G.shot.tgt : null); n.c0 = n.tgt ? (HC.cum[n.tgt] || 0) : HC.all; }   /* yeni sayı: o ana kadarki düşüşler sayılmaz */
+  if (!pvp) { for (const n of G.nums) if (n.hc == null) { n.hc = 1; n.hcT = -9; const w = G.wp[G.cur]; if (w && G.me && G.mode === "solo" && !SOLO.train) (G.me.vw || (G.me.vw = {}))[w.id] = 1; } return; }   /* v.13: tek kişilikte isabet yapılan silah (görev sayacı) */
+  for (const n of G.nums) if (n.hc == null) { n.hc = 0; n.tgt = n.col === "#ffb35a" ? null : (G.shot ? G.shot.tgt : null); n.c0 = n.tgt ? (HC.cum[n.tgt] || 0) : HC.all; n.w = n.tgt && G.wp[G.cur] ? G.wp[G.cur].id : ""; }   /* yeni sayı: o ana kadarki düşüşler sayılmaz */
   for (const id of G.order) { if (id === G.myId) continue; const p = G.PL[id]; if (!p) continue; const tot = p.hp + (p.ar || 0), was = HC.tot[id]; let d = 0;
     if (was != null) { if (tot < was - 0.04) d += was - tot; if (HC.al[id] && !p.alive) d += 400; } if (d > 0) { HC.cum[id] = (HC.cum[id] || 0) + d; HC.all += d; } HC.tot[id] = tot; HC.al[id] = !!p.alive; }
   for (const n of G.nums) { if (n.hc !== 0) continue; const need = Math.max(0.4, n.n * 0.55);
-    if (n.tgt) { const base = Math.max(n.c0, HC.used[n.tgt] || 0), av = (HC.cum[n.tgt] || 0) - base; if (av >= need) { HC.used[n.tgt] = base + Math.min(av, n.n); n.hc = 1; n.hcT = n.t; } }
+    if (n.tgt) { const base = Math.max(n.c0, HC.used[n.tgt] || 0), av = (HC.cum[n.tgt] || 0) - base; if (av >= need) { HC.used[n.tgt] = base + Math.min(av, n.n); n.hc = 1; n.hcT = n.t; const me = G.me; if (me) { me.vhit = (me.vhit || 0) + 1; if (n.crit) me.vbas = (me.vbas || 0) + 1; if (n.w) (me.vw || (me.vw = {}))[n.w] = 1; } } }   /* v.13: kurucu onaylı isabet sayaçları (görev ilerlemesi maç sonunda bunlardan işlenir) */
     else { const base = Math.max(n.c0, HC.allUsed), av = HC.all - base; if (av >= need) { HC.allUsed = base + Math.min(av, n.n); n.hc = 1; n.hcT = n.t; } } }
 }
 function fxDraw(dt) {
@@ -5631,6 +6060,9 @@ function fxDraw(dt) {
       x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.font = "900 18px 'Arial Narrow','Segoe UI',sans-serif"; const lab = b.back ? "BOMBAN GERİ GELİYOR!" : (NADE_N[b.k] || "BOMBA") + " GELİYOR!"; x.globalAlpha = 0.7 + 0.3 * pulse; x.lineWidth = 4.5; x.strokeStyle = "rgba(0,0,0,.85)"; x.strokeText(lab, px, py - R - 24); x.fillStyle = col; x.fillText(lab, px, py - R - 24); x.globalAlpha = 1;
       x.font = "800 13px 'Segoe UI',sans-serif"; x.lineWidth = 3.5; const sub = rem.toFixed(1).replace(".", ",") + " sn" + (b.name ? " · " + b.name : "") + (b.sent ? " · geri atılıyor…" : !b.can ? " · geri atılamaz, uzaklaş" : b.late ? " · uzaklaş" : ""); x.strokeText(sub, px, py + R + 20); x.fillStyle = "#fff"; x.fillText(sub, px, py + R + 20); row++; } }
   /* geri sayım */
+  /* v.14 maç başı geçişi: oyun başladığı anda ekranın ortasından dışa açılan iki ince halka (0,6 sn). Görüşü kapatmaz, nişanı etkilemez */
+  if (HUD.pst !== G.state) { if (G.state === "play" && HUD.pst !== "rend" && HUD.pst !== "play") HUD.goT = 0.6; HUD.pst = G.state; }
+  if (HUD.goT > 0) { HUD.goT -= dt; const kq = 1 - Math.max(0, HUD.goT) / 0.6, RR = Math.hypot(W, H) * 0.55; x.lineWidth = 3; for (let i = 0; i < 2; i++) { const kk = clamp(kq * 1.25 - i * 0.22, 0, 1); if (kk <= 0 || kk >= 1) continue; x.strokeStyle = "rgba(255,196,90," + (0.5 * (1 - kk)).toFixed(3) + ")"; x.beginPath(); x.arc(W / 2, H / 2, RR * kk, 0, 6.2832); x.stroke(); } }
   if (G.state === "count") { const c = Math.ceil(G.count), k = G.count - Math.floor(G.count); x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round";
     if (c > 3) { x.font = "900 34px 'Arial Narrow','Segoe UI',sans-serif"; x.lineWidth = 6; x.strokeStyle = "rgba(0,0,0,.75)"; const mp = G.PL[G.myId], s = G.mode === "takim" && mp ? "TAKIMIN: " + TEAM[mp.team].n : "HAZIR OL"; x.strokeText(s, W / 2, H * 0.36); x.fillStyle = G.mode === "takim" && mp ? TEAM[mp.team].c : "#fff"; x.fillText(s, W / 2, H * 0.36); x.font = "700 15px 'Segoe UI',sans-serif"; x.lineWidth = 4; const s2 = "Yerini al · olduğun yerde dön · oyunda olmayan kimseye doğrultma"; x.strokeText(s2, W / 2, H * 0.36 + 34); x.fillStyle = "#e9eef5"; x.fillText(s2, W / 2, H * 0.36 + 34); }
     else if (c > 0) { x.font = "900 " + Math.round(70 + k * 50) + "px 'Arial Narrow','Segoe UI',sans-serif"; x.globalAlpha = clamp(k * 2, 0, 1); x.lineWidth = 8; x.strokeStyle = "rgba(0,0,0,.7)"; x.strokeText(c, W / 2, H * 0.4); x.fillStyle = "#ffb020"; x.fillText(c, W / 2, H * 0.4); x.globalAlpha = 1; } }
@@ -5646,7 +6078,7 @@ function showRender(dt) {
   if (!GFX.ok) return; const r = GFX.r; r.setScissorTest(false); r.setViewport(0, 0, GFX.w, GFX.h); r.clear(); const S = UI.show, el = S && $(S.at), dc = $("deco"), noDeco = () => { if (dc.dataset.k) { dc.dataset.k = ""; dc.style.display = "none"; } }; if (!S || !el || !WBY[S.id]) return noDeco(); const w = el.offsetWidth, h = el.offsetHeight; if (w < 24 || h < 24) return noDeco();
   if (!SHOW.sc) { SHOW.sc = new THREE.Scene(); SHOW.sc.environment = GFX.env; SHOW.sc.add(new THREE.HemisphereLight(0xeef3fa, 0x4a4f57, 1.6)); const d = new THREE.DirectionalLight(0xfff3e0, 3.2); d.position.set(-0.6, 1.4, 1); const f = new THREE.DirectionalLight(0xbcd4ff, 1.3); f.position.set(1, 0.2, 0.8); const rim = new THREE.DirectionalLight(0xffc878, 2.4); rim.position.set(-0.8, 0.7, -1.2); SHOW.sc.add(d, f, rim); SHOW.cam = new THREE.PerspectiveCamera(22, 1, 0.05, 30); SHOW.piv = new THREE.Group(); SHOW.sc.add(SHOW.piv); }
   const bl = S.build || SV.builds[S.id] || {}, fin = S.fin || SV.fin[S.id] || "mat", sus = S.sus || SV.sus[S.id] || "", key = S.id + "|" + JSON.stringify(bl) + "|" + fin + "|" + sus;
-  if (key !== SHOW.key) { SHOW.key = key; if (SHOW.g) { SHOW.piv.remove(SHOW.g); SHOW.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } const g = buildWeapon(S.id, bl, fin, sus), bb = new THREE.Box3().setFromObject(g), c = bb.getCenter(new THREE.Vector3()); g.position.sub(c); SHOW.size = bb.getSize(new THREE.Vector3()); SHOW.g = g; SHOW.piv.add(g); }
+  if (key !== SHOW.key) { SHOW.key = key; if (SHOW.g) { SHOW.piv.remove(SHOW.g); vmFree(SHOW.g);                                                            /* v.19: geometri + kendine ait malzemeler; ortak kaynaklar korunur */ } const g = buildWeapon(S.id, bl, fin, sus), bb = new THREE.Box3().setFromObject(g), c = bb.getCenter(new THREE.Vector3()); g.position.sub(c); SHOW.size = bb.getSize(new THREE.Vector3()); SHOW.g = g; SHOW.piv.add(g); }
   SHOW.t += dt; SHOW.piv.rotation.y = -Math.PI / 2 + Math.sin(SHOW.t * 0.55) * 0.62; SHOW.piv.rotation.x = 0.1 + Math.sin(SHOW.t * 0.4) * 0.05;
   if (SHOW.g) weaponFx(SHOW.g, { hex: energyHex(SHOW.t), t: SHOW.t });                              /* v.10: vitrindeki silahın ışıkları seçili İz Rengi'yle, hafifçe nabız atarak yanar */
   let x0 = 0, y0 = 0, e = el; while (e && e.id !== "app") { x0 += e.offsetLeft; y0 += e.offsetTop; e = e.offsetParent; }
@@ -5662,7 +6094,12 @@ function magDraw(w) { const n = Math.min(w.st.mag, 30), key = w.id + "|" + w.st.
   const B = $("magB"); B.classList.toggle("rel", rel); B.classList.toggle("low", !rel && w.ammo <= Math.max(1, w.st.mag * 0.2)); B.classList.toggle("dn", !rel && w.ammo === 0); setT("magN", rel ? "···" : String(w.ammo)); }
 /* takılmaya karşı: kare hızı düşük kalırsa çizim çözünürlüğünü basamak basamak indir; düzelince yavaşça geri çıkar */
 const AQ = { n: 0, hold: 0 };
-function autoQ() { if (!GFX.ok || document.hidden || window.INTRO_ON || (typeof TEST !== "undefined" && TEST && !/[?&]aq=1/.test(QS))) return; const f = HUD.fps, q = GFX.q || 1; AQ.n++; AQ.hold = Math.max(0, AQ.hold - 1); if (AQ.n < 4 || !(f > 1)) return; let nq = q;
+/* v.19: görüntü kalitesi. SV.set.gq → "oto" (varsayılan: kare hızı düşerse çözünürlük kendiliğinden iner, düzelince geri çıkar),
+   "dusuk" (×0,6 çözünürlük, seyrek efekt), "orta" (×0,8), "yuksek" (×1, kendiliğinden düşürme kapalı).
+   Yalnız çizimi etkiler: kişi algılama, nişan, isabet, hasar ve ağ hiçbir kalite düzeyinde değişmez (herkes için aynı kurallar). */
+const GQ = { dusuk: 0.6, orta: 0.8, yuksek: 1 };
+function gqApply() { const t = GQ[SV.set.gq]; if (!t) return false; if (GFX.ok && GFX.q !== t) { GFX.q = t; gfxResize(); } return true; }
+function autoQ() { if (GFX.ok && gqApply()) return; if (!GFX.ok || document.hidden || window.INTRO_ON || (typeof TEST !== "undefined" && TEST && !/[?&]aq=1/.test(QS))) return; const f = HUD.fps, q = GFX.q || 1; AQ.n++; AQ.hold = Math.max(0, AQ.hold - 1); if (AQ.n < 4 || !(f > 1)) return; let nq = q;
   if (f < 26 && q > 0.55) { nq = Math.max(0.55, q - 0.15); AQ.hold = 40; } else if (f > 50 && q < 1 && !AQ.hold) nq = Math.min(1, q + 0.08); if (nq !== q) { GFX.q = nq; AQ.n = 0; gfxResize(); } }
 function frame(now) {
   requestAnimationFrame(frame); const real = (now - lastT) / 1000, dt = clamp(real, 0, 0.05), rdt = clamp(real, 0, 0.5); lastT = now; if (window.INTRO_ON) return;
